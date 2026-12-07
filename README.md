@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **thirty-three** activities for a curious kid. The home screen shows thirty-three picture
+One little app, **thirty-four** activities for a curious kid. The home screen shows thirty-four picture
 tiles — tap one and you're in.
 
 ```
@@ -61,9 +61,9 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All thirty-three activities speak **English and 中文**, work offline, and are installable as an app.
+All thirty-four activities speak **English and 中文**, work offline, and are installable as an app.
 
-The thirty-three tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The thirty-four tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
@@ -74,7 +74,7 @@ and **Electricity & machines** (4).
 
 ### The two-level menu
 
-With thirty-three activities, the home is a **two-level menu** rather than one long scroll:
+With thirty-four activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the thirty-three activities together: a collection that
-every activity writes to. Thirty-eight stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the thirty-four activities together: a collection that
+every activity writes to. Thirty-nine stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -168,6 +168,7 @@ its render loop.
 | 🧳 Airport Baggage | 1 | sort all eight bags to the right chute |
 | 🐰 Bunny Restaurant | 1 | serve five customers and give the right change |
 | 🦷 Brush Your Teeth | 1 | follow all six brushing steps |
+| 🌍 Earth’s Biomes | 1 | visit all five major biomes |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1245,6 +1246,24 @@ The finish step also covers changing the brush every three months and regular de
 
 ---
 
+## 34 · 🌍 Earth’s Biomes
+
+A six-step lesson through the five major biome types.
+
+| # | Biome | Climate and rainfall | Life adapted to it |
+|---|---|---|---|
+| 0 | **What is a biome?** | a large region with its own climate | the plants and animals form a community |
+| 1 | **Desert** | very dry, under 25 cm rain | cacti, nocturnal animals, wide roots |
+| 2 | **Forest** | enough rain; layered | trees, canopy, most land biodiversity |
+| 3 | **Grassland** | seasonal rain, grazing and fire | grasses, zebra, wildebeest, bison |
+| 4 | **Tundra** | cold, short summer, permafrost | moss, lichen, caribou, polar bear |
+| 5 | **Aquatic** | oceans, rivers, lakes, wetlands | salt and depth; coral reefs, fish |
+
+Each step highlights that landscape on the globe and reads its climate, rainfall and
+adaptations; key words include *biome*, *climate*, *canopy*, *permafrost* and *coral*.
+
+---
+
 ## Play it in a browser (fastest)
 
 Everything is plain HTML/CSS/JS — no build step.
@@ -1646,6 +1665,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ teeth.css                         mouth, teeth, brush, floss, timer
 │  └─ js/ i18n.js · state.js · scene.js · main.js
+├─ biomes/                              ── activity 34 ──
+│  ├─ index.html
+│  ├─ biomes.css                        globe + five biome landscapes
+│  └─ js/ i18n.js · state.js · scene.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1657,9 +1680,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        385 assertions over the thirty-three activities
+test/sim.test.js                        385 assertions over the thirty-four activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     448 assertions: every page booted, the menu, the art hook, the language gate, the book, and nothing inline
+test/render.test.js                     462 assertions: every page booted, the menu, the art hook, the language gate, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1684,7 +1707,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-three
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-four
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply

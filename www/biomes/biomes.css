@@ -1,0 +1,26 @@
+/* Earth's Biomes — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+.lab{opacity:.24;transition:opacity .25s, filter .25s;}
+.lab.on{opacity:1;filter:drop-shadow(0 0 7px rgba(140,220,255,.5));}
+
+#art[data-step="0"] [data-lab="intro"]{animation:biomeIntro 2.2s ease-in-out infinite;}
+@keyframes biomeIntro{0%,100%{filter:drop-shadow(0 0 4px rgba(143,208,255,.2));}50%{filter:drop-shadow(0 0 14px rgba(143,208,255,.8));}}
+
+#art[data-step="1"] [data-lab="desert"] circle{animation:biomeSun 1.8s ease-in-out infinite;}
+@keyframes biomeSun{0%,100%{filter:drop-shadow(0 0 4px #ffd166);}50%{filter:drop-shadow(0 0 16px #ffd166);}}
+
+#art[data-step="2"] [data-lab="forest"] path{transform-origin:170px 250px;animation:biomeTrees 2.2s ease-in-out infinite;}
+@keyframes biomeTrees{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}
+
+#art[data-step="3"] [data-lab="grassland"] path{animation:biomeGrass 1.8s ease-in-out infinite;}
+@keyframes biomeGrass{0%,100%{opacity:.5;transform:translateY(0);}50%{opacity:1;transform:translateY(-2px);}}
+
+#art[data-step="4"] [data-lab="tundra"] circle{animation:biomeSnow 1.8s ease-in-out infinite;}
+@keyframes biomeSnow{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+#art[data-step="5"] [data-lab="aquatic"] path{animation:biomeFish 2.1s ease-in-out infinite;}
+@keyframes biomeFish{0%,100%{transform:translateX(0);}50%{transform:translateX(8px);}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }
