@@ -1311,8 +1311,10 @@ Live: **https://jk-play-n-learn.onrender.com**
 ## Languages and voice
 
 **Chinese is always the default.** The EN / 中文 button is visible again, but it is gated:
-tapping it opens a **five-correct one-digit addition quiz**. A wrong answer asks a new sum and
-does not count. Five correct answers unlock **English for five minutes**, with a visible `EN · 4:59` countdown chip. When the timer reaches zero the app
+tapping it opens a **one-digit addition quiz with eight number buttons** per question — no
+keyboard. A wrong choice moves straight to the next question; all five must be correct or the
+quiz offers a retry. Five correct answers unlock **English for five minutes**, with a visible
+`EN · 4:59` countdown chip. When the timer reaches zero the app
 switches back to Chinese, and the next page load starts in Chinese again.
 
 An active English session survives page navigation (the deadline is stored as `arg.enUntil`), so
@@ -1680,9 +1682,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        385 assertions over the thirty-four activities
+test/sim.test.js                        386 assertions over the thirty-four activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     462 assertions: every page booted, the menu, the art hook, the language gate, the book, and nothing inline
+test/render.test.js                     465 assertions: every page booted, the menu, the art hook, the language gate, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)

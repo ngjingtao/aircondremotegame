@@ -1282,6 +1282,10 @@ console.log('\n— Language gate —');
   eq('  → Chinese is the default', /set\('arg\.lang', 'zh'\)/.test(gate), true);
   eq('  → a countdown is shown', /lang-timer/.test(gate) && /tick/.test(gate), true);
   eq('  → the questions are a + b', /a \+ b/.test(gate) && /Math\.random/.test(gate), true);
+  eq('  → eight number options', /OPTIONS\s*=\s*8/.test(gate) && /lang-quiz-options/.test(gate), true);
+  eq('  → no OS number input', /lang-quiz-input/.test(gate), false);
+  eq('  → a wrong choice moves to the next question',
+     /answered\+\+/.test(gate) && /setTimeout\(newQuestion/.test(gate), true);
   eq('  → the timeout returns to Chinese', /switchToChinese/.test(gate), true);
 }
 

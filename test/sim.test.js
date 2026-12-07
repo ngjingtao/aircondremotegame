@@ -1175,6 +1175,7 @@ console.log('\n— Language gate —');
      ARG.i18n.t('title') !== 'Play Aircond', true);
 
   eq('the gate needs five correct sums', ARG.langGate.need, 5);
+  eq('  → with eight number options each', ARG.langGate.options, 8);
   eq('  → and grants five minutes', ARG.langGate.seconds, 300);
 
   ARG.i18n.setLang('en');

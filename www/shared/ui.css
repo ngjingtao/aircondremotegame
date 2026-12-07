@@ -412,3 +412,30 @@ button{ min-height:28px; }
   .lang-quiz-input{font-size:19px;padding:9px 10px;}
   .lang-timer{font-size:11px;padding:4px 10px;}
 }
+
+/* language quiz: eight number buttons, no keyboard */
+.lang-quiz-options{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin:2px 0 4px;
+}
+.lang-opt{
+  padding:11px 4px;
+  border-radius:11px;
+  border:1px solid rgba(140,190,240,.4);
+  background:rgba(255,255,255,.08);
+  color:#f8fbff;
+  font:inherit;
+  font-size:20px;
+  font-weight:800;
+  cursor:pointer;
+}
+.lang-opt:hover{background:rgba(255,255,255,.14);}
+.lang-opt:active{transform:scale(.97);}
+.lang-opt:disabled{opacity:.55;cursor:default;}
+.lang-quiz-submit[hidden]{display:none;}
+@media (max-width:520px){
+  .lang-quiz-options{gap:5px;}
+  .lang-opt{font-size:17px;padding:9px 2px;}
+}
