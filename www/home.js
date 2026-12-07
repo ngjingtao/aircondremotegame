@@ -82,6 +82,8 @@
       tileBagSub: 'Tag, scan, sort and send each bag to the right chute',
       tileRestTitle: 'Bunny Restaurant',
       tileRestSub: 'Take orders, add prices and give the right change',
+      tileTeethTitle: 'Brush Your Teeth',
+      tileTeethSub: 'Six steps for two clean minutes, twice a day',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -131,9 +133,10 @@
       stRainbow: 'Follow white light through a prism and a raindrop',
       stBag: 'Sort every bag to the right chute',
       stRest: 'Serve five customers and give the right change',
+      stTeeth: 'Follow all six brushing steps',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Thirty-two activities',
+      helpTitle: 'Thirty-three activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -355,6 +358,8 @@
       tileBagSub: '贴牌、扫描、分拣，把每件行李送进正确的滑槽',
       tileRestTitle: '兔子餐厅',
       tileRestSub: '点单、加价格、找回正确的零钱',
+      tileTeethTitle: '刷牙步骤',
+      tileTeethSub: '六个步骤，每天两次，每次两分钟',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -404,9 +409,10 @@
       stRainbow: '跟着白光穿过棱镜和雨滴',
       stBag: '把每件行李分到正确的滑槽',
       stRest: '服务五位顾客，找回正确的零钱',
+      stTeeth: '完成六个刷牙步骤',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '三十二个小游戏',
+      helpTitle: '三十三个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -591,7 +597,8 @@
     eye: { icon: '👁️', tint: '#8fd0ff' },
     rainbow: { icon: '🌈', tint: '#e85d5d' },
     baggage: { icon: '🧳', tint: '#f0a03a' },
-    restaurant: { icon: '🐰', tint: '#e85d5d' }
+    restaurant: { icon: '🐰', tint: '#e85d5d' },
+    teeth: { icon: '🦷', tint: '#bfe8ff' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

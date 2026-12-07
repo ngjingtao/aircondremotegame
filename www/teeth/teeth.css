@@ -1,0 +1,28 @@
+/* Brush Your Teeth — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+.lab{opacity:.28;transition:opacity .25s, filter .25s;}
+.lab.on{opacity:1;filter:drop-shadow(0 0 7px rgba(140,220,255,.55));}
+
+#art[data-step="1"] #tb-brush{transform-origin:80px 330px;animation:tbOuter 1.2s ease-in-out infinite;}
+@keyframes tbOuter{0%,100%{transform:translate(0,0) rotate(-24deg);}50%{transform:translate(90px,-24px) rotate(-34deg);}}
+
+#art[data-step="2"] #tb-brush{transform-origin:80px 330px;animation:tbInner 1.2s ease-in-out infinite;}
+@keyframes tbInner{0%,100%{transform:translate(0,0) rotate(-24deg);}50%{transform:translate(70px,-54px) rotate(10deg);}}
+
+#art[data-step="3"] #tb-brush{transform-origin:80px 330px;animation:tbChew 1.1s ease-in-out infinite;}
+@keyframes tbChew{0%,100%{transform:translate(0,0) rotate(-24deg);}50%{transform:translate(96px,-76px) rotate(4deg);}}
+
+#art[data-step="4"] #tb-brush{transform-origin:80px 330px;animation:tbTongue 1.2s ease-in-out infinite;}
+@keyframes tbTongue{0%,100%{transform:translate(0,0) rotate(-24deg);}50%{transform:translate(86px,10px) rotate(-8deg);}}
+
+#art[data-step="0"] #tb-paste{animation:tbPaste 1.2s ease-in-out infinite;}
+@keyframes tbPaste{0%,100%{opacity:.6;}50%{opacity:1;}}
+
+#art[data-step="5"] #tb-floss{animation:tbFloss 1.1s ease-in-out infinite;}
+@keyframes tbFloss{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+#art[data-step="5"] #tb-timer{animation:tbTimer 1.6s ease-in-out infinite;}
+@keyframes tbTimer{0%,100%{filter:drop-shadow(0 0 2px rgba(142,240,180,.3));}50%{filter:drop-shadow(0 0 12px rgba(142,240,180,.9));}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }
