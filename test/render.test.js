@@ -1289,6 +1289,19 @@ console.log('\n— Language gate —');
   eq('  → the timeout returns to Chinese', /switchToChinese/.test(gate), true);
 }
 
+/* ─────────── Play mode: direct brushing ─────────── */
+console.log('\n— Play mode: Brush Your Teeth —');
+{
+  const html = fs.readFileSync(path.join(WWW, 'teeth', 'index.html'), 'utf8');
+  const js = fs.readFileSync(path.join(WWW, 'teeth', 'js', 'play.js'), 'utf8');
+  eq('the teeth lesson has a Play button', /id="btn-play"/.test(html), true);
+  eq('  → and a brushing overlay', /id="play-overlay"/.test(html) && /id="plaque-layer"/.test(html), true);
+  eq('  → the play logic is loaded', /js\/play\.js/.test(html), true);
+  eq('  → dragging the brush removes plaque',
+     /pointerdown/.test(js) && /removeAt/.test(js) && /SPOTS/.test(js), true);
+  eq('  → clearing it awards mastery stars', /award\('teeth', 3\)/.test(js), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');

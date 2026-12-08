@@ -1244,6 +1244,10 @@ A six-step brushing lesson in the Body group.
 
 The finish step also covers changing the brush every three months and regular dentist visits.
 
+**Play mode.** The ▶ button opens a direct-brushing game: drag the brush over the mouth and
+plaque spots disappear only where the brush actually passes. Clear all 20 spots (untimed) to
+upgrade the teeth sticker to mastery stars.
+
 ---
 
 ## 34 · 🌍 Earth’s Biomes
@@ -1684,7 +1688,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        386 assertions over the thirty-four activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     465 assertions: every page booted, the menu, the art hook, the language gate, the book, and nothing inline
+test/render.test.js                     470 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)

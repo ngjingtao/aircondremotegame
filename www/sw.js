@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-34-3';
+const CACHE = 'play-learn-34-4';
 
 const ASSETS = [
   './',
@@ -289,6 +289,7 @@ const ASSETS = [
   'teeth/js/state.js',
   'teeth/js/scene.js',
   'teeth/js/main.js',
+  'teeth/js/play.js',
 
   'biomes/index.html',
   'biomes/biomes.css',

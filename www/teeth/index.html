@@ -40,6 +40,7 @@
     </div>
     <div class="tb-buttons">
       <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-play" title="Play">▶</button>
       <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
       <button class="tb-btn" id="btn-lang">EN</button>
       <button class="tb-btn" id="btn-sound">🔊</button>
@@ -217,6 +218,58 @@
   </main>
 </div>
 
+<div id="play-overlay" class="overlay play-overlay" hidden>
+  <div class="play-card" role="dialog" aria-modal="true" aria-labelledby="play-title">
+    <div class="play-head">
+      <h2 id="play-title" data-i18n="playTitle">Brush for real</h2>
+      <button class="play-close" id="play-close" aria-label="Close">×</button>
+    </div>
+    <p class="play-sub" data-i18n="playSub">Drag the brush over the teeth to remove every plaque spot.</p>
+    <div class="play-mouth">
+      <svg id="play-art" viewBox="0 0 340 420" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="playLip" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e85d5d"/><stop offset="100%" stop-color="#b23a3a"/>
+          </linearGradient>
+          <linearGradient id="playTooth" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#d9e6f2"/>
+          </linearGradient>
+        </defs>
+        <rect width="340" height="420" fill="#102028"/>
+        <ellipse cx="170" cy="216" rx="140" ry="112" fill="#5a1f25"/>
+        <ellipse cx="170" cy="216" rx="126" ry="100" fill="#2a0d12"/>
+        <path d="M40 216 Q170 92 300 216 Q170 166 40 216 Z" fill="url(#playLip)"/>
+        <path d="M40 216 Q170 344 300 216 Q170 266 40 216 Z" fill="url(#playLip)"/>
+        <g fill="url(#playTooth)" stroke="#b8c8d8" stroke-width="1">
+          <rect x="78" y="166" width="22" height="34" rx="5"/><rect x="102" y="160" width="24" height="40" rx="5"/>
+          <rect x="128" y="156" width="26" height="44" rx="5"/><rect x="156" y="154" width="28" height="46" rx="5"/>
+          <rect x="186" y="154" width="28" height="46" rx="5"/><rect x="216" y="156" width="26" height="44" rx="5"/>
+          <rect x="244" y="160" width="24" height="40" rx="5"/><rect x="270" y="166" width="22" height="34" rx="5"/>
+          <rect x="78" y="236" width="22" height="34" rx="5"/><rect x="102" y="232" width="24" height="38" rx="5"/>
+          <rect x="128" y="230" width="26" height="40" rx="5"/><rect x="156" y="228" width="28" height="42" rx="5"/>
+          <rect x="186" y="228" width="28" height="42" rx="5"/><rect x="216" y="230" width="26" height="40" rx="5"/>
+          <rect x="244" y="232" width="24" height="38" rx="5"/><rect x="270" y="236" width="22" height="34" rx="5"/>
+        </g>
+        <g id="plaque-layer"></g>
+        <g id="play-brush" transform="translate(170 260)">
+          <g transform="rotate(-28)">
+            <rect x="-10" y="-12" width="22" height="24" rx="6" fill="#5fb6ef" stroke="#3d90d0" stroke-width="1.4"/>
+            <g stroke="#fff" stroke-width="2" stroke-linecap="round">
+              <path d="M-6 -16 v-7 M0 -16 v-7 M6 -16 v-7 M12 -16 v-7"/>
+            </g>
+            <rect x="10" y="-4" width="74" height="8" rx="4" fill="#e8eef6" stroke="#8fa0b4" stroke-width="1.2"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="play-bar">
+      <span data-i18n="playLeft">Plaque left</span><b id="play-left">0</b>
+      <button class="play-reset" id="play-reset" aria-label="Brush again">↺</button>
+    </div>
+    <div class="play-done" id="play-done" hidden></div>
+  </div>
+</div>
+
 <div id="help-overlay" class="overlay" hidden>
   <div class="overlay-card">
     <h2 id="help-title">How to brush well</h2>
@@ -238,6 +291,7 @@
 <script src="js/scene.js"></script>
 <script src="../shared/lesson.js"></script>
 <script src="js/main.js"></script>
+<script src="js/play.js"></script>
 <script src="../pwa.js"></script>
 </body>
 </html>
