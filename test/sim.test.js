@@ -1176,6 +1176,7 @@ console.log('\n— Language gate —');
 
   eq('the gate needs five correct sums', ARG.langGate.need, 5);
   eq('  → with eight number options each', ARG.langGate.options, 8);
+  eq('  → and restarts after 20 wrong', ARG.langGate.maxWrong, 20);
   eq('  → and grants five minutes', ARG.langGate.seconds, 300);
 
   ARG.i18n.setLang('en');

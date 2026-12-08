@@ -3,8 +3,9 @@
 
    Chinese is the default. Tapping the language button opens a
    one-digit addition quiz with eight number buttons per question.
-   A wrong answer moves to the next question; all five must be correct
-   to unlock English for five minutes. A countdown runs, then the app
+   A wrong answer moves to a new question and does not count; the child
+   keeps going until five correct, and more than 20 wrong restarts.
+   Five correct answers unlock English for five minutes. A countdown runs, then the app
    returns to Chinese.
 
    Loaded after shared/store.js and before the page's i18n.
@@ -15,6 +16,7 @@ window.ARG = window.ARG || {};
 
   const NEED = 5;
   const OPTIONS = 8;
+  const MAX_WRONG = 20;
   const SECONDS = 300;
   const KEY = 'arg.enUntil';
   const store = ARG.store || { get: () => null, set: () => {} };
@@ -28,8 +30,8 @@ window.ARG = window.ARG || {};
     store.set('arg.lang', 'en');
   }
 
-  let chip = null, quiz = null, qEl = null, optsEl = null, progEl = null, fbEl = null, retryEl = null;
-  let correct = 0, answered = 0, a = 0, b = 0, busy = false, done = false, timer = 0;
+  let chip = null, quiz = null, qEl = null, optsEl = null, progEl = null, fbEl = null;
+  let correct = 0, wrong = 0, a = 0, b = 0, busy = false, done = false, timer = 0;
 
   function active() { return until > Date.now(); }
   function remaining() { return Math.max(0, until - Date.now()); }
@@ -72,12 +74,11 @@ window.ARG = window.ARG || {};
     quiz.innerHTML =
       '<div class="overlay-card lang-quiz-card" role="dialog" aria-modal="true" aria-labelledby="lang-quiz-title">' +
         '<h2 id="lang-quiz-title">数学小测验</h2>' +
-        '<p class="lang-quiz-sub">每题 8 个数字选项。选错会进入下一题；5 题全对才能切换 English 5 分钟。</p>' +
+        '<p class="lang-quiz-sub">每题 8 个数字选项。选错会换一题，但不算答对；答对 5 题才能切换。错超过 20 次会重新开始。</p>' +
         '<div class="lang-quiz-q" id="lang-quiz-question">…</div>' +
         '<div class="lang-quiz-options" id="lang-quiz-options"></div>' +
         '<div class="lang-quiz-progress" id="lang-quiz-progress">0 / 5</div>' +
         '<div class="lang-quiz-feedback" id="lang-quiz-feedback"></div>' +
-        '<button class="lang-quiz-submit" id="lang-quiz-retry" type="button" hidden>再来一次</button>' +
         '<button class="lang-quiz-cancel" id="lang-quiz-close" type="button">取消</button>' +
       '</div>';
     document.body.appendChild(quiz);
@@ -86,7 +87,6 @@ window.ARG = window.ARG || {};
     optsEl = document.getElementById('lang-quiz-options');
     progEl = document.getElementById('lang-quiz-progress');
     fbEl = document.getElementById('lang-quiz-feedback');
-    retryEl = document.getElementById('lang-quiz-retry');
 
     if (optsEl) {
       optsEl.addEventListener('click', e => {
@@ -94,7 +94,6 @@ window.ARG = window.ARG || {};
         if (b) choose(+b.dataset.value);
       });
     }
-    if (retryEl) retryEl.addEventListener('click', openQuiz);
     const close = document.getElementById('lang-quiz-close');
     if (close) close.addEventListener('click', closeQuiz);
     quiz.addEventListener('click', e => { if (e.target === quiz) closeQuiz(); });
@@ -135,8 +134,7 @@ window.ARG = window.ARG || {};
     b = 1 + Math.floor(Math.random() * 9);
     busy = false;
     if (qEl) qEl.textContent = a + ' + ' + b + ' = ?';
-    if (progEl) progEl.textContent = correct + ' / ' + NEED;
-    if (retryEl) retryEl.hidden = true;
+    if (progEl) progEl.textContent = correct + ' / ' + NEED + (wrong ? ' · ✗ ' + wrong : '');
     feedback('', true);
     renderOptions(a + b);
   }
@@ -149,24 +147,29 @@ window.ARG = window.ARG || {};
       Array.prototype.forEach.call(btns, b => { b.disabled = true; });
     }
 
-    answered++;
     if (v === a + b) {
       correct++;
       feedback('✔ 对了！', true);
     } else {
-      feedback('✘ 下一题。', false);
+      wrong++;
+      feedback('✘ 换一题。已错 ' + wrong + ' / ' + MAX_WRONG + '。', false);
     }
-    if (progEl) progEl.textContent = correct + ' / ' + NEED;
+    if (progEl) progEl.textContent = correct + ' / ' + NEED + (wrong ? ' · ✗ ' + wrong : '');
 
-    if (answered >= NEED) {
-      if (correct === NEED) {
-        done = true;
-        feedback('✔ 5 / 5 — 正在切换到 English…', true);
-        setTimeout(pass, 700);
-      } else {
-        feedback('你答对了 ' + correct + ' / ' + NEED + '，要全部正确才能切换。再来一次。', false);
-        if (retryEl) retryEl.hidden = false;
-      }
+    if (correct >= NEED) {
+      done = true;
+      feedback('✔ 5 / 5 — 正在切换到 English…', true);
+      setTimeout(pass, 700);
+      return;
+    }
+
+    if (wrong > MAX_WRONG) {
+      feedback('错太多（超过 20 次），重新开始。', false);
+      setTimeout(() => {
+        correct = 0;
+        wrong = 0;
+        newQuestion();
+      }, 1000);
       return;
     }
 
@@ -177,11 +180,10 @@ window.ARG = window.ARG || {};
     ensureQuiz();
     if (!quiz) return;
     correct = 0;
-    answered = 0;
+    wrong = 0;
     busy = false;
     done = false;
     if (progEl) progEl.textContent = '0 / ' + NEED;
-    if (retryEl) retryEl.hidden = true;
     newQuestion();
     quiz.hidden = false;
   }
@@ -244,7 +246,7 @@ window.ARG = window.ARG || {};
 
   ARG.langGate = {
     request, switchToChinese, active, remaining,
-    need: NEED, options: OPTIONS, seconds: SECONDS
+    need: NEED, options: OPTIONS, maxWrong: MAX_WRONG, seconds: SECONDS
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

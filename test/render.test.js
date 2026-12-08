@@ -1285,7 +1285,9 @@ console.log('\n— Language gate —');
   eq('  → eight number options', /OPTIONS\s*=\s*8/.test(gate) && /lang-quiz-options/.test(gate), true);
   eq('  → no OS number input', /lang-quiz-input/.test(gate), false);
   eq('  → a wrong choice moves to the next question',
-     /answered\+\+/.test(gate) && /setTimeout\(newQuestion/.test(gate), true);
+     /wrong\+\+/.test(gate) && /setTimeout\(newQuestion/.test(gate), true);
+  eq('  → more than 20 wrong restarts the quiz',
+     /MAX_WRONG\s*=\s*20/.test(gate) && /wrong > MAX_WRONG/.test(gate), true);
   eq('  → the timeout returns to Chinese', /switchToChinese/.test(gate), true);
 }
 
