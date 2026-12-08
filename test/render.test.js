@@ -1289,6 +1289,20 @@ console.log('\n— Language gate —');
   eq('  → the timeout returns to Chinese', /switchToChinese/.test(gate), true);
 }
 
+/* ─────────── Play layer across every activity ─────────── */
+console.log('\n— Play layer across every activity —');
+{
+  const config = fs.readFileSync(path.join(WWW, 'shared', 'playconfig.js'), 'utf8');
+  const dirs = ['aircond','food','train','breath','aircare','toilet','indah','hood','laundry','tree','sandwich','waterhome','cycle','weather','engine','electric','magnet','light','sunbear','speaker','computer','power','safety','motor','camera','testpanel','kitlab','ear','eye','rainbow','baggage','restaurant','biomes'];
+  eq('every non-teeth activity has a Play config', (config.match(/^\s+\w+: C\(/gm) || []).length, dirs.length);
+  const missing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/shared\/playkit\.js/.test(h) || !new RegExp('data-page="' + d + '"').test(h);
+  });
+  eq('  → every page loads it and names its activity', missing.join(',') || 'none', 'none');
+  eq('  → reaching the good range awards mastery stars', /award\(cfg\.sticker, 3\)/.test(fs.readFileSync(path.join(WWW, 'shared', 'playkit.js'), 'utf8')), true);
+}
+
 /* ─────────── Play mode: direct brushing ─────────── */
 console.log('\n— Play mode: Brush Your Teeth —');
 {

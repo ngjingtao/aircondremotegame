@@ -439,3 +439,47 @@ button{ min-height:28px; }
   .lang-quiz-options{gap:5px;}
   .lang-opt{font-size:17px;padding:9px 2px;}
 }
+
+/* shared Play experiment */
+.pk-overlay{padding:16px;}
+.pk-card{
+  width:min(480px,96vw);max-height:92vh;overflow:auto;
+  border-radius:20px;padding:16px 18px 18px;
+  background:linear-gradient(170deg,#132330,#0a1118);
+  border:1px solid rgba(140,200,240,.24);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);color:#e8eef8;
+}
+.pk-head{display:flex;align-items:center;gap:10px;}
+.pk-head h2{margin:0;flex:1;font-size:18px;color:#8fd0ff;}
+.pk-close{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);color:#e8eef8;font-size:22px;line-height:1;cursor:pointer;
+}
+.pk-intro{margin:6px 0 12px;font-size:12px;line-height:1.5;color:#9fb3c6;}
+.pk-control{padding:10px 12px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);}
+.pk-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#cfe0f0;margin-bottom:8px;}
+.pk-row b{margin-left:auto;font-size:17px;color:#ffd166;}
+.pk-range{width:100%;accent-color:#5fb6ef;height:26px;cursor:pointer;}
+.pk-scale{display:flex;justify-content:space-between;font-size:10px;color:#7f93a6;margin-top:2px;}
+.pk-outcome{
+  display:flex;align-items:center;gap:9px;margin-top:12px;min-height:48px;
+  padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.45;
+  background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.22);color:#ffe9b0;
+}
+.pk-outcome.ok{background:rgba(61,220,132,.12);border-color:rgba(61,220,132,.4);color:#b8f5cf;}
+.pk-emoji{font-size:20px;}
+.pk-actions{display:flex;gap:8px;margin-top:12px;}
+.pk-reset{
+  flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.07);color:#e8eef8;font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+}
+.pk-done{
+  flex:0 0 88px;padding:10px;border-radius:10px;border:1px solid #3d90d0;
+  background:linear-gradient(180deg,#bfe8ff,#7fc4f5);color:#06344f;font:inherit;font-size:12px;font-weight:900;cursor:pointer;
+}
+@media (max-width:520px){
+  .pk-overlay{padding:8px;}
+  .pk-card{padding:13px 13px 14px;border-radius:16px;}
+  .pk-head h2{font-size:16px;}
+  .pk-intro{font-size:11px;}
+}

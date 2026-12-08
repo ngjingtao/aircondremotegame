@@ -1688,13 +1688,31 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        386 assertions over the thirty-four activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     470 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     473 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
 capacitor.config.json
 .github/workflows/android.yml           runs the tests, then builds the APK
 ```
+
+## Play mode across every activity
+
+Every activity now has a **▶ Play** layer. Learn/demo modes stay exactly as they were; the ▶ adds one
+focused experiment on top:
+
+- **33 activities** use the shared `shared/playconfig.js` + `shared/playkit.js`.
+- Each has one meaningful control (temperature, chew, brake, oxygen, load, rainfall, focus, voltage,
+  angle, frequency, aperture…), a live consequence and a target band.
+- Reaching the band awards **three mastery stars** on that activity's existing sticker.
+- No timer: explore freely and press **Try a different setting** to reset.
+- **Brush Your Teeth** keeps its bespoke direct-brushing Play mode (20 plaque spots).
+
+The Play layer is bilingual and uses the same language gate. It is intentionally one experiment per
+activity so the child gets a **predict → adjust → see the consequence → try again** loop without
+turning every lesson into a different control scheme.
+
+---
 
 ## Tests
 
