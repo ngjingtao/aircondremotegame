@@ -1689,7 +1689,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        387 assertions over the thirty-four activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     474 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     482 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1699,19 +1699,29 @@ capacitor.config.json
 
 ## Play mode across every activity
 
-Every activity now has a **▶ Play** layer. Learn/demo modes stay exactly as they were; the ▶ adds one
-focused experiment on top:
+Every activity now has a **▶ Play** layer. Learn/demo modes stay exactly as they were.
 
-- **33 activities** use the shared `shared/playconfig.js` + `shared/playkit.js`.
-- Each has one meaningful control (temperature, chew, brake, oxygen, load, rainfall, focus, voltage,
-  angle, frequency, aperture…), a live consequence and a target band.
-- Reaching the band awards **three mastery stars** on that activity's existing sticker.
-- No timer: explore freely and press **Try a different setting** to reset.
-- **Brush Your Teeth** keeps its bespoke direct-brushing Play mode (20 plaque spots).
+### Bespoke Play modes — all three phases
 
-The Play layer is bilingual and uses the same language gate. It is intentionally one experiment per
-activity so the child gets a **predict → adjust → see the consequence → try again** loop without
-turning every lesson into a different control scheme.
+- **Phase 1:** Brush Your Teeth (direct brushing), Electricity (build and close a circuit),
+  Magnets (drag the magnet and collect iron), Light (lamp/mirror), Eye (distance + focus),
+  Rainbow (spray + 42° angle).
+- **Phase 2:** Water Cycle (route the drop through stages), Toilet fault clinic, Indah Water
+  operator, Water at Home valve order, Car Engine crank through 720°, Ear sound lab,
+  Electrical Safety hazard room.
+- **Phase 3:** Aircond room/window control, Train signal + switch, Laundry sorting,
+  Breathing gas exchange, Motor voltage/load, Camera exposure mission, Test panel fault diagnosis.
+
+That is **20 bespoke games** with real manipulation, consequences and mastery stars. No timers.
+Each keeps the original Learn/demo screen behind it.
+
+### Shared experiment layer
+
+The other **14 activities** use `shared/playconfig.js` + `shared/playkit.js`: one meaningful
+control (chew, fan, rainfall, load, belt speed, frequency, aperture…), a live consequence and a
+target band, also worth three mastery stars.
+
+The Play layer is bilingual and uses the same language gate.
 
 ---
 

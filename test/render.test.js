@@ -1305,6 +1305,53 @@ console.log('\n— Play layer across every activity —');
   eq('  → reaching the good range awards mastery stars', /award\(cfg\.sticker, 3\)/.test(fs.readFileSync(path.join(WWW, 'shared', 'playkit.js'), 'utf8')), true);
 }
 
+/* ─────────── Phase 1 bespoke games ─────────── */
+console.log('\n— Phase 1 bespoke games —');
+{
+  const dirs = ['electric','magnet','light','eye','rainbow'];
+  const missing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/id="btn-play"/.test(h) || !/playlab\.css/.test(h) || !/js\/play\.js/.test(h);
+  });
+  eq('all five Phase 1 pages have a bespoke Play hook', missing.join(',') || 'none', 'none');
+  eq('  → Electricity builds and closes a circuit',
+     /slot-battery/.test(fs.readFileSync(path.join(WWW, 'electric', 'js', 'play.js'), 'utf8')), true);
+  eq('  → Magnets drag and collect iron',
+     /pointerdown/.test(fs.readFileSync(path.join(WWW, 'magnet', 'js', 'play.js'), 'utf8')), true);
+  eq('  → Light and Eye use live controls',
+     /shadowWidth/.test(fs.readFileSync(path.join(WWW, 'light', 'js', 'play.js'), 'utf8')) &&
+     /required/.test(fs.readFileSync(path.join(WWW, 'eye', 'js', 'play.js'), 'utf8')), true);
+  eq('  → Rainbow appears at the target angle',
+     /pl-arcs/.test(fs.readFileSync(path.join(WWW, 'rainbow', 'js', 'play.js'), 'utf8')), true);
+}
+
+/* ─────────── Phase 2 and 3 bespoke games ─────────── */
+console.log('\n— Phase 2 and 3 bespoke games —');
+{
+  const dirs = ['cycle','toilet','indah','waterhome','engine','ear','safety','aircond','train','laundry','breath','motor','camera','testpanel'];
+  const missing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/id="btn-play"/.test(h) || !/shared\/playlab\.css/.test(h) || !/js\/play\.js/.test(h);
+  });
+  eq('all fourteen Phase 2/3 pages have a bespoke Play hook', missing.join(',') || 'none', 'none');
+  eq('  → Phase 2 mechanics exist',
+     /STAGES/.test(fs.readFileSync(path.join(WWW, 'cycle', 'js', 'play.js'), 'utf8')) &&
+     /CASES/.test(fs.readFileSync(path.join(WWW, 'toilet', 'js', 'play.js'), 'utf8')) &&
+     /oxygen/.test(fs.readFileSync(path.join(WWW, 'indah', 'js', 'play.js'), 'utf8')) &&
+     /data-valve/.test(fs.readFileSync(path.join(WWW, 'waterhome', 'js', 'play.js'), 'utf8')) &&
+     /crank/.test(fs.readFileSync(path.join(WWW, 'engine', 'js', 'play.js'), 'utf8')) &&
+     /pl-freq/.test(fs.readFileSync(path.join(WWW, 'ear', 'js', 'play.js'), 'utf8')) &&
+     /HAZARDS/.test(fs.readFileSync(path.join(WWW, 'safety', 'js', 'play.js'), 'utf8')), true);
+  eq('  → Phase 3 mechanics exist',
+     /pl-win/.test(fs.readFileSync(path.join(WWW, 'aircond', 'js', 'play.js'), 'utf8')) &&
+     /pl-signal/.test(fs.readFileSync(path.join(WWW, 'train', 'js', 'play.js'), 'utf8')) &&
+     /data-bin/.test(fs.readFileSync(path.join(WWW, 'laundry', 'js', 'play.js'), 'utf8')) &&
+     /pl-add-o2/.test(fs.readFileSync(path.join(WWW, 'breath', 'js', 'play.js'), 'utf8')) &&
+     /pl-fan/.test(fs.readFileSync(path.join(WWW, 'motor', 'js', 'play.js'), 'utf8')) &&
+     /pl-ap/.test(fs.readFileSync(path.join(WWW, 'camera', 'js', 'play.js'), 'utf8')) &&
+     /data-test/.test(fs.readFileSync(path.join(WWW, 'testpanel', 'js', 'play.js'), 'utf8')), true);
+}
+
 /* ─────────── Play mode: direct brushing ─────────── */
 console.log('\n— Play mode: Brush Your Teeth —');
 {

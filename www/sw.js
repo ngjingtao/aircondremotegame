@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-34-6';
+const CACHE = 'play-learn-34-8';
 
 const ASSETS = [
   './',
@@ -34,6 +34,8 @@ const ASSETS = [
   'shared/audio.js',
   'shared/playconfig.js',
   'shared/playkit.js',
+  'shared/playlab.js',
+  'shared/playlab.css',
   'shared/voice.js',
   'shared/shell.js',
   'shared/a11y.js',
@@ -292,6 +294,28 @@ const ASSETS = [
   'teeth/js/scene.js',
   'teeth/js/main.js',
   'teeth/js/play.js',
+
+  'electric/js/play.js',
+  'magnet/js/play.js',
+  'light/js/play.js',
+  'eye/js/play.js',
+  'rainbow/js/play.js',
+
+  'cycle/js/play.js',
+  'toilet/js/play.js',
+  'indah/js/play.js',
+  'waterhome/js/play.js',
+  'engine/js/play.js',
+  'ear/js/play.js',
+  'safety/js/play.js',
+
+  'aircond/js/play.js',
+  'train/js/play.js',
+  'laundry/js/play.js',
+  'breath/js/play.js',
+  'motor/js/play.js',
+  'camera/js/play.js',
+  'testpanel/js/play.js',
 
   'biomes/index.html',
   'biomes/biomes.css',

@@ -1,0 +1,71 @@
+/* bespoke Play games */
+.playlab-overlay{padding:16px;}
+.playlab-card{
+  width:min(560px,96vw);max-height:94vh;overflow:auto;
+  border-radius:20px;padding:14px 16px 16px;
+  background:linear-gradient(170deg,#132330,#0a1118);
+  border:1px solid rgba(140,200,240,.24);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);color:#e8eef8;
+}
+.playlab-head{display:flex;align-items:center;gap:10px;}
+.playlab-head h2{margin:0;flex:1;font-size:19px;color:#8fd0ff;}
+.playlab-close{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);color:#e8eef8;font-size:22px;line-height:1;cursor:pointer;
+}
+.playlab-sub{margin:6px 0 10px;font-size:12px;line-height:1.45;color:#9fb3c6;}
+.playlab-body{display:flex;flex-direction:column;gap:8px;}
+.playlab-scene{width:100%;border-radius:14px;overflow:hidden;background:#0c1720;border:1px solid rgba(140,200,240,.18);}
+.playlab-scene svg{display:block;width:100%;height:auto;touch-action:none;}
+.playlab-row{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfe0f0;font-weight:800;}
+.playlab-row b{margin-left:auto;color:#ffd166;font-size:16px;}
+.playlab-range{width:100%;accent-color:#5fb6ef;height:26px;}
+.playlab-note{font-size:11px;line-height:1.4;color:#9fb3c6;min-height:30px;}
+.playlab-note.ok{color:#b8f5cf;}
+.playlab-btn{
+  padding:10px 14px;border-radius:10px;border:1px solid #3d90d0;
+  background:linear-gradient(180deg,#bfe8ff,#7fc4f5);color:#06344f;
+  font:inherit;font-size:12px;font-weight:900;cursor:pointer;
+}
+.playlab-btn.ghost{background:rgba(255,255,255,.07);color:#e8eef8;border-color:rgba(255,255,255,.18);}
+.playlab-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.playlab-done{
+  margin-top:8px;padding:9px 12px;border-radius:10px;text-align:center;
+  background:rgba(61,220,132,.14);border:1px solid rgba(61,220,132,.4);
+  color:#b8f5cf;font-size:12px;font-weight:800;
+}
+.playlab-done[hidden]{display:none;}
+.playlab-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.playlab-part{
+  padding:9px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#e8eef8;font:inherit;font-size:11px;font-weight:800;cursor:pointer;
+}
+.playlab-part:disabled{opacity:.45;}
+.playlab-part.used{opacity:.35;}
+.playlab-part.on{background:rgba(61,220,132,.18);border-color:rgba(61,220,132,.5);}
+@media (max-width:520px){ .playlab-card{padding:11px 11px 13px;} .playlab-head h2{font-size:16px;} }
+
+/* game pieces */
+.pl-slot{fill:rgba(255,255,255,.04);stroke:#5f7188;stroke-width:2;stroke-dasharray:5 4;}
+.pl-slot.filled{fill:rgba(61,220,132,.10);stroke:#3ddc84;stroke-dasharray:none;}
+.pl-wire{stroke:#8fa0b4;stroke-width:4;fill:none;stroke-linecap:round;}
+.pl-wire.live{stroke:#ffd166;stroke-dasharray:6 6;animation:plFlow .5s linear infinite;}
+@keyframes plFlow{to{stroke-dashoffset:-12;}}
+.pl-bulb{fill:#3a4654;stroke:#8fa0b4;stroke-width:1.5;transition:fill .2s,filter .2s;}
+.pl-bulb.lit{fill:#ffe9a8;filter:drop-shadow(0 0 16px #ffd166);}
+.pl-switch{fill:#2b3542;stroke:#8fa0b4;stroke-width:1.5;cursor:pointer;}
+.pl-switch.on{fill:#3ddc84;}
+.pl-object{transition:opacity .2s,transform .2s;transform-box:fill-box;transform-origin:center;}
+.pl-object.collected{opacity:0;transform:scale(.2);}
+.pl-magnet{cursor:grab;}
+.pl-magnet:active{cursor:grabbing;}
+.pl-rainbow{opacity:0;transition:opacity .3s;}
+.pl-rainbow.show{opacity:1;}
+.pl-shadow{fill:#05080d;opacity:.55;}
+.pl-eye-blur{transition:filter .2s;}
+.pl-image{transition:filter .2s;}
+.pl-image.blur-sm{filter:blur(3px);}
+.pl-image.blur-lg{filter:blur(7px);}
+.pl-fan{transform-box:fill-box;transform-origin:center;animation:plSpin 2.2s linear infinite;animation-play-state:paused;}
+.pl-fan.on{animation-play-state:running;}
+@keyframes plSpin{to{transform:rotate(360deg);}}
