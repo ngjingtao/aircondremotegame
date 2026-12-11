@@ -103,6 +103,7 @@
 .tile-restaurant .tile-art{background:linear-gradient(160deg,#3a2432,#1a1018);}
 .tile-teeth .tile-art{background:linear-gradient(160deg,#1a2a36,#0b1118);}
 .tile-biomes .tile-art{background:linear-gradient(160deg,#123a4a,#0a1f2c);}
+.tile-telegraph .tile-art{background:linear-gradient(160deg,#2a1a12,#120c08);}
 .tile-img{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;border-radius:inherit;display:block;

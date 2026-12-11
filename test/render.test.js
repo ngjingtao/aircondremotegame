@@ -368,7 +368,8 @@ const PAGES = [
   { dir: 'baggage', name: 'Airport Baggage' },
   { dir: 'restaurant', name: 'Bunny Restaurant', loop: false },
   { dir: 'teeth', name: 'Brush Your Teeth', loop: false },
-  { dir: 'biomes', name: 'Earth\u2019s Biomes', loop: false }
+  { dir: 'biomes', name: 'Earth\u2019s Biomes', loop: false },
+  { dir: 'telegraph', name: 'Morse Telegraph', loop: false }
 ];
 
 console.log('\n— Every page boots —');
@@ -973,26 +974,26 @@ console.log('\n— Home tiles —');
   const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
 
   const tiles = html.match(/class="tile tile-[a-z]+(?: [^"]*)?"/g) || [];
-  eq('the home screen has thirty-four tiles', tiles.length, 34);
+  eq('the home screen has thirty-five tiles', tiles.length, 35);
 
   /* level-1 groups make the larger collection navigable */
   const groupBlocks = html.match(/<section class="group"[\s\S]*?<\/section>/g) || [];
   eq('the home screen has seven groups', groupBlocks.length, 7);
   const groupCounts = groupBlocks.map(b => (b.match(/class="tile tile-/g) || []).length);
-  eq('  → grouped 3 / 4 / 3 / 4 / 7 / 5 / 8', groupCounts.join(','), '3,4,3,4,7,5,8');
+  eq('  → grouped 3 / 4 / 3 / 4 / 7 / 5 / 9', groupCounts.join(','), '3,4,3,4,7,5,9');
   const groupKeys = groupBlocks.map(b => (b.match(/data-group="([^"]+)"/) || [])[1]);
   eq('  → home, kitchen, water, nature, body, science, machines',
      groupKeys.join(','), 'home,kitchen,water,nature,body,science,machines');
   eq('  → every group has a heading', (html.match(/class="group-title"/g) || []).length, 7);
 
   const svgs = html.match(/class="tile-svg"[^>]*viewBox="([^"]+)"/g) || [];
-  eq('every tile is an illustration, not a stack of spans', svgs.length, 34);
+  eq('every tile is an illustration, not a stack of spans', svgs.length, 35);
   eq('  → all on one 96×96 canvas', svgs.every(s => /viewBox="0 0 96 96"/.test(s)), true);
 
   /* three depth layers — the parallax and the idle drift both count on them */
   const layer = n => (html.match(new RegExp('class="tl ' + n + '"', 'g')) || []).length;
   eq('every scene has a back, mid and front layer',
-     layer('back') === 34 && layer('mid') === 34 && layer('front') === 34, true);
+     layer('back') === 35 && layer('mid') === 35 && layer('front') === 35, true);
 
   /* the tile illustrations use one shared palette. Every paint a shape asks for
      has to exist, or the shape silently renders black — and a paint nobody uses
@@ -1049,7 +1050,7 @@ console.log('\n— The two-level menu —');
     speaker: 'machines', computer: 'machines', power: 'machines', safety: 'machines',
     motor: 'machines', camera: 'machines', testpanel: 'machines', kitlab: 'machines',
     ear: 'body', eye: 'body', rainbow: 'science', baggage: 'body', restaurant: 'kitchen',
-    teeth: 'body', biomes: 'nature'
+    teeth: 'body', biomes: 'nature', telegraph: 'machines'
   };
   const wrong = Object.keys(topicOf).filter(function (dir) {
     const page = fs.readFileSync(path.join(WWW, dir, 'index.html'), 'utf8');
@@ -1093,7 +1094,7 @@ console.log('\n— Phone and iPad layouts —');
   const panelPages = ['aircond', 'aircare', 'breath', 'cycle', 'engine', 'food', 'hood',
     'indah', 'laundry', 'sandwich', 'toilet', 'tree', 'waterhome', 'weather',
     'electric', 'magnet', 'light', 'sunbear', 'speaker', 'computer', 'power', 'safety',
-    'motor', 'camera', 'testpanel', 'kitlab', 'ear', 'eye', 'rainbow', 'baggage', 'restaurant', 'teeth', 'biomes'];
+    'motor', 'camera', 'testpanel', 'kitlab', 'ear', 'eye', 'rainbow', 'baggage', 'restaurant', 'teeth', 'biomes', 'telegraph'];
   const missing = panelPages.filter(p => {
     const js = fs.readFileSync(path.join(WWW, p, 'js', 'main.js'), 'utf8');
     return !/ARG\.shell\.isStacked\(\)/.test(js) || !/ARG\.shell\.stackPanel\(/.test(js);
@@ -1171,7 +1172,7 @@ console.log('\n— Sticker book on the home screen —');
 
   const p = boot('.');
   if (p.bootError) bad('home — boots', p.bootError);
-  else eq('the book draws itself on boot', p.document.getElementById('book-count').textContent, '0 / 39');
+  else eq('the book draws itself on boot', p.document.getElementById('book-count').textContent, '0 / 40');
 }
 
 /* ─────────── the science lab: steps, words and reading ─────────── */
@@ -1350,6 +1351,16 @@ console.log('\n— Phase 2 and 3 bespoke games —');
      /pl-fan/.test(fs.readFileSync(path.join(WWW, 'motor', 'js', 'play.js'), 'utf8')) &&
      /pl-ap/.test(fs.readFileSync(path.join(WWW, 'camera', 'js', 'play.js'), 'utf8')) &&
      /data-test/.test(fs.readFileSync(path.join(WWW, 'testpanel', 'js', 'play.js'), 'utf8')), true);
+}
+
+/* ─────────── Morse Telegraph ─────────── */
+console.log('\n— Morse Telegraph —');
+{
+  const html = fs.readFileSync(path.join(WWW, 'telegraph', 'index.html'), 'utf8');
+  const js = fs.readFileSync(path.join(WWW, 'telegraph', 'js', 'state.js'), 'utf8');
+  eq('the telegraph has a key and sounder', /tg-key/.test(html) && /tg-sounder/.test(html), true);
+  eq('  → six letters in the set', (js.match(/letter: '/g) || []).length, 6);
+  eq('  → the timing threshold is defined', /DOT\s*=\s*220/.test(js), true);
 }
 
 /* ─────────── Play mode: direct brushing ─────────── */

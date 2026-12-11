@@ -898,7 +898,7 @@ console.log('\n— The sticker book —');
   const p = ARG.progress;
 
   p.reset();
-  eq('the book has thirty-nine stickers', p.count, 39);
+  eq('the book has forty stickers', p.count, 40);
   eq('and starts empty', p.earned(), 0);
   eq('  → with no stars', p.total(), 0);
 
@@ -917,12 +917,12 @@ console.log('\n— The sticker book —');
   eq('the total adds the stars up', p.total(), 4);
 
   const book = p.book();
-  eq('every catalogue sticker is in the book', book.length, 39);
+  eq('every catalogue sticker is in the book', book.length, 40);
   eq('  → each knows its activity', book[0].activity, 'aircond');
   eq('  → and has a label to explain it', typeof book[0].label, 'string');
   const acts = {};
   book.forEach(c => { acts[c.activity] = (acts[c.activity] || 0) + 1; });
-  eq('every activity in the app contributes', Object.keys(acts).length, 34);
+  eq('every activity in the app contributes', Object.keys(acts).length, 35);
   eq('  → the two with missions contribute three each, the laundry two, the rest one',
      acts.aircond === 3 && acts.train === 3 && acts.laundry === 2 &&
      acts.tree === 1 && acts.sandwich === 1 && acts.waterhome === 1 &&
@@ -933,7 +933,7 @@ console.log('\n— The sticker book —');
      acts.motor === 1 && acts.camera === 1 && acts.testpanel === 1 &&
      acts.kitlab === 1 && acts.ear === 1 && acts.eye === 1 && acts.rainbow === 1 &&
      acts.baggage === 1 && acts.restaurant === 1 && acts.teeth === 1 &&
-     acts.biomes === 1, true);
+     acts.biomes === 1 && acts.telegraph === 1, true);
 
   /* a corrupt store must not take the home screen down with it */
   const ARG2 = load('shared', ['shared/progress.js']);
@@ -1164,6 +1164,38 @@ console.log('\n— Bunny Restaurant —');
   eq('five correct customers finish the shift', sim.s.done, true);
   eq('  → with all five paid', sim.s.score, 5);
   eq('  → and three stars for no mistakes', sim.stars(), 3);
+}
+
+console.log('\n— Morse Telegraph —');
+{
+  const ARG = load('telegraph', ['telegraph/js/state.js']);
+  const sim = ARG.sim;
+  sim.reset();
+  eq('the first letter is E', sim.round().letter, 'E');
+  sim.pressCode('.');
+  eq('a dot sends E', sim.s.score, 1);
+  sim.next();
+  eq('  → the next letter is T', sim.round().letter, 'T');
+  sim.pressCode('-');
+  eq('a dash sends T', sim.s.score, 2);
+
+  sim.reset();
+  sim.pressCode('-');
+  eq('the wrong code is a mistake', sim.s.mistakes, 1);
+  eq('  → and it stays on E', sim.round().letter, 'E');
+
+  sim.reset();
+  sim.press('hint');
+  eq('the hint reveals the code', sim.s.hint, true);
+
+  sim.reset();
+  for (const r of sim.ROUNDS) {
+    r.code.split('').forEach(c => sim.pressCode(c));
+    if (!sim.s.done) sim.next();
+  }
+  eq('all six letters finish the message', sim.s.done, true);
+  eq('  → with six sent', sim.s.score, 6);
+  eq('  → and three stars', sim.stars(), 3);
 }
 
 console.log('\n— Language gate —');

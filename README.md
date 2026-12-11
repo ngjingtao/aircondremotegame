@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **thirty-four** activities for a curious kid. The home screen shows thirty-four picture
+One little app, **thirty-five** activities for a curious kid. The home screen shows thirty-five picture
 tiles — tap one and you're in.
 
 ```
@@ -61,9 +61,9 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All thirty-four activities speak **English and 中文**, work offline, and are installable as an app.
+All thirty-five activities speak **English and 中文**, work offline, and are installable as an app.
 
-The thirty-four tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The thirty-five tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
@@ -74,7 +74,7 @@ and **Electricity & machines** (4).
 
 ### The two-level menu
 
-With thirty-four activities, the home is a **two-level menu** rather than one long scroll:
+With thirty-five activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the thirty-four activities together: a collection that
-every activity writes to. Thirty-nine stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the thirty-five activities together: a collection that
+every activity writes to. Forty stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -169,6 +169,7 @@ its render loop.
 | 🐰 Bunny Restaurant | 1 | serve five customers and give the right change |
 | 🦷 Brush Your Teeth | 1 | follow all six brushing steps |
 | 🌍 Earth’s Biomes | 1 | visit all five major biomes |
+| 📡 Morse Telegraph | 1 | send all six Morse letters |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1676,6 +1677,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ biomes.css                        globe + five biome landscapes
 │  └─ js/ i18n.js · state.js · scene.js · main.js
+├─ telegraph/                           ── activity 35 ──
+│  ├─ index.html
+│  ├─ telegraph.css                     key, sounder, wire, paper tape
+│  └─ js/ i18n.js · state.js · scene.js · panel.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1687,15 +1692,41 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        387 assertions over the thirty-four activities
+test/sim.test.js                        397 assertions over the thirty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     482 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     488 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
 capacitor.config.json
 .github/workflows/android.yml           runs the tests, then builds the APK
 ```
+
+## 35 · 📡 Morse Telegraph
+
+A working telegraph game in the machines group.
+
+| Part | What happens |
+|---|---|
+| **Key** | press and hold; release to send |
+| **Sounder** | the arm clicks down while current flows |
+| **Paper tape** | dots and dashes are recorded as marks |
+| **Six letters** | E · T · A · S · O · H |
+| **Timing** | under 220 ms = dot; longer = dash |
+| **DOT / DASH** | accessible buttons for the same code |
+
+### How it works
+
+1. Pressing the key closes an electrical circuit.
+2. Current runs from the battery through the wire to the sounder.
+3. The sounder's electromagnet pulls an iron armature down — **click**.
+4. Releasing the key opens the circuit; a spring pulls the armature back — **clack**.
+5. A short press is a **dot**; a press three times as long is a **dash**.
+6. Gaps separate parts (1 dot), letters (3 dots) and words (7 dots).
+
+Morse and Vail demonstrated the commercial telegraph in 1844. Operators read the clicks by ear or copied the tape; the same on/off idea later carried messages by radio. The help panel in the activity repeats this explanation with the common-letter chart.
+
+---
 
 ## Play mode across every activity
 
@@ -1742,7 +1773,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-four
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-five
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply

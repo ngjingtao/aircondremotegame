@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-34-8';
+const CACHE = 'play-learn-35-1';
 
 const ASSETS = [
   './',
@@ -322,7 +322,15 @@ const ASSETS = [
   'biomes/js/i18n.js',
   'biomes/js/state.js',
   'biomes/js/scene.js',
-  'biomes/js/main.js'
+  'biomes/js/main.js',
+
+  'telegraph/index.html',
+  'telegraph/telegraph.css',
+  'telegraph/js/i18n.js',
+  'telegraph/js/state.js',
+  'telegraph/js/scene.js',
+  'telegraph/js/panel.js',
+  'telegraph/js/main.js'
 ];
 
 self.addEventListener('install', event => {

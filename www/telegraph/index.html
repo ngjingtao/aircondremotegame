@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="摩尔斯电报：按下电键，用点和划发送字母，听音响器怎样把电流变成咔嗒声。" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="摩尔斯电报" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<title>摩尔斯电报 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="telegraph.css" />
+</head>
+<body data-page="telegraph">
+
+<div id="app">
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#machines" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand"><span class="tb-logo">📡</span><span class="tb-title" data-i18n="title">Morse Telegraph</span></div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudScore">Sent</span><b id="hud-score">0</b></div>
+      <div class="hud-chip hud-score"><span class="hud-label" data-i18n="hudRound">Letter</span><b id="hud-round">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="ctl-panel">
+      <div id="ctl-scaler"><div class="ctl" id="ctl">
+        <div class="fact-card" id="tg-fact"></div>
+
+        <div class="target-card">
+          <span class="tg-label" data-i18n="target">Send this letter</span>
+          <div class="target-main"><b id="tg-letter">E</b><i id="tg-code">·</i></div>
+          <div class="target-sub"><span data-i18n="round">Letter</span><b id="tg-round">1 / 6</b>
+            <button class="hint-btn" id="tg-hint" data-action="hint" data-i18n="hint">SHOW CODE</button></div>
+        </div>
+
+        <div class="tape-card">
+          <span class="tg-label" data-i18n="tape">Paper tape</span>
+          <div class="tape" id="tg-tape"></div>
+        </div>
+
+        <div class="feedback" id="tg-feedback"></div>
+
+        <div class="key-hint" data-i18n="keyHint">Press the key: a short tap is a dot, a longer press is a dash.</div>
+        <div class="key-buttons">
+          <button class="dot-btn" data-action="dot"><b>·</b><span data-i18n="dot">DOT</span></button>
+          <button class="dash-btn" data-action="dash"><b>—</b><span data-i18n="dash">DASH</span></button>
+        </div>
+
+        <div class="chart" id="tg-chart"></div>
+
+        <div class="run-row"><button class="clear-btn" data-action="reset" data-i18n="reset">NEW MESSAGE</button></div>
+
+        <div class="result" id="tg-result" hidden>
+          <div class="res-stars" id="tg-stars">★★★</div>
+          <p id="tg-res-text"></p>
+          <button class="clear-btn" data-action="reset" data-i18n="again">SEND AGAIN</button>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="scene">
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">Telegraph office</span>
+        <span class="scene-status" id="scene-status" data-i18n="factSend">Close the key…</span>
+      </div>
+      <div class="art-wrap">
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="tgDesk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a4a22"/><stop offset="100%" stop-color="#3a2412"/>
+            </linearGradient>
+            <linearGradient id="tgBrass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd166"/><stop offset="100%" stop-color="#b8862b"/>
+            </linearGradient>
+            <filter id="tgSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".45"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0d1a24"/>
+          <rect y="470" width="340" height="50" fill="#071016"/>
+          <rect x="18" y="300" width="304" height="170" rx="12" fill="url(#tgDesk)" stroke="#2a180a" stroke-width="2" filter="url(#tgSoft)"/>
+
+          <!-- battery -->
+          <g filter="url(#tgSoft)">
+            <rect x="28" y="360" width="66" height="66" rx="6" fill="#27323f" stroke="#5f7188" stroke-width="2"/>
+            <rect x="38" y="370" width="46" height="40" rx="3" fill="#3a4654"/>
+            <text x="61" y="394" text-anchor="middle" font-size="9" fill="#ffd166" font-family="system-ui">6 V</text>
+          </g>
+
+          <!-- wire -->
+          <path d="M94 382 C130 330 170 330 196 382" fill="none" stroke="#8fa0b4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M196 382 C230 330 270 330 292 380" fill="none" stroke="#8fa0b4" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- key -->
+          <g id="tg-key" transform="translate(120 350)">
+            <rect x="-42" y="22" width="84" height="16" rx="6" fill="#2a1a10"/>
+            <circle cx="0" cy="22" r="8" fill="#b8862b"/>
+            <g id="tg-lever" transform="rotate(-18 0 22)">
+              <rect x="-34" y="10" width="68" height="8" rx="4" fill="url(#tgBrass)" stroke="#7a4a16" stroke-width="1.2"/>
+              <circle cx="30" cy="12" r="7" fill="#e85d5d"/>
+            </g>
+            <rect x="-14" y="2" width="28" height="10" rx="3" fill="#3a2412"/>
+            <text x="0" y="62" text-anchor="middle" font-size="9" fill="#e8d7c0" font-family="system-ui">KEY</text>
+          </g>
+
+          <!-- sounder -->
+          <g id="tg-sounder" transform="translate(250 330)" filter="url(#tgSoft)">
+            <rect x="-34" y="35" width="68" height="18" rx="5" fill="#2a1a10"/>
+            <rect x="-20" y="10" width="40" height="28" rx="4" fill="#3a4654" stroke="#8fa0b4" stroke-width="1.4"/>
+            <path d="M-30 -4 a30 30 0 0 1 60 0" fill="none" stroke="#b8862b" stroke-width="4"/>
+            <g id="tg-arm" transform="rotate(-14 0 10)">
+              <rect x="-6" y="-28" width="12" height="42" rx="4" fill="url(#tgBrass)" stroke="#7a4a16" stroke-width="1.2"/>
+              <circle cx="0" cy="-28" r="6" fill="#ffd166"/>
+            </g>
+            <text x="0" y="72" text-anchor="middle" font-size="9" fill="#e8d7c0" font-family="system-ui">SOUNDER</text>
+          </g>
+
+          <!-- tape -->
+          <g>
+            <rect x="30" y="438" width="280" height="26" rx="4" fill="#f4efe4" stroke="#c8b8a8" stroke-width="1"/>
+            <g id="tg-tape-marks" fill="#3b2a16"></g>
+          </g>
+
+          <text x="170" y="500" text-anchor="middle" font-size="9" fill="#5f7188" font-family="system-ui">ONE WIRE · ON / OFF</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="help-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="help-title" data-i18n="helpTitle">How the telegraph works</h2>
+      <p id="help-sub" data-i18n="helpSub">One wire, a key and an electromagnet</p>
+      <div id="help-body"></div>
+      <button class="overlay-close" id="help-close">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>

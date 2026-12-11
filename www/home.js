@@ -86,6 +86,8 @@
       tileTeethSub: 'Six steps for two clean minutes, twice a day',
       tileBiomesTitle: 'Earth\u2019s Biomes',
       tileBiomesSub: 'Desert, forest, grassland, tundra and aquatic',
+      tileTelegraphTitle: 'Morse Telegraph',
+      tileTelegraphSub: 'Tap dots and dashes, and hear the sounder click',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -137,9 +139,10 @@
       stRest: 'Serve five customers and give the right change',
       stTeeth: 'Follow all six brushing steps',
       stBiomes: 'Visit all five major biomes',
+      stTelegraph: 'Send all six Morse letters',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Thirty-four activities',
+      helpTitle: 'Thirty-five activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -365,6 +368,8 @@
       tileTeethSub: '六个步骤，每天两次，每次两分钟',
       tileBiomesTitle: '地球的生物群系',
       tileBiomesSub: '沙漠、森林、草原、苔原和水域',
+      tileTelegraphTitle: '摩尔斯电报',
+      tileTelegraphSub: '点出点和划，听音响器咔嗒响',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -416,9 +421,10 @@
       stRest: '服务五位顾客，找回正确的零钱',
       stTeeth: '完成六个刷牙步骤',
       stBiomes: '走遍五大生物群系',
+      stTelegraph: '发送六个摩尔斯字母',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '三十四个小游戏',
+      helpTitle: '三十五个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -605,7 +611,8 @@
     baggage: { icon: '🧳', tint: '#f0a03a' },
     restaurant: { icon: '🐰', tint: '#e85d5d' },
     teeth: { icon: '🦷', tint: '#bfe8ff' },
-    biomes: { icon: '🌍', tint: '#6fbf5f' }
+    biomes: { icon: '🌍', tint: '#6fbf5f' },
+    telegraph: { icon: '📡', tint: '#ffd166' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.
