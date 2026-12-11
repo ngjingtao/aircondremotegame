@@ -1171,31 +1171,28 @@ console.log('\n— Morse Telegraph —');
   const ARG = load('telegraph', ['telegraph/js/state.js']);
   const sim = ARG.sim;
   sim.reset();
-  eq('the first letter is E', sim.round().letter, 'E');
-  sim.pressCode('.');
-  eq('a dot sends E', sim.s.score, 1);
-  sim.next();
-  eq('  → the next letter is T', sim.round().letter, 'T');
-  sim.pressCode('-');
-  eq('a dash sends T', sim.s.score, 2);
+  eq('the game sends five words', sim.s.words.length, 5);
+  eq('  → all five are different', new Set(sim.s.words.map(w => w.w)).size, 5);
+  eq('the timing threshold is a dot under 220 ms', sim.DOT, 220);
+
+  const firstLetter = sim.letter();
+  const firstCode = sim.code();
+  firstCode.split('').forEach(c => sim.pressCode(c));
+  eq('sending a full letter advances the letter', sim.s.li, 1);
+  eq('  → but the word score waits for the whole word', sim.s.score, 0);
 
   sim.reset();
-  sim.pressCode('-');
+  const wrong = sim.code()[0] === '.' ? '-' : '.';
+  sim.pressCode(wrong);
   eq('the wrong code is a mistake', sim.s.mistakes, 1);
-  eq('  → and it stays on E', sim.round().letter, 'E');
+  eq('  → and stays on the same letter', sim.s.li, 0);
 
   sim.reset();
   sim.press('hint');
   eq('the hint reveals the code', sim.s.hint, true);
 
   sim.reset();
-  for (const r of sim.ROUNDS) {
-    r.code.split('').forEach(c => sim.pressCode(c));
-    if (!sim.s.done) sim.next();
-  }
-  eq('all six letters finish the message', sim.s.done, true);
-  eq('  → with six sent', sim.s.score, 6);
-  eq('  → and three stars', sim.stars(), 3);
+  eq('a word has a meaning for 中文', sim.word().zh.length > 0, true);
 }
 
 console.log('\n— Language gate —');

@@ -1359,8 +1359,9 @@ console.log('\n— Morse Telegraph —');
   const html = fs.readFileSync(path.join(WWW, 'telegraph', 'index.html'), 'utf8');
   const js = fs.readFileSync(path.join(WWW, 'telegraph', 'js', 'state.js'), 'utf8');
   eq('the telegraph has a key and sounder', /tg-key/.test(html) && /tg-sounder/.test(html), true);
-  eq('  → six letters in the set', (js.match(/letter: '/g) || []).length, 6);
+  eq('  → five different words in the set', (js.match(/w: '/g) || []).length, 5);
   eq('  → the timing threshold is defined', /DOT\s*=\s*220/.test(js), true);
+  eq('  → there are no dot/dash shortcut buttons', /dot-btn/.test(html), false);
 }
 
 /* ─────────── Play mode: direct brushing ─────────── */

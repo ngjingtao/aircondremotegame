@@ -2,7 +2,7 @@
 (function () {
   const CW = 300, CH = 640;
   const $ = id => document.getElementById(id);
-  let toastTimer = null, downAt = 0, pressing = false;
+  let toastTimer = null, downAt = 0, pressing = false, holdTimer = 0;
   let actx = null, osc = null, gain = null;
 
   function toast(text, good) {
@@ -61,6 +61,11 @@
     osc = null; gain = null;
   }
 
+  function updateHold() {
+    const el = $('tg-hold');
+    if (el && pressing) el.textContent = ((performance.now() - downAt) / 1000).toFixed(2) + ' s';
+  }
+
   function keyDown() {
     if (pressing) return;
     pressing = true;
@@ -68,15 +73,20 @@
     ARG.scene.setPressed(true);
     toneOn();
     if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+    holdTimer = setInterval(updateHold, 50);
+    updateHold();
   }
 
   function keyUp() {
     if (!pressing) return;
     pressing = false;
+    clearInterval(holdTimer);
     ARG.scene.setPressed(false);
     toneOff();
     const ms = performance.now() - downAt;
     const code = ms >= ARG.sim.DOT ? '-' : '.';
+    const hold = $('tg-hold');
+    if (hold) hold.textContent = (ms / 1000).toFixed(2) + ' s · ' + (code === '.' ? '·' : '—');
     ARG.sim.pressCode(code);
     after();
   }
@@ -166,6 +176,11 @@
     setTimeout(layout, 60);
     setTimeout(layout, 400);
 
+    document.addEventListener('arg:telegraph', () => {
+      ARG.panel.render();
+      ARG.scene.render();
+    });
+
     document.addEventListener('arg:lang', () => {
       ARG.panel.refresh();
       ARG.panel.render();
@@ -174,7 +189,6 @@
 
     ARG.panel.render();
     ARG.scene.render();
-    if (!window.__tgStart) { window.__tgStart = true; }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

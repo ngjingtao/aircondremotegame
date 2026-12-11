@@ -1,4 +1,4 @@
-/* telegraph/js/panel.js — letter, tape and controls */
+/* telegraph/js/panel.js — word, current letter and tape */
 window.ARG = window.ARG || {};
 
 ARG.panel = (function () {
@@ -8,12 +8,16 @@ ARG.panel = (function () {
   function $(id) { return document.getElementById(id); }
   function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
   function sym(c) { return c === '.' ? '·' : '—'; }
+  function codeStr(w) { return w.split('').map(ch => ARG.sim.MORSE[ch] || '').join(' '); }
 
   function build(handler) {
     onAction = handler;
     els.fact = $('tg-fact');
+    els.word = $('tg-word');
+    els.meaning = $('tg-meaning');
     els.letter = $('tg-letter');
     els.code = $('tg-code');
+    els.letters = $('tg-letters');
     els.round = $('tg-round');
     els.tape = $('tg-tape');
     els.feedback = $('tg-feedback');
@@ -25,8 +29,8 @@ ARG.panel = (function () {
     els.chart = $('tg-chart');
 
     if (els.chart) {
-      els.chart.innerHTML = ARG.sim.ROUNDS.map(r =>
-        '<span><b>' + r.letter + '</b><i>' + r.code.split('').map(sym).join(' ') + '</i></span>'
+      els.chart.innerHTML = ARG.sim.WORDS.map(w =>
+        '<span title="' + w.w + '"><b>' + w.w + '</b><i>' + codeStr(w.w) + '</i></span>'
       ).join('');
     }
 
@@ -47,15 +51,26 @@ ARG.panel = (function () {
   function render() {
     const S = ARG.sim.s;
     const t = T();
-    const r = ARG.sim.round();
+    const w = ARG.sim.word();
+    const ch = ARG.sim.letter();
 
     const fk = ARG.sim.factKey();
     if (fk !== lastFact) { lastFact = fk; setText(els.fact, t(fk)); }
 
-    setText(els.letter, r.letter);
-    setText(els.code, S.hint || S.feedbackOk ? r.code.split('').map(sym).join(' ') : '? ? ?');
-    setText(els.round, Math.min(S.i + 1, ARG.sim.ROUNDS.length) + ' / ' + ARG.sim.ROUNDS.length);
-    setText(els.hudRound, Math.min(S.i + 1, ARG.sim.ROUNDS.length) + ' / ' + ARG.sim.ROUNDS.length);
+    setText(els.word, w.w);
+    setText(els.meaning, ARG.i18n.lang === 'en' ? '' : w.zh);
+    setText(els.letter, ch);
+    setText(els.code, (S.hint || S.feedbackOk) ? ARG.sim.code().split('').map(sym).join(' ') : '? ? ?');
+
+    if (els.letters) {
+      els.letters.innerHTML = w.w.split('').map((c, i) => {
+        const state = i < S.li ? ' done' : (i === S.li ? ' current' : '');
+        return '<span class="wletter' + state + '">' + c + '</span>';
+      }).join('');
+    }
+
+    setText(els.round, Math.min(S.wi + 1, S.words.length) + ' / ' + S.words.length);
+    setText(els.hudRound, Math.min(S.wi + 1, S.words.length) + ' / ' + S.words.length);
     setText(els.score, String(S.score));
 
     if (els.tape) {
@@ -73,7 +88,7 @@ ARG.panel = (function () {
     if (S.done) {
       const st = ARG.sim.stars();
       setText(els.stars, '★★★☆☆☆'.slice(3 - st, 6 - st));
-      setText(els.resText, t('resultText').replace('{s}', S.score).replace('{n}', ARG.sim.ROUNDS.length).replace('{m}', S.mistakes));
+      setText(els.resText, t('resultText').replace('{s}', S.score).replace('{n}', S.words.length).replace('{m}', S.mistakes));
     }
   }
 

@@ -106,7 +106,7 @@ visit, add only that lesson's six files to `ASSETS`, not all 71.
 npm test
 ```
 
-Expected today: **397** simulation + **45** voice + **488** render, 0 failed.
+Expected today: **396** simulation + **45** voice + **489** render, 0 failed.
 The render suite checks every lesson has the `#art-plate` slot, loads
 `shared/art.js`, and asks for its plate on each step.
 

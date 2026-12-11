@@ -1,22 +1,39 @@
-/* telegraph/js/state.js — send Morse with a telegraph key */
+/* telegraph/js/state.js — send whole words with a real telegraph key */
 window.ARG = window.ARG || {};
 
 ARG.sim = (function () {
 
-  const ROUNDS = [
-    { letter: 'E', code: '.' },
-    { letter: 'T', code: '-' },
-    { letter: 'A', code: '.-' },
-    { letter: 'S', code: '...' },
-    { letter: 'O', code: '---' },
-    { letter: 'H', code: '....' }
+  const MORSE = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.',
+    H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.',
+    O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-',
+    V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..'
+  };
+
+  const WORDS = [
+    { w: 'CAT', zh: '猫' },
+    { w: 'DOG', zh: '狗' },
+    { w: 'SUN', zh: '太阳' },
+    { w: 'HAT', zh: '帽子' },
+    { w: 'BIRD', zh: '鸟' }
   ];
 
   const DOT = 220;           // ms: shorter is a dot, longer a dash
 
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
   function fresh() {
     return {
-      i: 0, input: '', score: 0, mistakes: 0,
+      words: shuffle(WORDS).slice(0, 5),
+      wi: 0, li: 0, input: '',
+      score: 0, mistakes: 0,
       busy: false, done: false, hint: false,
       feedback: '', feedbackOk: false
     };
@@ -24,8 +41,9 @@ ARG.sim = (function () {
 
   let S = fresh();
 
-  function round() { return ROUNDS[S.i] || ROUNDS[ROUNDS.length - 1]; }
-  function code() { return round().code; }
+  function word() { return S.words[S.wi] || S.words[S.words.length - 1]; }
+  function letter() { return word().w[S.li] || word().w[word().w.length - 1]; }
+  function code() { return MORSE[letter()]; }
   function stars() {
     if (!S.done) return 0;
     if (S.mistakes === 0) return 3;
@@ -33,13 +51,44 @@ ARG.sim = (function () {
     return 1;
   }
 
-  function next() {
-    S.i++;
+  function notify() {
+    try { document.dispatchEvent(new CustomEvent('arg:telegraph')); } catch (e) {}
+  }
+
+  function nextWord() {
+    S.wi++;
+    S.li = 0;
     S.input = '';
     S.hint = false;
     S.feedback = '';
     S.busy = false;
-    if (S.i >= ROUNDS.length) { S.done = true; }
+    if (S.wi >= S.words.length) S.done = true;
+    notify();
+  }
+
+  function completeWord() {
+    S.score++;
+    S.busy = true;
+    S.feedback = 'wordRight';
+    S.feedbackOk = true;
+    setTimeout(() => {
+      if (S.wi + 1 >= S.words.length) { S.done = true; S.busy = false; notify(); }
+      else nextWord();
+    }, 1100);
+  }
+
+  function completeLetter() {
+    S.li++;
+    S.input = '';
+    S.busy = true;
+    S.feedback = 'letterRight';
+    S.feedbackOk = true;
+    setTimeout(() => {
+      if (S.done) return;
+      S.busy = false;
+      S.feedback = '';
+      notify();
+    }, 700);
   }
 
   function pressCode(c) {
@@ -57,23 +106,14 @@ ARG.sim = (function () {
         S.input = '';
         S.busy = false;
         S.feedback = '';
-      }, 900);
+        notify();
+      }, 850);
       return { sound: 'warn', wrong: true };
     }
 
     if (S.input.length === code().length) {
-      S.score++;
-      S.busy = true;
-      S.feedback = 'right';
-      S.feedbackOk = true;
-      setTimeout(() => {
-        if (S.i + 1 >= ROUNDS.length) {
-          S.done = true;
-          S.busy = false;
-        } else {
-          next();
-        }
-      }, 850);
+      if (S.li + 1 >= word().w.length) completeWord();
+      else completeLetter();
       return { sound: 'chime', ok: true };
     }
 
@@ -92,12 +132,7 @@ ARG.sim = (function () {
     return { sound: 'chime' };
   }
 
-  const ACTIONS = {
-    code: (el) => pressCode(el && el.dataset ? el.dataset.code : '.'),
-    hint, reset,
-    dot: () => pressCode('.'),
-    dash: () => pressCode('-')
-  };
+  const ACTIONS = { hint, reset, code: (el) => pressCode(el && el.dataset ? el.dataset.code : '.') };
 
   function press(action, el) {
     const fn = ACTIONS[action];
@@ -112,7 +147,7 @@ ARG.sim = (function () {
 
   return {
     get s() { return S; },
-    press, pressCode, reset, next, round, code, stars, factKey, ROUNDS, DOT,
-    fresh: () => { S = fresh(); return S; }
+    press, pressCode, reset, nextWord, word, letter, code, stars, factKey,
+    WORDS, MORSE, DOT, fresh: () => { S = fresh(); return S; }
   };
 })();

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <script src="../shared/prepaint.js"></script>
 <meta name="theme-color" content="#0b1220" />
-<meta name="description" content="摩尔斯电报：按下电键，用点和划发送字母，听音响器怎样把电流变成咔嗒声。" />
+<meta name="description" content="摩尔斯电报：按住电键用长按和短按发送单词，听音响器怎样把电流变成咔嗒声。" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="manifest" href="../manifest.webmanifest" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -30,7 +30,7 @@
     <div class="tb-brand"><span class="tb-logo">📡</span><span class="tb-title" data-i18n="title">Morse Telegraph</span></div>
     <div class="tb-hud">
       <div class="hud-chip"><span class="hud-label" data-i18n="hudScore">Sent</span><b id="hud-score">0</b></div>
-      <div class="hud-chip hud-score"><span class="hud-label" data-i18n="hudRound">Letter</span><b id="hud-round">1 / 6</b></div>
+      <div class="hud-chip hud-score"><span class="hud-label" data-i18n="hudRound">Word</span><b id="hud-round">1 / 5</b></div>
     </div>
     <div class="tb-buttons">
       <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
@@ -47,9 +47,11 @@
         <div class="fact-card" id="tg-fact"></div>
 
         <div class="target-card">
-          <span class="tg-label" data-i18n="target">Send this letter</span>
-          <div class="target-main"><b id="tg-letter">E</b><i id="tg-code">·</i></div>
-          <div class="target-sub"><span data-i18n="round">Letter</span><b id="tg-round">1 / 6</b>
+          <span class="tg-label" data-i18n="target">Send this word</span>
+          <div class="word-main"><b id="tg-word">CAT</b><i id="tg-meaning">猫</i></div>
+          <div class="letter-row"><span data-i18n="letter">Letter</span><b id="tg-letter">C</b><i id="tg-code">? ? ?</i></div>
+          <div class="word-letters" id="tg-letters"></div>
+          <div class="target-sub"><span data-i18n="round">Word</span><b id="tg-round">1 / 5</b>
             <button class="hint-btn" id="tg-hint" data-action="hint" data-i18n="hint">SHOW CODE</button></div>
         </div>
 
@@ -60,11 +62,8 @@
 
         <div class="feedback" id="tg-feedback"></div>
 
-        <div class="key-hint" data-i18n="keyHint">Press the key: a short tap is a dot, a longer press is a dash.</div>
-        <div class="key-buttons">
-          <button class="dot-btn" data-action="dot"><b>·</b><span data-i18n="dot">DOT</span></button>
-          <button class="dash-btn" data-action="dash"><b>—</b><span data-i18n="dash">DASH</span></button>
-        </div>
+        <div class="key-hint" data-i18n="keyHint">Hold the brass key: short = dot, long = dash.</div>
+        <div class="hold-readout"><span data-i18n="hold">Hold</span><b id="tg-hold">0.00 s</b></div>
 
         <div class="chart" id="tg-chart"></div>
 

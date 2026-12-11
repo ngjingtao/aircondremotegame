@@ -1692,9 +1692,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        397 assertions over the thirty-five activities
+test/sim.test.js                        396 assertions over the thirty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     488 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     489 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1704,27 +1704,37 @@ capacitor.config.json
 
 ## 35 · 📡 Morse Telegraph
 
-A working telegraph game in the machines group.
+A key-only telegraph game in the machines group.
 
 | Part | What happens |
 |---|---|
-| **Key** | press and hold; release to send |
-| **Sounder** | the arm clicks down while current flows |
-| **Paper tape** | dots and dashes are recorded as marks |
-| **Six letters** | E · T · A · S · O · H |
+| **Key** | hold it down; release to send |
 | **Timing** | under 220 ms = dot; longer = dash |
-| **DOT / DASH** | accessible buttons for the same code |
+| **Words** | five different meaningful words each shift: CAT, DOG, SUN, HAT, BIRD |
+| **Letters** | each letter advances automatically when its code is complete |
+| **Sounder** | the arm clicks down while current flows |
+| **Paper tape** | the current letter's dots and dashes are marked |
+| **No shortcut buttons** | the only input is the key (or the space bar) |
 
-### How it works
+### Theory of the telegraph
 
-1. Pressing the key closes an electrical circuit.
-2. Current runs from the battery through the wire to the sounder.
-3. The sounder's electromagnet pulls an iron armature down — **click**.
-4. Releasing the key opens the circuit; a spring pulls the armature back — **clack**.
-5. A short press is a **dot**; a press three times as long is a **dash**.
-6. Gaps separate parts (1 dot), letters (3 dots) and words (7 dots).
+A telegraph is a **digital** system before computers: it has only two states, current on and
+current off. A message is encoded as a sequence of those states.
 
-Morse and Vail demonstrated the commercial telegraph in 1844. Operators read the clicks by ear or copied the tape; the same on/off idea later carried messages by radio. The help panel in the activity repeats this explanation with the common-letter chart.
+1. **Circuit.** The sender's key is a switch. Pressing it closes a battery-and-wire circuit.
+2. **Receiver.** At the far end the current energises an electromagnet; it pulls an iron
+   armature down — *click*. A spring pulls it back when the key opens — *clack*.
+3. **Code.** Morse is a variable-length code. A dot is one unit of current, a dash three.
+   Gaps inside letters are one unit, between letters three, between words seven.
+4. **Robustness.** On/off pulses survive long, noisy wires; relays and repeaters can re-send
+   them. One wire can connect cities, and undersea cables connect continents.
+5. **Network.** Telegraph offices accepted written telegrams, sent them by key, and wrote the
+   incoming message down. Morse and Vail demonstrated the commercial system in 1844.
+6. **Limits.** One message per wire at a time, manual sending, trained operators — but it
+   separated communication from transport for the first time.
+
+The **?** panel in the game contains this explanation in both languages, including the timing
+gaps and the common-letter chart.
 
 ---
 
