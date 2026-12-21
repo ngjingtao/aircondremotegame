@@ -94,6 +94,8 @@
       tileFlowSub: 'Why blood moves, lungs, diaphragm and alveoli',
       tilePlantTitle: 'How Plants Make Oxygen',
       tilePlantSub: 'Sunlight, water and carbon dioxide become oxygen',
+      tileThunderTitle: 'Why Thunder Happens',
+      tileThunderSub: 'Lightning, superheated air and the shock wave',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -149,9 +151,10 @@
       stBlood: 'Follow blood from plasma to bone marrow',
       stFlow: 'Connect blood flow and breathing',
       stPlant: 'Follow sunlight through a leaf to oxygen',
+      stThunder: 'Follow lightning from charge to thunder',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Thirty-eight activities',
+      helpTitle: 'Thirty-nine activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -385,6 +388,8 @@
       tileFlowSub: '血液为什么流动、肺、膈肌和肺泡',
       tilePlantTitle: '植物怎样制造氧气',
       tilePlantSub: '阳光、水和二氧化碳变成氧气',
+      tileThunderTitle: '雷声为什么会响',
+      tileThunderSub: '闪电、过热空气和冲击波',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -440,9 +445,10 @@
       stBlood: '跟着血液从血浆走到骨髓',
       stFlow: '把血液流动和呼吸连起来',
       stPlant: '跟着阳光穿过叶子制造氧气',
+      stThunder: '跟着闪电从电荷走到雷声',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '三十八个小游戏',
+      helpTitle: '三十九个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -633,7 +639,8 @@
     telegraph: { icon: '📡', tint: '#ffd166' },
     blood: { icon: '🩸', tint: '#e85d5d' },
     flow: { icon: '🫁', tint: '#8fd0ff' },
-    plant: { icon: '🌿', tint: '#6fbf5f' }
+    plant: { icon: '🌿', tint: '#6fbf5f' },
+    thunder: { icon: '⛈️', tint: '#8fd0ff' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

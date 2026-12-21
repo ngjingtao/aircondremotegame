@@ -1,0 +1,26 @@
+/* Why Thunder Happens — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+.lab{opacity:.22;transition:opacity .25s, filter .25s;}
+.lab.on{opacity:1;filter:drop-shadow(0 0 7px rgba(190,230,255,.5));}
+
+#art[data-step="0"] [data-lab="sound"]{animation:thSound 1.8s ease-out infinite;}
+@keyframes thSound{0%{opacity:.25;transform:scale(.94);}50%{opacity:1;transform:scale(1);}100%{opacity:.25;transform:scale(1.05);}}
+
+#art[data-step="1"] [data-lab="charge"]{animation:thCharge 1.6s ease-in-out infinite;}
+@keyframes thCharge{0%,100%{opacity:.65;}50%{opacity:1;}}
+
+#art[data-step="2"] #th-bolt{animation:thBolt 2.2s steps(1) infinite;}
+@keyframes thBolt{0%,70%,100%{opacity:1;}72%,76%{opacity:.2;}78%{opacity:1;}}
+
+#art[data-step="3"] [data-lab="heat"]{animation:thHeat 2s ease-in-out infinite;}
+@keyframes thHeat{0%,100%{opacity:.5;}50%{opacity:1;}}
+
+#art[data-step="4"] [data-lab="speed"]{animation:thSpeed 1.8s ease-in-out infinite;}
+@keyframes thSpeed{0%,100%{opacity:.7;transform:translateX(0);}50%{opacity:1;transform:translateX(6px);}}
+
+#art[data-step="5"] [data-lab="safe"]{animation:thSafe 2.2s ease-in-out infinite;}
+@keyframes thSafe{0%,100%{filter:drop-shadow(0 0 2px rgba(143,208,255,.2));}50%{filter:drop-shadow(0 0 12px rgba(143,208,255,.7));}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }
