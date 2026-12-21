@@ -1,0 +1,26 @@
+/* Blood Cells — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+.lab{opacity:.24;transition:opacity .25s, filter .25s;}
+.lab.on{opacity:1;filter:drop-shadow(0 0 7px rgba(255,120,120,.5));}
+
+#art[data-step="0"] [data-lab="intro"]{animation:blIntro 2.2s ease-in-out infinite;}
+@keyframes blIntro{0%,100%{filter:drop-shadow(0 0 4px rgba(255,120,120,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,120,120,.75));}}
+
+#art[data-step="1"] [data-lab="red"] ellipses{animation:blRed 2s ease-in-out infinite;}
+@keyframes blRed{0%,100%{transform:translateX(0);}50%{transform:translateX(5px);}}
+
+#art[data-step="2"] [data-lab="white"]{animation:blWhite 2.4s ease-in-out infinite;}
+@keyframes blWhite{0%,100%{transform:translate(0,0);}50%{transform:translate(4px,-4px);}}
+
+#art[data-step="3"] [data-lab="platelet"]{animation:blPlatelet 1.4s ease-in-out infinite;}
+@keyframes blPlatelet{0%,100%{opacity:.55;}50%{opacity:1;}}
+
+#art[data-step="4"] [data-lab="plasma"] path{animation:blPlasma 2.6s ease-in-out infinite;}
+@keyframes blPlasma{0%,100%{opacity:.15;}50%{opacity:.5;}}
+
+#art[data-step="5"] [data-lab="marrow"]{animation:blMarrow 1.8s ease-in-out infinite;}
+@keyframes blMarrow{0%,100%{filter:drop-shadow(0 0 2px rgba(240,230,208,.2));}50%{filter:drop-shadow(0 0 12px rgba(240,230,208,.6));}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="血细胞：血液里的红细胞、白细胞、血小板和血浆，以及骨髓怎样制造血细胞。" />
+<meta name="format-detection" content="telephone=no" />
+<!-- pwa -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="血细胞" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<!-- /pwa -->
+<title>血细胞 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="../shared/lesson.css" />
+<link rel="stylesheet" href="blood.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#body" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand">
+      <span class="tb-logo">🩸</span>
+      <span class="tb-title" data-i18n="title">Blood Cells</span>
+    </div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudStep">Step</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="ctl-panel">
+      <div id="ctl-scaler">
+        <div class="ctl" id="ctl">
+
+          <div class="ls-head">
+            <span class="ls-kicker" data-i18n="lead">Inside your blood</span>
+            <span class="ls-count" id="ls-count">1 / 6</span>
+            <button class="ls-read" id="ls-replay" data-action="replay" title="Read again">🔊</button>
+          </div>
+          <div class="ls-track"><i id="ls-bar"></i></div>
+
+          <div class="ls-steps" id="ls-steps"></div>
+
+          <h3 class="ls-title" id="ls-title"></h3>
+          <div class="fact-card ls-fact" id="ls-fact"></div>
+
+          <div class="ls-words" id="ls-words"></div>
+          <div class="ls-worddef" id="ls-worddef" hidden></div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="ls-back" data-action="prev" data-i18n="back">BACK</button>
+            <button class="nav-btn go" id="ls-next" data-action="next" data-i18n="next">NEXT</button>
+          </div>
+
+          <div class="result" id="ls-result" hidden>
+            <div class="res-stars">★☆☆</div>
+            <p id="ls-result-text"></p>
+            <button class="nav-btn" data-action="again" data-i18n="again">START AGAIN</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="scene">
+
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">Inside your blood</span>
+        <span class="scene-status" id="scene-status" data-i18n="status">Following the current</span>
+      </div>
+
+      <div class="art-wrap">
+        <img id="art-plate" class="art-plate" alt="" hidden />
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="blVessel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8a2a3a"/><stop offset="100%" stop-color="#3a0f18"/>
+            </linearGradient>
+            <radialGradient id="blRed">
+              <stop offset="0%" stop-color="#ff8a8a"/><stop offset="70%" stop-color="#e85d5d"/><stop offset="100%" stop-color="#b23a3a"/>
+            </radialGradient>
+            <radialGradient id="blWhite">
+              <stop offset="0%" stop-color="#f4f8ff"/><stop offset="100%" stop-color="#b8c8e0"/>
+            </radialGradient>
+            <linearGradient id="blBone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f0e6d0"/><stop offset="100%" stop-color="#a89060"/>
+            </linearGradient>
+            <filter id="blSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".4"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0c1218"/>
+          <rect y="470" width="340" height="50" fill="#070b10"/>
+
+          <!-- plasma / vessel -->
+          <g class="lab" data-lab="plasma">
+            <rect x="18" y="60" width="304" height="330" rx="150" fill="url(#blVessel)" opacity=".75"/>
+            <path d="M30 150 q40 -22 80 0 M120 280 q40 -22 80 0 M220 390 q40 -22 80 0" stroke="#ffb3b3" stroke-width="2" fill="none" opacity=".25"/>
+          </g>
+
+          <!-- intro mixed blood -->
+          <g class="lab" data-lab="intro">
+            <rect x="18" y="60" width="304" height="330" rx="150" fill="none" stroke="#e85d5d" stroke-width="2" opacity=".7"/>
+            <circle cx="90" cy="130" r="20" fill="url(#blRed)" opacity=".9"/>
+            <circle cx="220" cy="180" r="22" fill="url(#blWhite)" opacity=".9"/>
+            <circle cx="140" cy="300" r="20" fill="url(#blRed)" opacity=".9"/>
+            <circle cx="250" cy="330" r="8" fill="#ffd166" opacity=".8"/>
+            <circle cx="70" cy="360" r="7" fill="#ffd166" opacity=".8"/>
+          </g>
+
+          <!-- red cells -->
+          <g class="lab" data-lab="red">
+            <g fill="url(#blRed)" stroke="#8a1f2a" stroke-width="1.4">
+              <ellipse cx="70" cy="130" rx="26" ry="18"/>
+              <ellipse cx="140" cy="180" rx="26" ry="18" transform="rotate(18 140 180)"/>
+              <ellipse cx="210" cy="120" rx="26" ry="18" transform="rotate(-14 210 120)"/>
+              <ellipse cx="100" cy="270" rx="26" ry="18" transform="rotate(-8 100 270)"/>
+              <ellipse cx="240" cy="250" rx="26" ry="18" transform="rotate(12 240 250)"/>
+              <ellipse cx="170" cy="350" rx="26" ry="18" transform="rotate(-12 170 350)"/>
+              <ellipse cx="290" cy="180" rx="22" ry="14" transform="rotate(20 290 180)"/>
+              <ellipse cx="60" cy="360" rx="22" ry="14" transform="rotate(-12 60 360)"/>
+            </g>
+            <g fill="#ffb3b3" opacity=".6">
+              <ellipse cx="64" cy="128" rx="12" ry="7"/>
+              <ellipse cx="134" cy="178" rx="12" ry="7"/>
+              <ellipse cx="204" cy="118" rx="12" ry="7"/>
+              <ellipse cx="94" cy="268" rx="12" ry="7"/>
+              <ellipse cx="234" cy="248" rx="12" ry="7"/>
+            </g>
+          </g>
+
+          <!-- white cells -->
+          <g class="lab" data-lab="white" filter="url(#blSoft)">
+            <circle cx="190" cy="220" r="30" fill="url(#blWhite)" stroke="#8fa0b4" stroke-width="1.6"/>
+            <path d="M176 210 q14 -14 28 0 q8 14 -4 24 q-14 8 -26 -4 q-8 -10 2 -20 Z" fill="#7a5fb8" opacity=".75"/>
+            <circle cx="60" cy="220" r="24" fill="url(#blWhite)" stroke="#8fa0b4" stroke-width="1.6"/>
+            <path d="M50 220 q10 -12 20 0 q-10 12 -20 0 Z" fill="#7a5fb8" opacity=".7"/>
+            <circle cx="280" cy="330" r="26" fill="url(#blWhite)" stroke="#8fa0b4" stroke-width="1.6"/>
+            <path d="M270 330 q10 -12 20 0 q-10 12 -20 0 Z" fill="#7a5fb8" opacity=".7"/>
+          </g>
+
+          <!-- platelets -->
+          <g class="lab" data-lab="platelet">
+            <g fill="#ffd166" stroke="#b8862b" stroke-width="1">
+              <path d="M90 390 l8 -10 l7 10 l-8 8 Z"/>
+              <path d="M140 410 l7 -9 l7 9 l-7 7 Z"/>
+              <path d="M210 400 l8 -10 l7 10 l-8 8 Z"/>
+              <path d="M260 410 l6 -8 l7 8 l-7 7 Z"/>
+              <path d="M50 300 l7 -9 l7 9 l-8 7 Z"/>
+            </g>
+          </g>
+
+          <!-- bone marrow -->
+          <g class="lab" data-lab="marrow">
+            <path d="M40 470 q30 -34 70 -10 q10 6 22 0 q30 -20 62 0 q26 -20 60 4 q18 12 26 6 v40 H40 Z" fill="url(#blBone)" stroke="#8a6a3a" stroke-width="2"/>
+            <path d="M80 480 q20 -12 40 0 q20 12 40 0 q20 -12 40 0" fill="none" stroke="#c05a5a" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+            <text x="170" y="510" text-anchor="middle" font-size="9" fill="#5a3a1a" font-family="system-ui">BONE MARROW</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pane-note" id="pane-note"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="help-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2 id="help-title">Blood cells at a glance</h2>
+    <div id="help-body" class="help-body"></div>
+    <button class="overlay-close" id="help-close">OK</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="../shared/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="../shared/lesson.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>

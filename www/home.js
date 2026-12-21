@@ -88,6 +88,8 @@
       tileBiomesSub: 'Desert, forest, grassland, tundra and aquatic',
       tileTelegraphTitle: 'Morse Telegraph',
       tileTelegraphSub: 'Hold the key for dots and dashes, and send a word',
+      tileBloodTitle: 'Blood Cells',
+      tileBloodSub: 'Red cells, white cells, platelets and plasma',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -140,9 +142,10 @@
       stTeeth: 'Follow all six brushing steps',
       stBiomes: 'Visit all five major biomes',
       stTelegraph: 'Send all six Morse letters',
+      stBlood: 'Follow blood from plasma to bone marrow',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Thirty-five activities',
+      helpTitle: 'Thirty-six activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -370,6 +373,8 @@
       tileBiomesSub: '沙漠、森林、草原、苔原和水域',
       tileTelegraphTitle: '摩尔斯电报',
       tileTelegraphSub: '按住电键发点和划，把单词发出去',
+      tileBloodTitle: '血细胞',
+      tileBloodSub: '红细胞、白细胞、血小板和血浆',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -422,9 +427,10 @@
       stTeeth: '完成六个刷牙步骤',
       stBiomes: '走遍五大生物群系',
       stTelegraph: '发送六个摩尔斯字母',
+      stBlood: '跟着血液从血浆走到骨髓',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '三十五个小游戏',
+      helpTitle: '三十六个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -612,7 +618,8 @@
     restaurant: { icon: '🐰', tint: '#e85d5d' },
     teeth: { icon: '🦷', tint: '#bfe8ff' },
     biomes: { icon: '🌍', tint: '#6fbf5f' },
-    telegraph: { icon: '📡', tint: '#ffd166' }
+    telegraph: { icon: '📡', tint: '#ffd166' },
+    blood: { icon: '🩸', tint: '#e85d5d' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.
