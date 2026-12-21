@@ -94,94 +94,219 @@
         <img id="art-plate" class="art-plate" alt="" hidden />
         <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="cwCar" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5fb6ef"/><stop offset="100%" stop-color="#1f5f8a"/>
+            <linearGradient id="cwBay" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10263a"/><stop offset="58%" stop-color="#0a1826"/><stop offset="100%" stop-color="#050b12"/>
             </linearGradient>
-            <linearGradient id="cwTank" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8fd0ff"/><stop offset="100%" stop-color="#2f7fa8"/>
+            <linearGradient id="cwFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#173247"/><stop offset="100%" stop-color="#071019"/>
+            </linearGradient>
+            <linearGradient id="cwCar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7fe0ff"/><stop offset="45%" stop-color="#2fa6e0"/><stop offset="100%" stop-color="#12558a"/>
+            </linearGradient>
+            <linearGradient id="cwGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dff6ff"/><stop offset="55%" stop-color="#6fc3ef"/><stop offset="100%" stop-color="#1f5f8a"/>
+            </linearGradient>
+            <linearGradient id="cwTire" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c3a48"/><stop offset="100%" stop-color="#0c1218"/>
             </linearGradient>
             <linearGradient id="cwBrush" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#bfe8ff"/><stop offset="100%" stop-color="#5fb6ef"/>
+              <stop offset="0%" stop-color="#bfe8ff"/><stop offset="50%" stop-color="#5fb6ef"/><stop offset="100%" stop-color="#2f7fa8"/>
             </linearGradient>
+            <linearGradient id="cwTank" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9fe4ff"/><stop offset="100%" stop-color="#1f7fa8"/>
+            </linearGradient>
+            <linearGradient id="cwSteel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d9e6f2"/><stop offset="100%" stop-color="#5f7188"/>
+            </linearGradient>
+            <radialGradient id="cwLamp">
+              <stop offset="0%" stop-color="rgba(143,208,255,.55)"/><stop offset="100%" stop-color="rgba(143,208,255,0)"/>
+            </radialGradient>
             <filter id="cwSoft" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".45"/>
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#02060b" flood-opacity=".55"/>
             </filter>
           </defs>
 
-          <rect width="340" height="520" fill="#0d1a24"/>
-          <rect y="430" width="340" height="90" fill="#071016"/>
+          <!-- bay -->
+          <rect width="340" height="520" fill="url(#cwBay)"/>
+          <g stroke="#1d3a52" stroke-width="1" opacity=".55">
+            <path d="M0 70 H340 M0 140 H340 M0 210 H340 M0 280 H340 M0 350 H340"/>
+            <path d="M60 0 V390 M130 0 V390 M200 0 V390 M270 0 V390"/>
+          </g>
+          <rect y="388" width="340" height="132" fill="url(#cwFloor)"/>
+          <path d="M0 388 H340" stroke="#3f6b86" stroke-width="2"/>
+          <ellipse cx="170" cy="400" rx="140" ry="26" fill="#0d2233" opacity=".85"/>
+          <ellipse cx="130" cy="86" rx="110" ry="90" fill="url(#cwLamp)" opacity=".55"/>
 
-          <!-- water tank and pump -->
-          <g class="lab" data-lab="pump">
-            <rect x="20" y="330" width="80" height="90" rx="8" fill="url(#cwTank)" stroke="#2f7fa8" stroke-width="2"/>
-            <text x="60" y="380" text-anchor="middle" font-size="9" fill="#e8f4ff" font-family="system-ui">WATER</text>
-            <circle cx="132" cy="390" r="28" fill="#27323f" stroke="#8fa0b4" stroke-width="2"/>
-            <path d="M112 390 q20 -20 40 0 q-20 20 -40 0 Z" fill="#5fb6ef" opacity=".7"/>
-            <path d="M160 390 H210" stroke="#8fa0b4" stroke-width="8" stroke-linecap="round"/>
-            <text x="132" y="436" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">PUMP</text>
-            <path d="M210 390 q30 -60 40 -130" fill="none" stroke="#8fa0b4" stroke-width="6" stroke-linecap="round"/>
+          <!-- gantry frame -->
+          <g filter="url(#cwSoft)">
+            <rect x="36" y="60" width="268" height="28" rx="9" fill="url(#cwSteel)" stroke="#3f6b86" stroke-width="1.6"/>
+            <rect x="44" y="66" width="252" height="8" rx="4" fill="#8fd0ff" opacity=".35"/>
+            <rect x="38" y="86" width="18" height="304" rx="7" fill="url(#cwSteel)" stroke="#3f6b86" stroke-width="1.6"/>
+            <rect x="284" y="86" width="18" height="304" rx="7" fill="url(#cwSteel)" stroke="#3f6b86" stroke-width="1.6"/>
+            <rect x="42" y="120" width="10" height="34" rx="4" fill="#8fd0ff" opacity=".5"/>
+            <rect x="288" y="120" width="10" height="34" rx="4" fill="#8fd0ff" opacity=".5"/>
+          </g>
+
+          <!-- conveyor and sensor (auto) -->
+          <g class="lab" data-lab="auto">
+            <rect x="18" y="388" width="304" height="12" rx="5" fill="#1b2f40" stroke="#3f6b86" stroke-width="1.4"/>
+            <g fill="#ffd166" opacity=".85">
+              <path d="M28 392 h14 l-4 4 h-14 Z"/><path d="M58 392 h14 l-4 4 h-14 Z"/><path d="M88 392 h14 l-4 4 h-14 Z"/>
+              <path d="M118 392 h14 l-4 4 h-14 Z"/><path d="M148 392 h14 l-4 4 h-14 Z"/><path d="M178 392 h14 l-4 4 h-14 Z"/>
+              <path d="M208 392 h14 l-4 4 h-14 Z"/><path d="M238 392 h14 l-4 4 h-14 Z"/><path d="M268 392 h14 l-4 4 h-14 Z"/>
+              <path d="M298 392 h14 l-4 4 h-14 Z"/>
+            </g>
+            <path d="M212 380 h44" stroke="#8ef0b4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 5"/>
+            <path d="M268 380 l-8 -5 v10 Z" fill="#8ef0b4"/>
+            <circle cx="170" cy="48" r="12" fill="#0d1822" stroke="#8ef0b4" stroke-width="2"/>
+            <circle cx="170" cy="48" r="5" fill="#8ef0b4"/>
+            <path d="M170 60 v14" stroke="#8ef0b4" stroke-width="1.6" opacity=".7"/>
+            <path d="M60 30 h40 M100 30 h40 M140 30 h40 M180 30 h40" stroke="#8ef0b4" stroke-width="1" opacity=".25"/>
+            <text x="170" y="28" text-anchor="middle" font-size="8" font-weight="700" fill="#8ef0b4" font-family="system-ui" letter-spacing="1.4">SENSOR</text>
           </g>
 
           <!-- car -->
-          <g filter="url(#cwSoft)">
-            <path d="M80 300 q6 -40 40 -44 h60 q34 4 40 44 Z" fill="url(#cwCar)" stroke="#1f5f8a" stroke-width="2"/>
-            <rect x="86" y="300" width="138" height="42" rx="8" fill="url(#cwCar)" stroke="#1f5f8a" stroke-width="2"/>
-            <path d="M100 292 h38 v-24 h-30 q-6 8 -8 24 Z" fill="#bfe8ff" opacity=".7"/>
-            <path d="M146 268 h34 q22 4 26 24 h-60 Z" fill="#bfe8ff" opacity=".7"/>
-            <circle cx="116" cy="344" r="17" fill="#18242f" stroke="#e8eef8" stroke-width="3"/>
-            <circle cx="200" cy="344" r="17" fill="#18242f" stroke="#e8eef8" stroke-width="3"/>
+          <g id="cw-car">
+            <ellipse cx="180" cy="390" rx="116" ry="10" fill="#04090f" opacity=".75"/>
+            <g filter="url(#cwSoft)">
+              <!-- body -->
+              <path d="M82 348 L88 312 Q94 292 114 286 L142 248 Q148 238 164 236 L214 236 Q232 238 244 252 L270 288 Q288 294 294 316 L298 344 Q298 358 284 360 L100 360 Q84 360 82 348 Z"
+                    fill="url(#cwCar)" stroke="#0f3f63" stroke-width="2"/>
+              <!-- lower sill -->
+              <path d="M96 356 h190" stroke="#0b2f4a" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+              <!-- windows -->
+              <path d="M150 252 Q160 246 174 246 H196 L196 288 H154 Q148 276 150 252 Z" fill="url(#cwGlass)" stroke="#0f3f63" stroke-width="1.6"/>
+              <path d="M203 246 H216 Q228 250 238 264 L250 288 H203 Z" fill="url(#cwGlass)" stroke="#0f3f63" stroke-width="1.6"/>
+              <path d="M176 246 v42 M201 246 v42" stroke="#0f3f63" stroke-width="2"/>
+              <path d="M154 256 q18 -8 38 -4" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>
+              <!-- hood highlight -->
+              <path d="M226 292 q26 2 44 22" stroke="#dff6ff" stroke-width="2.2" opacity=".35" fill="none"/>
+              <!-- doors -->
+              <path d="M152 290 v66 M203 290 v66" stroke="#0f3f63" stroke-width="1.4" opacity=".7"/>
+              <rect x="162" y="314" width="18" height="6" rx="3" fill="#0b2f4a" opacity=".8"/>
+              <rect x="214" y="314" width="18" height="6" rx="3" fill="#0b2f4a" opacity=".8"/>
+              <!-- mirror -->
+              <path d="M240 284 q12 -2 14 8 q-8 4 -14 0 Z" fill="#2fa6e0" stroke="#0f3f63" stroke-width="1.2"/>
+              <!-- lights -->
+              <path d="M282 318 q10 4 10 14 h-16 Z" fill="#fff3b0" stroke="#b8862b" stroke-width="1"/>
+              <path d="M84 318 q-6 6 -4 14 h14 q0 -10 -10 -14 Z" fill="#e85d5d" opacity=".9"/>
+              <!-- wheels -->
+              <circle cx="122" cy="360" r="27" fill="url(#cwTire)" stroke="#04090f" stroke-width="2.4"/>
+              <circle cx="122" cy="360" r="15" fill="#8fa0b4" stroke="#3f6b86" stroke-width="1.4"/>
+              <circle cx="122" cy="360" r="6" fill="#27323f"/>
+              <path d="M122 345 v8 M122 367 v8 M107 360 h8 M129 360 h8" stroke="#3f6b86" stroke-width="2.4"/>
+              <circle cx="240" cy="360" r="27" fill="url(#cwTire)" stroke="#04090f" stroke-width="2.4"/>
+              <circle cx="240" cy="360" r="15" fill="#8fa0b4" stroke="#3f6b86" stroke-width="1.4"/>
+              <circle cx="240" cy="360" r="6" fill="#27323f"/>
+              <path d="M240 345 v8 M240 367 v8 M225 360 h8 M247 360 h8" stroke="#3f6b86" stroke-width="2.4"/>
+            </g>
           </g>
 
           <!-- dirt -->
           <g class="lab" data-lab="dirt">
-            <g fill="#7a5a3a" opacity=".85">
-              <ellipse cx="120" cy="294" rx="12" ry="6"/><ellipse cx="160" cy="308" rx="16" ry="7"/>
-              <ellipse cx="200" cy="296" rx="12" ry="6"/><ellipse cx="100" cy="318" rx="8" ry="5"/>
-              <ellipse cx="214" cy="318" rx="9" ry="5"/>
+            <g fill="#8a6a3a" opacity=".9">
+              <ellipse cx="112" cy="338" rx="14" ry="7"/><ellipse cx="154" cy="348" rx="18" ry="8"/>
+              <ellipse cx="206" cy="340" rx="13" ry="6"/><ellipse cx="258" cy="346" rx="12" ry="6"/>
+              <ellipse cx="96" cy="326" rx="8" ry="4"/><ellipse cx="226" cy="326" rx="9" ry="4"/>
+            </g>
+            <g fill="#c9a05a" opacity=".65">
+              <circle cx="118" cy="334" r="3"/><circle cx="150" cy="344" r="3.4"/>
+              <circle cx="206" cy="337" r="2.6"/><circle cx="260" cy="344" r="2.6"/>
             </g>
           </g>
 
-          <!-- rinse / water spray -->
+          <!-- rinse: overhead jets -->
           <g class="lab" data-lab="rinse">
-            <path d="M250 190 L180 270" stroke="#8fd0ff" stroke-width="3" stroke-dasharray="4 6"/>
-            <path d="M250 190 L215 290" stroke="#8fd0ff" stroke-width="2" stroke-dasharray="4 6" opacity=".7"/>
-            <g fill="#8fd0ff" opacity=".75">
-              <circle cx="195" cy="250" r="4"/><circle cx="180" cy="280" r="3"/>
-              <circle cx="215" cy="270" r="3.4"/><circle cx="165" cy="250" r="2.6"/>
+            <g stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+              <path d="M92 92 V250"/><path d="M128 92 V236"/><path d="M164 92 V226"/>
+              <path d="M200 92 V236"/><path d="M236 92 V250"/><path d="M268 92 V262"/>
+            </g>
+            <g fill="#bfe8ff">
+              <circle cx="86" cy="304" r="4"/><circle cx="98" cy="330" r="3"/>
+              <circle cx="122" cy="286" r="4"/><circle cx="136" cy="316" r="3"/>
+              <circle cx="160" cy="272" r="4"/><circle cx="174" cy="306" r="3.4"/>
+              <circle cx="198" cy="282" r="3.6"/><circle cx="212" cy="318" r="3"/>
+              <circle cx="242" cy="300" r="3.4"/><circle cx="262" cy="236" r="3"/>
+            </g>
+            <g fill="#5fb6ef" opacity=".7">
+              <circle cx="104" cy="278" r="2.4"/><circle cx="146" cy="270" r="2.4"/>
+              <circle cx="186" cy="262" r="2.4"/><circle cx="226" cy="274" r="2.4"/>
+              <circle cx="256" cy="288" r="2.4"/>
             </g>
           </g>
 
-          <!-- soap and brush -->
+          <!-- soap: foam and brushes -->
           <g class="lab" data-lab="soap">
-            <g fill="#f4f8ff" opacity=".9">
-              <circle cx="130" cy="270" r="12"/><circle cx="150" cy="252" r="10"/>
-              <circle cx="170" cy="262" r="11"/><circle cx="192" cy="250" r="12"/>
-              <circle cx="110" cy="252" r="8"/>
+            <g fill="#f4f8ff" opacity=".95">
+              <circle cx="112" cy="286" r="14"/><circle cx="132" cy="270" r="11"/>
+              <circle cx="154" cy="280" r="14"/><circle cx="176" cy="264" r="12"/>
+              <circle cx="198" cy="278" r="14"/><circle cx="220" cy="266" r="11"/>
+              <circle cx="240" cy="286" r="12"/><circle cx="94" cy="306" r="8"/>
+              <circle cx="264" cy="306" r="8"/><circle cx="164" cy="248" r="7"/>
             </g>
-            <g transform="translate(255 280)">
-              <ellipse cx="0" cy="0" rx="20" ry="48" fill="url(#cwBrush)" stroke="#3d90d0" stroke-width="1.4"/>
-              <path d="M-12 -40 v80 M-4 -44 v88 M4 -44 v88 M12 -40 v80" stroke="#3d90d0" stroke-width="1.2" opacity=".6"/>
-              <circle cx="0" cy="0" r="6" fill="#8fa0b4"/>
+            <g fill="#cfe8f7" opacity=".7">
+              <circle cx="120" cy="282" r="5"/><circle cx="162" cy="272" r="5"/>
+              <circle cx="204" cy="270" r="5"/><circle cx="236" cy="280" r="4"/>
+            </g>
+            <!-- left brush -->
+            <g transform="translate(56 304)">
+              <ellipse rx="17" ry="54" fill="url(#cwBrush)" stroke="#2f7fa8" stroke-width="1.4"/>
+              <g stroke="#2f7fa8" stroke-width="1.1" opacity=".55">
+                <path d="M-12 -44 V44 M-4 -48 V48 M4 -48 V48 M12 -44 V44"/>
+              </g>
+              <rect x="-7" y="-60" width="14" height="12" rx="3" fill="#5f7188"/>
+              <rect x="-7" y="48" width="14" height="12" rx="3" fill="#5f7188"/>
+              <path d="M0 60 V82" stroke="#5f7188" stroke-width="5"/>
+            </g>
+            <!-- right brush -->
+            <g transform="translate(286 304)">
+              <ellipse rx="17" ry="54" fill="url(#cwBrush)" stroke="#2f7fa8" stroke-width="1.4"/>
+              <g stroke="#2f7fa8" stroke-width="1.1" opacity=".55">
+                <path d="M-12 -44 V44 M-4 -48 V48 M4 -48 V48 M12 -44 V44"/>
+              </g>
+              <rect x="-7" y="-60" width="14" height="12" rx="3" fill="#5f7188"/>
+              <rect x="-7" y="48" width="14" height="12" rx="3" fill="#5f7188"/>
+              <path d="M0 60 V82" stroke="#5f7188" stroke-width="5"/>
             </g>
           </g>
 
-          <!-- dry air -->
+          <!-- dry: overhead air -->
           <g class="lab" data-lab="dry">
-            <path d="M40 120 H140" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
-            <path d="M40 140 H130" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6" opacity=".7"/>
-            <path d="M40 160 H120" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6" opacity=".5"/>
+            <rect x="206" y="102" width="78" height="18" rx="5" fill="#3a4a5c" stroke="#8fa0b4" stroke-width="1.4"/>
+            <g fill="#27323f"><circle cx="222" cy="111" r="4"/><circle cx="240" cy="111" r="4"/><circle cx="258" cy="111" r="4"/><circle cx="272" cy="111" r="4"/></g>
+            <g fill="none" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+              <path d="M220 126 q-8 22 2 42"/><path d="M240 126 q8 22 -2 42"/>
+              <path d="M258 126 q-8 22 2 42"/><path d="M274 126 q8 22 -2 42"/>
+            </g>
             <g fill="#ffd166" opacity=".7">
-              <circle cx="150" cy="140" r="3"/><circle cx="165" cy="155" r="2.4"/>
+              <circle cx="212" cy="184" r="2.6"/><circle cx="232" cy="192" r="2.2"/>
+              <circle cx="250" cy="186" r="2.6"/><circle cx="270" cy="196" r="2.2"/>
             </g>
           </g>
 
-          <!-- automatic line / sensors -->
-          <g class="lab" data-lab="auto">
-            <path d="M20 380 H320" stroke="#5f7188" stroke-width="5" stroke-dasharray="10 6"/>
-            <path d="M40 120 q130 -80 260 0" fill="none" stroke="#8ef0b4" stroke-width="2.4" opacity=".7"/>
-            <rect x="160" y="88" width="22" height="16" rx="4" fill="#102028" stroke="#8ef0b4" stroke-width="1.6"/>
-            <circle cx="171" cy="96" r="4" fill="#8ef0b4"/>
-            <text x="170" y="112" text-anchor="middle" font-size="7" fill="#8ef0b4" font-family="system-ui">SENSOR</text>
+          <!-- pump station foreground -->
+          <g class="lab" data-lab="pump">
+            <rect x="12" y="428" width="70" height="78" rx="9" fill="#0e2233" stroke="#3f6b86" stroke-width="1.8"/>
+            <rect x="18" y="440" width="58" height="58" rx="6" fill="url(#cwTank)" opacity=".85"/>
+            <path d="M18 462 q14 -6 28 0 q14 6 30 0" fill="none" stroke="#dff6ff" stroke-width="2" opacity=".55"/>
+            <path d="M18 476 q14 -6 28 0 q14 6 30 0" fill="none" stroke="#dff6ff" stroke-width="1.6" opacity=".4"/>
+            <text x="47" y="499" text-anchor="middle" font-size="7" font-weight="700" fill="#9fd8f5" font-family="system-ui" letter-spacing=".8">WATER TANK</text>
+            <!-- pump -->
+            <rect x="100" y="452" width="60" height="40" rx="8" fill="#1b2f40" stroke="#5f7188" stroke-width="1.6"/>
+            <circle cx="120" cy="472" r="14" fill="url(#cwBrush)" stroke="#2f7fa8" stroke-width="1.4"/>
+            <path d="M120 458 A14 14 0 0 1 134 472" fill="none" stroke="#dff6ff" stroke-width="2.4" opacity=".8"/>
+            <circle cx="120" cy="472" r="4" fill="#27323f"/>
+            <rect x="140" y="462" width="16" height="20" rx="4" fill="#3a4a5c"/>
+            <path d="M160 472 H190" stroke="#8fa0b4" stroke-width="6" stroke-linecap="round"/>
+            <path d="M190 472 V410 H306 V390" fill="none" stroke="#8fa0b4" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="190" cy="472" r="7" fill="#d9e6f2" stroke="#5f7188" stroke-width="1.4"/>
+            <text x="130" y="504" text-anchor="middle" font-size="7" font-weight="700" fill="#9fb3c6" font-family="system-ui" letter-spacing=".8">PUMP</text>
+            <!-- gauge -->
+            <circle cx="252" cy="438" r="20" fill="#0d1822" stroke="#8fa0b4" stroke-width="2"/>
+            <path d="M240 442 A13 13 0 0 1 264 436" fill="none" stroke="#8ef0b4" stroke-width="2.4"/>
+            <path d="M252 438 L260 430" stroke="#e85d5d" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="252" cy="438" r="3" fill="#e8eef8"/>
+            <text x="252" y="466" text-anchor="middle" font-size="6.5" fill="#9fb3c6" font-family="system-ui">PRESSURE</text>
           </g>
         </svg>
       </div>
