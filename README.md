@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **thirty-nine** activities for a curious kid. The home screen shows thirty-nine picture
+One little app, **forty** activities for a curious kid. The home screen shows forty picture
 tiles — tap one and you're in.
 
 ```
@@ -61,9 +61,9 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All thirty-nine activities speak **English and 中文**, work offline, and are installable as an app.
+All forty activities speak **English and 中文**, work offline, and are installable as an app.
 
-The thirty-nine tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The forty tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
@@ -74,7 +74,7 @@ and **Electricity & machines** (4).
 
 ### The two-level menu
 
-With thirty-nine activities, the home is a **two-level menu** rather than one long scroll:
+With forty activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the thirty-nine activities together: a collection that
-every activity writes to. Forty-four stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the forty activities together: a collection that
+every activity writes to. Forty-five stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -174,6 +174,7 @@ its render loop.
 | 🫁 Blood Flow & Breathing | 1 | connect blood flow and breathing |
 | 🌿 How Plants Make Oxygen | 1 | follow sunlight through a leaf to oxygen |
 | ⛈️ Why Thunder Happens | 1 | follow lightning from charge to thunder |
+| 🛰️ How GPS Works | 1 | find your position with four satellites |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1701,6 +1702,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ thunder.css                       cloud, charge, bolt, shock wave, safety
 │  └─ js/ i18n.js · state.js · scene.js · main.js
+├─ gps/                                 ── activity 40 ──
+│  ├─ index.html
+│  ├─ gps.css                           Earth, satellites, signals, spheres, clock
+│  └─ js/ i18n.js · state.js · scene.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1712,9 +1717,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        396 assertions over the thirty-nine activities
+test/sim.test.js                        396 assertions over the forty activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     545 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     559 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1830,6 +1835,24 @@ stroke, shock wave, speed of light, speed of sound and the 30-30 rule.
 
 ---
 
+## 40 · 🛰️ How GPS Works
+
+A six-step lesson on satellite positioning.
+
+| # | Step | The picture | What it teaches |
+|---|---|---|---|
+| 1 | **A constellation of satellites** | satellites orbiting Earth | about 30 working satellites; the receiver only listens; four needed |
+| 2 | **Each satellite broadcasts** | signal | exact time + its orbit position (ephemeris) |
+| 3 | **Time becomes distance** | travel time | distance = speed of light × travel time; 20,000 km ≈ 0.067 s |
+| 4 | **Trilateration** | intersecting spheres | two spheres → circle; three → one point; fourth for the clock |
+| 5 | **The clock problem** | atomic clock | receiver clock error solved with the fourth satellite; atmosphere/buildings add errors |
+| 6 | **Uses and accuracy** | phone/car/ship/plane/farm | 3–5 m open-sky; multiple constellations; location privacy |
+
+Key words include satellite, constellation, radio wave, ephemeris, speed of light, travel time,
+trilateration, sphere, atomic clock, clock error, receiver and accuracy.
+
+---
+
 ## Play mode across every activity
 
 Every activity now has a **▶ Play** layer. Learn/demo modes stay exactly as they were.
@@ -1875,7 +1898,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-nine
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="GPS 怎样工作：卫星、原子钟、无线电传播时间、距离、三球定位和精度。" />
+<meta name="format-detection" content="telephone=no" />
+<!-- pwa -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="GPS 怎样工作" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<!-- /pwa -->
+<title>GPS 怎样工作 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="../shared/lesson.css" />
+<link rel="stylesheet" href="gps.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#machines" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand">
+      <span class="tb-logo">🛰️</span>
+      <span class="tb-title" data-i18n="title">How GPS Works</span>
+    </div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudStep">Step</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="ctl-panel">
+      <div id="ctl-scaler">
+        <div class="ctl" id="ctl">
+
+          <div class="ls-head">
+            <span class="ls-kicker" data-i18n="lead">Satellites in your pocket</span>
+            <span class="ls-count" id="ls-count">1 / 6</span>
+            <button class="ls-read" id="ls-replay" data-action="replay" title="Read again">🔊</button>
+          </div>
+          <div class="ls-track"><i id="ls-bar"></i></div>
+
+          <div class="ls-steps" id="ls-steps"></div>
+
+          <h3 class="ls-title" id="ls-title"></h3>
+          <div class="fact-card ls-fact" id="ls-fact"></div>
+
+          <div class="ls-words" id="ls-words"></div>
+          <div class="ls-worddef" id="ls-worddef" hidden></div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="ls-back" data-action="prev" data-i18n="back">BACK</button>
+            <button class="nav-btn go" id="ls-next" data-action="next" data-i18n="next">NEXT</button>
+          </div>
+
+          <div class="result" id="ls-result" hidden>
+            <div class="res-stars">★☆☆</div>
+            <p id="ls-result-text"></p>
+            <button class="nav-btn" data-action="again" data-i18n="again">START AGAIN</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="scene">
+
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">Satellites in your pocket</span>
+        <span class="scene-status" id="scene-status" data-i18n="status">Following the current</span>
+      </div>
+
+      <div class="art-wrap">
+        <img id="art-plate" class="art-plate" alt="" hidden />
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="gpEarth">
+              <stop offset="0%" stop-color="#3a8fd0"/><stop offset="100%" stop-color="#124a6a"/>
+            </radialGradient>
+            <radialGradient id="gpGlow">
+              <stop offset="0%" stop-color="rgba(142,240,180,.5)"/><stop offset="100%" stop-color="rgba(142,240,180,0)"/>
+            </radialGradient>
+            <filter id="gpSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".4"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0a1420"/>
+          <rect y="470" width="340" height="50" fill="#060c12"/>
+
+          <!-- Earth -->
+          <circle cx="170" cy="400" r="78" fill="url(#gpEarth)" stroke="#8fd0ff" stroke-width="2" filter="url(#gpSoft)"/>
+          <path d="M120 360 q30 -24 60 -4 q18 12 34 2 q10 20 -8 32 q-30 18 -60 6 q-24 -12 -26 -36 Z" fill="#6fbf5f" opacity=".85"/>
+          <path d="M150 420 q28 10 46 0 q8 14 -8 22 q-22 10 -38 0 q-10 -10 0 -22 Z" fill="#6fbf5f" opacity=".8"/>
+          <circle cx="170" cy="392" r="7" fill="#ffd166" stroke="#8a5a1a" stroke-width="1.4"/>
+          <circle cx="170" cy="392" r="18" fill="url(#gpGlow)"/>
+
+          <!-- orbits -->
+          <g fill="none" stroke="#2f4a63" stroke-width="1.2" opacity=".7">
+            <ellipse cx="170" cy="300" rx="140" ry="210" stroke-dasharray="5 7"/>
+            <ellipse cx="170" cy="300" rx="110" ry="170" stroke-dasharray="5 7" transform="rotate(22 170 300)"/>
+            <ellipse cx="170" cy="300" rx="110" ry="170" stroke-dasharray="5 7" transform="rotate(-22 170 300)"/>
+          </g>
+
+          <!-- satellites -->
+          <g class="lab" data-lab="sat">
+            <g transform="translate(62 150)">
+              <rect x="-14" y="-8" width="28" height="16" rx="3" fill="#e8eef6"/>
+              <rect x="-32" y="-5" width="14" height="10" fill="#5fb6ef"/>
+              <rect x="18" y="-5" width="14" height="10" fill="#5fb6ef"/>
+              <path d="M0 -8 v-8" stroke="#8fa0b4" stroke-width="2"/>
+            </g>
+            <g transform="translate(170 70)">
+              <rect x="-14" y="-8" width="28" height="16" rx="3" fill="#e8eef6"/>
+              <rect x="-32" y="-5" width="14" height="10" fill="#5fb6ef"/>
+              <rect x="18" y="-5" width="14" height="10" fill="#5fb6ef"/>
+            </g>
+            <g transform="translate(282 170)">
+              <rect x="-14" y="-8" width="28" height="16" rx="3" fill="#e8eef6"/>
+              <rect x="-32" y="-5" width="14" height="10" fill="#5fb6ef"/>
+              <rect x="18" y="-5" width="14" height="10" fill="#5fb6ef"/>
+            </g>
+            <g transform="translate(300 310)">
+              <rect x="-14" y="-8" width="28" height="16" rx="3" fill="#e8eef6"/>
+              <rect x="-32" y="-5" width="14" height="10" fill="#5fb6ef"/>
+              <rect x="18" y="-5" width="14" height="10" fill="#5fb6ef"/>
+            </g>
+          </g>
+
+          <!-- signals -->
+          <g class="lab" data-lab="signal">
+            <path d="M62 158 L170 392" stroke="#8ef0b4" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8"/>
+            <path d="M170 78 L170 392" stroke="#8ef0b4" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8"/>
+            <path d="M282 178 L170 392" stroke="#8ef0b4" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8"/>
+            <path d="M300 318 L170 392" stroke="#8ef0b4" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8"/>
+            <g fill="none" stroke="#8ef0b4" stroke-width="1.8" opacity=".6">
+              <circle cx="170" cy="70" r="20"/><circle cx="170" cy="70" r="34"/>
+            </g>
+          </g>
+
+          <!-- time / distance -->
+          <g class="lab" data-lab="time">
+            <rect x="18" y="220" width="98" height="46" rx="8" fill="#102028" stroke="#8fd0ff" stroke-width="1.4"/>
+            <text x="67" y="238" text-anchor="middle" font-size="7" fill="#9fb3c6" font-family="system-ui">TRAVEL TIME</text>
+            <text x="67" y="254" text-anchor="middle" font-size="12" fill="#8ef0b4" font-family="ui-monospace,monospace">0.067 s</text>
+            <text x="67" y="280" text-anchor="middle" font-size="8" fill="#ffd166" font-family="system-ui">20,000 km</text>
+          </g>
+
+          <!-- trilateration circles -->
+          <g class="lab" data-lab="trilat">
+            <circle cx="62" cy="150" r="248" fill="none" stroke="#e85d5d" stroke-width="1.2" opacity=".45"/>
+            <circle cx="170" cy="70" r="322" fill="none" stroke="#ffd166" stroke-width="1.2" opacity=".35"/>
+            <circle cx="282" cy="170" r="228" fill="none" stroke="#5fb6ef" stroke-width="1.2" opacity=".4"/>
+            <text x="24" y="330" font-size="8" fill="#ffd166" font-family="system-ui">3 spheres → 1 point</text>
+          </g>
+
+          <!-- clock -->
+          <g class="lab" data-lab="clock">
+            <circle cx="300" cy="430" r="30" fill="#102028" stroke="#8fd0ff" stroke-width="2"/>
+            <circle cx="300" cy="430" r="21" fill="none" stroke="#5f7188" stroke-width="1.4"/>
+            <path d="M300 418 v12 l8 6" fill="none" stroke="#8ef0b4" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="300" y="472" text-anchor="middle" font-size="8" fill="#8fd0ff" font-family="system-ui">ATOMIC CLOCK</text>
+          </g>
+
+          <!-- uses -->
+          <g class="lab" data-lab="use">
+            <text x="40" y="455" font-size="22" font-family="system-ui">📱</text>
+            <text x="78" y="455" font-size="22" font-family="system-ui">🚗</text>
+            <text x="118" y="455" font-size="22" font-family="system-ui">🚢</text>
+            <text x="158" y="455" font-size="22" font-family="system-ui">✈️</text>
+            <text x="198" y="455" font-size="22" font-family="system-ui">🚜</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pane-note" id="pane-note"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="help-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2 id="help-title">How GPS finds you</h2>
+    <div id="help-body" class="help-body"></div>
+    <button class="overlay-close" id="help-close">OK</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="../shared/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="../shared/lesson.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>
