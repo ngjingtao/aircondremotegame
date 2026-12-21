@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="血液流动与呼吸：血液为什么流动、动脉静脉毛细血管、呼吸、肺、膈肌和肺泡。" />
+<meta name="format-detection" content="telephone=no" />
+<!-- pwa -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="血液流动与呼吸" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<!-- /pwa -->
+<title>血液流动与呼吸 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="../shared/lesson.css" />
+<link rel="stylesheet" href="flow.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#body" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand">
+      <span class="tb-logo">🫁</span>
+      <span class="tb-title" data-i18n="title">Blood Flow &amp; Breathing</span>
+    </div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudStep">Step</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="ctl-panel">
+      <div id="ctl-scaler">
+        <div class="ctl" id="ctl">
+
+          <div class="ls-head">
+            <span class="ls-kicker" data-i18n="lead">Why does it flow?</span>
+            <span class="ls-count" id="ls-count">1 / 6</span>
+            <button class="ls-read" id="ls-replay" data-action="replay" title="Read again">🔊</button>
+          </div>
+          <div class="ls-track"><i id="ls-bar"></i></div>
+
+          <div class="ls-steps" id="ls-steps"></div>
+
+          <h3 class="ls-title" id="ls-title"></h3>
+          <div class="fact-card ls-fact" id="ls-fact"></div>
+
+          <div class="ls-words" id="ls-words"></div>
+          <div class="ls-worddef" id="ls-worddef" hidden></div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="ls-back" data-action="prev" data-i18n="back">BACK</button>
+            <button class="nav-btn go" id="ls-next" data-action="next" data-i18n="next">NEXT</button>
+          </div>
+
+          <div class="result" id="ls-result" hidden>
+            <div class="res-stars">★☆☆</div>
+            <p id="ls-result-text"></p>
+            <button class="nav-btn" data-action="again" data-i18n="again">START AGAIN</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="scene">
+
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">Why does it flow?</span>
+        <span class="scene-status" id="scene-status" data-i18n="status">Following the current</span>
+      </div>
+
+      <div class="art-wrap">
+        <img id="art-plate" class="art-plate" alt="" hidden />
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="flBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f0d7c8"/><stop offset="100%" stop-color="#c9a58f"/>
+            </linearGradient>
+            <radialGradient id="flLung">
+              <stop offset="0%" stop-color="#ffb3b3"/><stop offset="100%" stop-color="#c05a6a"/>
+            </radialGradient>
+            <radialGradient id="flHeart">
+              <stop offset="0%" stop-color="#ff7a7a"/><stop offset="100%" stop-color="#8a1f2a"/>
+            </radialGradient>
+            <radialGradient id="flAlveoli">
+              <stop offset="0%" stop-color="#ffd1d1"/><stop offset="100%" stop-color="#d95c6a"/>
+            </radialGradient>
+            <filter id="flSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".4"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0c1218"/>
+          <rect y="470" width="340" height="50" fill="#070b10"/>
+
+          <!-- body -->
+          <g filter="url(#flSoft)">
+            <circle cx="170" cy="58" r="30" fill="url(#flBody)"/>
+            <path d="M120 92 q50 -18 100 0 v130 q-50 20 -100 0 Z" fill="url(#flBody)" opacity=".85"/>
+            <path d="M120 92 q-34 34 -30 120 q4 40 18 46 q10 -46 12 -80 Z" fill="url(#flBody)" opacity=".75"/>
+            <path d="M220 92 q34 34 30 120 q-4 40 -18 46 q-10 -46 -12 -80 Z" fill="url(#flBody)" opacity=".75"/>
+            <path d="M120 222 q22 80 34 210 h24 q10 -110 0 -196 Z" fill="url(#flBody)" opacity=".8"/>
+            <path d="M220 222 q-22 80 -34 210 h-24 q-10 -110 0 -196 Z" fill="url(#flBody)" opacity=".8"/>
+          </g>
+
+          <!-- heart / flow -->
+          <g class="lab" data-lab="flow">
+            <path d="M150 206 q-16 14 0 32 q16 18 30 0 q12 -14 -4 -28 q-10 -10 -26 -4 Z" fill="url(#flHeart)" stroke="#5a1018" stroke-width="1.4"/>
+            <path d="M180 232 C220 260 240 300 230 360" fill="none" stroke="#e85d5d" stroke-width="3" stroke-dasharray="5 6"/>
+            <path d="M150 238 C120 270 100 320 110 380" fill="none" stroke="#5fb6ef" stroke-width="3" stroke-dasharray="5 6"/>
+            <path d="M170 280 V420" stroke="#e85d5d" stroke-width="2.4" opacity=".65"/>
+          </g>
+
+          <!-- vessels -->
+          <g class="lab" data-lab="vessels">
+            <path d="M170 90 V190 M130 100 q-40 40 -42 100 M210 100 q40 40 42 100" fill="none" stroke="#e85d5d" stroke-width="3" opacity=".8"/>
+            <path d="M160 92 V190 M134 104 q-34 38 -36 96 M206 104 q34 38 36 96" fill="none" stroke="#5fb6ef" stroke-width="2.4" opacity=".8"/>
+            <path d="M110 320 q30 10 60 0 M170 320 q30 10 60 0 M120 360 q25 8 50 0" fill="none" stroke="#e85d5d" stroke-width="1.4" opacity=".55"/>
+            <path d="M110 330 q30 10 60 0 M170 330 q30 10 60 0" fill="none" stroke="#5fb6ef" stroke-width="1.2" opacity=".5"/>
+          </g>
+
+          <!-- lungs -->
+          <g class="lab" data-lab="breathe">
+            <path d="M150 180 q-40 10 -42 80 q-2 50 30 56 q24 4 24 -44 v-80 q-6 -14 -12 -12 Z" fill="url(#flLung)" stroke="#8a3a4a" stroke-width="1.4" opacity=".85"/>
+            <path d="M190 180 q40 10 42 80 q2 50 -30 56 q-24 4 -24 -44 v-80 q6 -14 12 -12 Z" fill="url(#flLung)" stroke="#8a3a4a" stroke-width="1.4" opacity=".85"/>
+            <path d="M170 190 q-20 20 -26 60 M170 190 q20 20 26 60" fill="none" stroke="#8a3a4a" stroke-width="3"/>
+          </g>
+
+          <!-- airway -->
+          <g class="lab" data-lab="airway">
+            <path d="M170 96 V168 M170 168 L140 196 M170 168 L200 196" fill="none" stroke="#8fd0ff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M140 196 q-14 14 -20 36 M200 196 q14 14 20 36 M140 196 q-4 20 4 42 M200 196 q4 20 -4 42" fill="none" stroke="#bfe8ff" stroke-width="2" opacity=".8"/>
+            <path d="M162 96 h16" stroke="#e8eef8" stroke-width="2"/>
+          </g>
+
+          <!-- diaphragm -->
+          <g class="lab" data-lab="diaphragm">
+            <path d="M90 300 Q170 248 250 300" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+            <path d="M90 300 Q170 248 250 300" fill="none" stroke="#b8862b" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <text x="170" y="334" text-anchor="middle" font-size="9" fill="#ffd166" font-family="system-ui">DIAPHRAGM</text>
+          </g>
+
+          <!-- alveoli inset -->
+          <g class="lab" data-lab="alveoli">
+            <rect x="26" y="372" width="120" height="90" rx="10" fill="#102028" stroke="#8fa0b4" stroke-width="1.4"/>
+            <g fill="url(#flAlveoli)" stroke="#8a3a4a" stroke-width="1">
+              <circle cx="52" cy="400" r="14"/><circle cx="76" cy="410" r="13"/>
+              <circle cx="56" cy="430" r="13"/><circle cx="84" cy="436" r="14"/>
+              <circle cx="106" cy="408" r="12"/><circle cx="112" cy="438" r="12"/>
+            </g>
+            <path d="M40 446 q20 10 40 0 q20 -10 40 0" fill="none" stroke="#e85d5d" stroke-width="3"/>
+            <path d="M40 452 q20 10 40 0 q20 -10 40 0" fill="none" stroke="#5fb6ef" stroke-width="2"/>
+            <text x="86" y="478" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">ALVEOLI</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pane-note" id="pane-note"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="help-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2 id="help-title">Blood flow and breathing</h2>
+    <div id="help-body" class="help-body"></div>
+    <button class="overlay-close" id="help-close">OK</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="../shared/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="../shared/lesson.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>
