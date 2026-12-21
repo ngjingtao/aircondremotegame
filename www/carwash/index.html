@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="洗车与水泵：水泵压力、预冲洗、泡沫与刷子、冲洗擦干和自动洗车线。" />
+<meta name="format-detection" content="telephone=no" />
+<!-- pwa -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="洗车与水泵" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<!-- /pwa -->
+<title>洗车与水泵 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="../shared/lesson.css" />
+<link rel="stylesheet" href="carwash.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#machines" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand">
+      <span class="tb-logo">🚗</span>
+      <span class="tb-title" data-i18n="title">Car Wash &amp; Pump</span>
+    </div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudStep">Step</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="ctl-panel">
+      <div id="ctl-scaler">
+        <div class="ctl" id="ctl">
+
+          <div class="ls-head">
+            <span class="ls-kicker" data-i18n="lead">From dirt to shine</span>
+            <span class="ls-count" id="ls-count">1 / 6</span>
+            <button class="ls-read" id="ls-replay" data-action="replay" title="Read again">🔊</button>
+          </div>
+          <div class="ls-track"><i id="ls-bar"></i></div>
+
+          <div class="ls-steps" id="ls-steps"></div>
+
+          <h3 class="ls-title" id="ls-title"></h3>
+          <div class="fact-card ls-fact" id="ls-fact"></div>
+
+          <div class="ls-words" id="ls-words"></div>
+          <div class="ls-worddef" id="ls-worddef" hidden></div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="ls-back" data-action="prev" data-i18n="back">BACK</button>
+            <button class="nav-btn go" id="ls-next" data-action="next" data-i18n="next">NEXT</button>
+          </div>
+
+          <div class="result" id="ls-result" hidden>
+            <div class="res-stars">★☆☆</div>
+            <p id="ls-result-text"></p>
+            <button class="nav-btn" data-action="again" data-i18n="again">START AGAIN</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="scene">
+
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">From dirt to shine</span>
+        <span class="scene-status" id="scene-status" data-i18n="status">Following the current</span>
+      </div>
+
+      <div class="art-wrap">
+        <img id="art-plate" class="art-plate" alt="" hidden />
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cwCar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5fb6ef"/><stop offset="100%" stop-color="#1f5f8a"/>
+            </linearGradient>
+            <linearGradient id="cwTank" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8fd0ff"/><stop offset="100%" stop-color="#2f7fa8"/>
+            </linearGradient>
+            <linearGradient id="cwBrush" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#bfe8ff"/><stop offset="100%" stop-color="#5fb6ef"/>
+            </linearGradient>
+            <filter id="cwSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".45"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0d1a24"/>
+          <rect y="430" width="340" height="90" fill="#071016"/>
+
+          <!-- water tank and pump -->
+          <g class="lab" data-lab="pump">
+            <rect x="20" y="330" width="80" height="90" rx="8" fill="url(#cwTank)" stroke="#2f7fa8" stroke-width="2"/>
+            <text x="60" y="380" text-anchor="middle" font-size="9" fill="#e8f4ff" font-family="system-ui">WATER</text>
+            <circle cx="132" cy="390" r="28" fill="#27323f" stroke="#8fa0b4" stroke-width="2"/>
+            <path d="M112 390 q20 -20 40 0 q-20 20 -40 0 Z" fill="#5fb6ef" opacity=".7"/>
+            <path d="M160 390 H210" stroke="#8fa0b4" stroke-width="8" stroke-linecap="round"/>
+            <text x="132" y="436" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">PUMP</text>
+            <path d="M210 390 q30 -60 40 -130" fill="none" stroke="#8fa0b4" stroke-width="6" stroke-linecap="round"/>
+          </g>
+
+          <!-- car -->
+          <g filter="url(#cwSoft)">
+            <path d="M80 300 q6 -40 40 -44 h60 q34 4 40 44 Z" fill="url(#cwCar)" stroke="#1f5f8a" stroke-width="2"/>
+            <rect x="86" y="300" width="138" height="42" rx="8" fill="url(#cwCar)" stroke="#1f5f8a" stroke-width="2"/>
+            <path d="M100 292 h38 v-24 h-30 q-6 8 -8 24 Z" fill="#bfe8ff" opacity=".7"/>
+            <path d="M146 268 h34 q22 4 26 24 h-60 Z" fill="#bfe8ff" opacity=".7"/>
+            <circle cx="116" cy="344" r="17" fill="#18242f" stroke="#e8eef8" stroke-width="3"/>
+            <circle cx="200" cy="344" r="17" fill="#18242f" stroke="#e8eef8" stroke-width="3"/>
+          </g>
+
+          <!-- dirt -->
+          <g class="lab" data-lab="dirt">
+            <g fill="#7a5a3a" opacity=".85">
+              <ellipse cx="120" cy="294" rx="12" ry="6"/><ellipse cx="160" cy="308" rx="16" ry="7"/>
+              <ellipse cx="200" cy="296" rx="12" ry="6"/><ellipse cx="100" cy="318" rx="8" ry="5"/>
+              <ellipse cx="214" cy="318" rx="9" ry="5"/>
+            </g>
+          </g>
+
+          <!-- rinse / water spray -->
+          <g class="lab" data-lab="rinse">
+            <path d="M250 190 L180 270" stroke="#8fd0ff" stroke-width="3" stroke-dasharray="4 6"/>
+            <path d="M250 190 L215 290" stroke="#8fd0ff" stroke-width="2" stroke-dasharray="4 6" opacity=".7"/>
+            <g fill="#8fd0ff" opacity=".75">
+              <circle cx="195" cy="250" r="4"/><circle cx="180" cy="280" r="3"/>
+              <circle cx="215" cy="270" r="3.4"/><circle cx="165" cy="250" r="2.6"/>
+            </g>
+          </g>
+
+          <!-- soap and brush -->
+          <g class="lab" data-lab="soap">
+            <g fill="#f4f8ff" opacity=".9">
+              <circle cx="130" cy="270" r="12"/><circle cx="150" cy="252" r="10"/>
+              <circle cx="170" cy="262" r="11"/><circle cx="192" cy="250" r="12"/>
+              <circle cx="110" cy="252" r="8"/>
+            </g>
+            <g transform="translate(255 280)">
+              <ellipse cx="0" cy="0" rx="20" ry="48" fill="url(#cwBrush)" stroke="#3d90d0" stroke-width="1.4"/>
+              <path d="M-12 -40 v80 M-4 -44 v88 M4 -44 v88 M12 -40 v80" stroke="#3d90d0" stroke-width="1.2" opacity=".6"/>
+              <circle cx="0" cy="0" r="6" fill="#8fa0b4"/>
+            </g>
+          </g>
+
+          <!-- dry air -->
+          <g class="lab" data-lab="dry">
+            <path d="M40 120 H140" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+            <path d="M40 140 H130" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6" opacity=".7"/>
+            <path d="M40 160 H120" stroke="#ffd166" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 6" opacity=".5"/>
+            <g fill="#ffd166" opacity=".7">
+              <circle cx="150" cy="140" r="3"/><circle cx="165" cy="155" r="2.4"/>
+            </g>
+          </g>
+
+          <!-- automatic line / sensors -->
+          <g class="lab" data-lab="auto">
+            <path d="M20 380 H320" stroke="#5f7188" stroke-width="5" stroke-dasharray="10 6"/>
+            <path d="M40 120 q130 -80 260 0" fill="none" stroke="#8ef0b4" stroke-width="2.4" opacity=".7"/>
+            <rect x="160" y="88" width="22" height="16" rx="4" fill="#102028" stroke="#8ef0b4" stroke-width="1.6"/>
+            <circle cx="171" cy="96" r="4" fill="#8ef0b4"/>
+            <text x="170" y="112" text-anchor="middle" font-size="7" fill="#8ef0b4" font-family="system-ui">SENSOR</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pane-note" id="pane-note"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="help-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2 id="help-title">How a car wash works</h2>
+    <div id="help-body" class="help-body"></div>
+    <button class="overlay-close" id="help-close">OK</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="../shared/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="../shared/lesson.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>

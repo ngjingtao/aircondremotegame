@@ -98,6 +98,8 @@
       tileThunderSub: 'Lightning, superheated air and the shock wave',
       tileGpsTitle: 'How GPS Works',
       tileGpsSub: 'Satellites, radio timing and trilateration',
+      tileCarwashTitle: 'Car Wash & Pump',
+      tileCarwashSub: 'Pump, pressure, foam, rinse and the automatic line',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -155,9 +157,10 @@
       stPlant: 'Follow sunlight through a leaf to oxygen',
       stThunder: 'Follow lightning from charge to thunder',
       stGps: 'Find your position with four satellites',
+      stCarwash: 'Follow a car through pump, soap and rinse',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Forty activities',
+      helpTitle: 'Forty-one activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -395,6 +398,8 @@
       tileThunderSub: '闪电、过热空气和冲击波',
       tileGpsTitle: 'GPS 怎样工作',
       tileGpsSub: '卫星、无线电计时和三球定位',
+      tileCarwashTitle: '洗车与水泵',
+      tileCarwashSub: '水泵、压力、泡沫、冲洗和自动洗车线',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -452,9 +457,10 @@
       stPlant: '跟着阳光穿过叶子制造氧气',
       stThunder: '跟着闪电从电荷走到雷声',
       stGps: '用四颗卫星找到你的位置',
+      stCarwash: '跟着汽车经过水泵、泡沫和冲洗',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '四十个小游戏',
+      helpTitle: '四十一个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -647,7 +653,8 @@
     flow: { icon: '🫁', tint: '#8fd0ff' },
     plant: { icon: '🌿', tint: '#6fbf5f' },
     thunder: { icon: '⛈️', tint: '#8fd0ff' },
-    gps: { icon: '🛰️', tint: '#8ef0b4' }
+    gps: { icon: '🛰️', tint: '#8ef0b4' },
+    carwash: { icon: '🚗', tint: '#5fb6ef' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

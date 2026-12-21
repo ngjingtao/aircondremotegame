@@ -1,0 +1,26 @@
+/* Car Wash & Pump — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+.lab{opacity:.22;transition:opacity .25s, filter .25s;}
+.lab.on{opacity:1;filter:drop-shadow(0 0 7px rgba(143,208,255,.5));}
+
+#art[data-step="0"] [data-lab="dirt"]{animation:cwDirt 2s ease-in-out infinite;}
+@keyframes cwDirt{0%,100%{opacity:.65;}50%{opacity:1;}}
+
+#art[data-step="1"] [data-lab="pump"]{animation:cwPump 1.2s ease-in-out infinite;}
+@keyframes cwPump{0%,100%{transform:translateX(0);}50%{transform:translateX(3px);}}
+
+#art[data-step="2"] [data-lab="rinse"] circle{animation:cwRinse 1.1s linear infinite;}
+@keyframes cwRinse{0%{transform:translateY(-4px);opacity:.4;}100%{transform:translateY(6px);opacity:1;}}
+
+#art[data-step="3"] [data-lab="soap"]{animation:cwSoap 2.2s ease-in-out infinite;}
+@keyframes cwSoap{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+
+#art[data-step="4"] [data-lab="dry"]{animation:cwDry 1.4s ease-in-out infinite;}
+@keyframes cwDry{0%,100%{opacity:.6;transform:translateX(0);}50%{opacity:1;transform:translateX(5px);}}
+
+#art[data-step="5"] [data-lab="auto"]{animation:cwAuto 2.4s linear infinite;}
+@keyframes cwAuto{0%{opacity:.75;}50%{opacity:1;}100%{opacity:.75;}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }
