@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="植物怎样制造氧气：阳光、叶绿素、水、二氧化碳、光反应、葡萄糖和海洋浮游植物。" />
+<meta name="format-detection" content="telephone=no" />
+<!-- pwa -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="植物怎样制造氧气" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<!-- /pwa -->
+<title>植物怎样制造氧气 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="../shared/lesson.css" />
+<link rel="stylesheet" href="plant.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#nature" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand">
+      <span class="tb-logo">🌿</span>
+      <span class="tb-title" data-i18n="title">How Plants Make Oxygen</span>
+    </div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudStep">Step</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="ctl-panel">
+      <div id="ctl-scaler">
+        <div class="ctl" id="ctl">
+
+          <div class="ls-head">
+            <span class="ls-kicker" data-i18n="lead">The oxygen factory</span>
+            <span class="ls-count" id="ls-count">1 / 6</span>
+            <button class="ls-read" id="ls-replay" data-action="replay" title="Read again">🔊</button>
+          </div>
+          <div class="ls-track"><i id="ls-bar"></i></div>
+
+          <div class="ls-steps" id="ls-steps"></div>
+
+          <h3 class="ls-title" id="ls-title"></h3>
+          <div class="fact-card ls-fact" id="ls-fact"></div>
+
+          <div class="ls-words" id="ls-words"></div>
+          <div class="ls-worddef" id="ls-worddef" hidden></div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="ls-back" data-action="prev" data-i18n="back">BACK</button>
+            <button class="nav-btn go" id="ls-next" data-action="next" data-i18n="next">NEXT</button>
+          </div>
+
+          <div class="result" id="ls-result" hidden>
+            <div class="res-stars">★☆☆</div>
+            <p id="ls-result-text"></p>
+            <button class="nav-btn" data-action="again" data-i18n="again">START AGAIN</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="scene">
+
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">The oxygen factory</span>
+        <span class="scene-status" id="scene-status" data-i18n="status">Following the current</span>
+      </div>
+
+      <div class="art-wrap">
+        <img id="art-plate" class="art-plate" alt="" hidden />
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="plSun">
+              <stop offset="0%" stop-color="#fff3b0"/><stop offset="100%" stop-color="#f0a03a"/>
+            </radialGradient>
+            <linearGradient id="plLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8ee06a"/><stop offset="100%" stop-color="#2f7f3a"/>
+            </linearGradient>
+            <linearGradient id="plSoil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5a3a1e"/><stop offset="100%" stop-color="#2a1a0c"/>
+            </linearGradient>
+            <radialGradient id="plChlor">
+              <stop offset="0%" stop-color="#c8ffb0"/><stop offset="100%" stop-color="#3a9a4a"/>
+            </radialGradient>
+            <filter id="plSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080d" flood-opacity=".4"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0c1218"/>
+          <rect y="470" width="340" height="50" fill="#070b10"/>
+
+          <!-- sun -->
+          <g class="lab" data-lab="sun">
+            <circle cx="60" cy="70" r="28" fill="url(#plSun)"/>
+            <g stroke="#ffe9a8" stroke-width="2.4" stroke-linecap="round">
+              <path d="M60 34 v-12 M60 106 v12 M24 70 h-12 M96 70 h12 M34 44 l-8 -8 M86 44 l8 -8 M34 96 l-8 8 M86 96 l8 8"/>
+            </g>
+            <path d="M90 100 L150 190" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>
+            <path d="M80 130 L130 210" stroke="#ffd166" stroke-width="2" stroke-dasharray="4 6" opacity=".5"/>
+          </g>
+
+          <!-- plant -->
+          <g filter="url(#plSoft)">
+            <path d="M170 420 V220" stroke="#3a8a3a" stroke-width="8" stroke-linecap="round"/>
+            <path d="M170 300 Q120 270 100 300 Q130 330 170 300 Z" fill="url(#plLeaf)" stroke="#1f5f2a" stroke-width="1.4"/>
+            <path d="M170 260 Q220 230 240 260 Q210 290 170 260 Z" fill="url(#plLeaf)" stroke="#1f5f2a" stroke-width="1.4"/>
+            <path d="M170 350 Q125 330 110 360 Q140 385 170 350 Z" fill="url(#plLeaf)" stroke="#1f5f2a" stroke-width="1.4"/>
+            <path d="M170 330 Q215 310 230 340 Q200 365 170 330 Z" fill="url(#plLeaf)" stroke="#1f5f2a" stroke-width="1.4"/>
+          </g>
+          <!-- roots and soil -->
+          <path d="M40 420 H300 V470 H40 Z" fill="url(#plSoil)"/>
+          <g class="lab" data-lab="inputs">
+            <path d="M170 420 v28 M170 448 l-24 14 M170 448 l24 14 M170 448 v22" fill="none" stroke="#d9b382" stroke-width="3" stroke-linecap="round"/>
+            <path d="M90 420 v34" stroke="#5fb6ef" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <text x="78" y="414" font-size="9" fill="#8fd0ff" font-family="system-ui">H₂O</text>
+            <path d="M250 170 q-24 20 -34 50" fill="none" stroke="#bfe8ff" stroke-width="2.4" stroke-dasharray="4 5"/>
+            <text x="250" y="160" font-size="10" fill="#bfe8ff" font-family="system-ui">CO₂</text>
+          </g>
+
+          <!-- leaf / chloroplast inset -->
+          <g class="lab" data-lab="leaf">
+            <ellipse cx="150" cy="260" rx="26" ry="14" fill="#2f8a3a" opacity=".8"/>
+            <g transform="translate(250 250)">
+              <circle r="42" fill="#102028" stroke="#8fa0b4" stroke-width="1.4"/>
+              <ellipse cx="0" cy="0" rx="28" ry="18" fill="url(#plChlor)" stroke="#1f5f2a" stroke-width="1.2"/>
+              <g fill="#1f5f2a" opacity=".7">
+                <ellipse cx="-8" cy="-4" rx="7" ry="4"/><ellipse cx="10" cy="2" rx="7" ry="4"/>
+                <ellipse cx="-2" cy="8" rx="6" ry="3.6"/>
+              </g>
+              <text y="56" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">CHLOROPLAST</text>
+            </g>
+          </g>
+
+          <!-- split water -->
+          <g class="lab" data-lab="split">
+            <text x="170" y="486" text-anchor="middle" font-size="10" fill="#8fd0ff" font-family="system-ui">H₂O → H₂ + ½O₂</text>
+            <path d="M210 454 q20 -20 40 -20" fill="none" stroke="#8ef0b4" stroke-width="2.4" stroke-dasharray="4 5"/>
+            <circle cx="256" cy="430" r="6" fill="#8ef0b4"/>
+            <circle cx="270" cy="446" r="4" fill="#8ef0b4"/>
+          </g>
+
+          <!-- glucose -->
+          <g class="lab" data-lab="glucose">
+            <path d="M170 230 Q200 200 230 210" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="5 5"/>
+            <text x="238" y="206" font-size="10" fill="#ffd166" font-family="system-ui">C₆H₁₂O₆</text>
+            <circle cx="150" cy="392" r="7" fill="#ffd166" opacity=".8"/>
+            <circle cx="188" cy="396" r="5" fill="#ffd166" opacity=".7"/>
+          </g>
+
+          <!-- ocean / phytoplankton -->
+          <g class="lab" data-lab="ocean">
+            <path d="M20 420 q40 -18 80 0 q40 18 80 0 q40 -18 80 0 q30 -12 60 0 V470 H20 Z" fill="#1f5f8a" opacity=".85"/>
+            <g fill="#8ef0b4" opacity=".85">
+              <circle cx="60" cy="444" r="6"/><circle cx="80" cy="450" r="5"/>
+              <circle cx="200" cy="440" r="6"/><circle cx="222" cy="448" r="5"/>
+              <circle cx="300" cy="444" r="6"/>
+            </g>
+            <text x="170" y="500" text-anchor="middle" font-size="8" fill="#bfe8ff" font-family="system-ui">PHYTOPLANKTON</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pane-note" id="pane-note"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="help-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2 id="help-title">How plants make oxygen</h2>
+    <div id="help-body" class="help-body"></div>
+    <button class="overlay-close" id="help-close">OK</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="../shared/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="../shared/lesson.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>

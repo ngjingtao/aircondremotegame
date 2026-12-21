@@ -92,6 +92,8 @@
       tileBloodSub: 'Red cells, white cells, platelets and plasma',
       tileFlowTitle: 'Blood Flow & Breathing',
       tileFlowSub: 'Why blood moves, lungs, diaphragm and alveoli',
+      tilePlantTitle: 'How Plants Make Oxygen',
+      tilePlantSub: 'Sunlight, water and carbon dioxide become oxygen',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -146,9 +148,10 @@
       stTelegraph: 'Send all six Morse letters',
       stBlood: 'Follow blood from plasma to bone marrow',
       stFlow: 'Connect blood flow and breathing',
+      stPlant: 'Follow sunlight through a leaf to oxygen',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Thirty-seven activities',
+      helpTitle: 'Thirty-eight activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -380,6 +383,8 @@
       tileBloodSub: '红细胞、白细胞、血小板和血浆',
       tileFlowTitle: '血液流动与呼吸',
       tileFlowSub: '血液为什么流动、肺、膈肌和肺泡',
+      tilePlantTitle: '植物怎样制造氧气',
+      tilePlantSub: '阳光、水和二氧化碳变成氧气',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -434,9 +439,10 @@
       stTelegraph: '发送六个摩尔斯字母',
       stBlood: '跟着血液从血浆走到骨髓',
       stFlow: '把血液流动和呼吸连起来',
+      stPlant: '跟着阳光穿过叶子制造氧气',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '三十七个小游戏',
+      helpTitle: '三十八个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -626,7 +632,8 @@
     biomes: { icon: '🌍', tint: '#6fbf5f' },
     telegraph: { icon: '📡', tint: '#ffd166' },
     blood: { icon: '🩸', tint: '#e85d5d' },
-    flow: { icon: '🫁', tint: '#8fd0ff' }
+    flow: { icon: '🫁', tint: '#8fd0ff' },
+    plant: { icon: '🌿', tint: '#6fbf5f' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

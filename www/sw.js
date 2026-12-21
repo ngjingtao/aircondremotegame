@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-37-1';
+const CACHE = 'play-learn-38-1';
 
 const ASSETS = [
   './',
@@ -344,7 +344,14 @@ const ASSETS = [
   'flow/js/i18n.js',
   'flow/js/state.js',
   'flow/js/scene.js',
-  'flow/js/main.js'
+  'flow/js/main.js',
+
+  'plant/index.html',
+  'plant/plant.css',
+  'plant/js/i18n.js',
+  'plant/js/state.js',
+  'plant/js/scene.js',
+  'plant/js/main.js'
 ];
 
 self.addEventListener('install', event => {

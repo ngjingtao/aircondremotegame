@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **thirty-seven** activities for a curious kid. The home screen shows thirty-seven picture
+One little app, **thirty-eight** activities for a curious kid. The home screen shows thirty-eight picture
 tiles — tap one and you're in.
 
 ```
@@ -61,9 +61,9 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All thirty-seven activities speak **English and 中文**, work offline, and are installable as an app.
+All thirty-eight activities speak **English and 中文**, work offline, and are installable as an app.
 
-The thirty-seven tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The thirty-eight tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
@@ -74,7 +74,7 @@ and **Electricity & machines** (4).
 
 ### The two-level menu
 
-With thirty-seven activities, the home is a **two-level menu** rather than one long scroll:
+With thirty-eight activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the thirty-seven activities together: a collection that
-every activity writes to. Forty-two stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the thirty-eight activities together: a collection that
+every activity writes to. Forty-three stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -172,6 +172,7 @@ its render loop.
 | 📡 Morse Telegraph | 1 | send all six Morse letters |
 | 🩸 Blood Cells | 1 | follow blood from plasma to bone marrow |
 | 🫁 Blood Flow & Breathing | 1 | connect blood flow and breathing |
+| 🌿 How Plants Make Oxygen | 1 | follow sunlight through a leaf to oxygen |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1691,6 +1692,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ flow.css                          heart, lungs, vessels, diaphragm, alveoli
 │  └─ js/ i18n.js · state.js · scene.js · main.js
+├─ plant/                               ── activity 38 ──
+│  ├─ index.html
+│  ├─ plant.css                         sun, leaf, chloroplast, roots, ocean
+│  └─ js/ i18n.js · state.js · scene.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1702,9 +1707,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        396 assertions over the thirty-seven activities
+test/sim.test.js                        396 assertions over the thirty-eight activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     517 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     531 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1784,6 +1789,24 @@ diaphragm, inhale, alveoli and lung capacity.
 
 ---
 
+## 38 · 🌿 How Plants Make Oxygen
+
+A six-step photosynthesis lesson in Nature.
+
+| # | Step | The picture | What it teaches |
+|---|---|---|---|
+| 1 | **Plants make oxygen** | sun and plant | photosynthesis uses light to make food and release oxygen |
+| 2 | **Leaves and chlorophyll** | leaf and chloroplast | chlorophyll absorbs red/blue light and reflects green |
+| 3 | **Two inputs** | CO₂ + roots/water | carbon dioxide through stomata; water up xylem |
+| 4 | **Splitting water** | H₂O → O₂ | oxygen comes from water, not from CO₂ |
+| 5 | **Making glucose** | sugar | 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂ |
+| 6 | **Day, night and ocean** | ocean and phytoplankton | plants respire too; phytoplankton make about half of Earth’s oxygen |
+
+Key words include photosynthesis, chlorophyll, chloroplast, stomata, xylem, glucose, Calvin
+cycle, respiration and phytoplankton.
+
+---
+
 ## Play mode across every activity
 
 Every activity now has a **▶ Play** layer. Learn/demo modes stay exactly as they were.
@@ -1829,7 +1852,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-seven
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the thirty-eight
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply
