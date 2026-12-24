@@ -157,5 +157,25 @@ function jsonReq(path, method, body, key) {
   console.log((reset.status === 200 ? 'ok  ' : 'FAIL') + ' cleanup reset -> ' + reset.status);
   if (reset.status !== 200) bad++;
 
+  /* ── per-game module switches ── */
+  console.log('\n— Module switches —');
+  const cfgMods = await jsonReq('/api/analytics/config', 'GET');
+  console.log((cfgMods.status === 200 && cfgMods.json && cfgMods.json.modules && typeof cfgMods.json.modules.aircond === 'boolean' ? 'ok  ' : 'FAIL') + ' config lists game modules -> ' + Object.keys((cfgMods.json && cfgMods.json.modules) || {}).length);
+  if (cfgMods.status !== 200 || !cfgMods.json.modules || typeof cfgMods.json.modules.aircond !== 'boolean') bad++;
+
+  const modNoKey = await jsonReq('/api/modules/toggle', 'POST', { key: 'aircond', enabled: false });
+  console.log((modNoKey.status === 401 ? 'ok  ' : 'FAIL') + ' module toggle without key -> ' + modNoKey.status);
+  if (modNoKey.status !== 401) bad++;
+
+  const offMod = await jsonReq('/api/modules/toggle', 'POST', { key: 'aircond', enabled: false }, KEY);
+  const cfgOff = await jsonReq('/api/analytics/config', 'GET');
+  console.log((offMod.status === 200 && cfgOff.json.modules.aircond === false ? 'ok  ' : 'FAIL') + ' disable aircond -> ' + offMod.status + ' aircond=' + cfgOff.json.modules.aircond);
+  if (offMod.status !== 200 || cfgOff.json.modules.aircond !== false) bad++;
+
+  const onMod = await jsonReq('/api/modules/toggle', 'POST', { key: 'aircond', enabled: true }, KEY);
+  const cfgOn = await jsonReq('/api/analytics/config', 'GET');
+  console.log((onMod.status === 200 && cfgOn.json.modules.aircond === true ? 'ok  ' : 'FAIL') + ' re-enable aircond -> ' + onMod.status + ' aircond=' + cfgOn.json.modules.aircond);
+  if (onMod.status !== 200 || cfgOn.json.modules.aircond !== true) bad++;
+
   process.exit(bad || !alive.status ? 1 : 0);
 })();

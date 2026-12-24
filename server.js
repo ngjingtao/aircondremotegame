@@ -245,20 +245,37 @@ async function handleTts(req, res, url) {
    ───────────────────────────────────────── */
 const ADMIN_KEY = process.env.ADMIN_KEY || 'play-learn-admin';
 const ANALYTICS_FILE = process.env.ANALYTICS_FILE || path.join(__dirname, 'data', 'analytics.json');
-const analytics = { enabled: true, rows: {} };
+const analytics = { enabled: true, rows: {}, modules: {} };
 try {
   const raw = JSON.parse(fs.readFileSync(ANALYTICS_FILE, 'utf8'));
   if (raw && typeof raw === 'object') {
     analytics.enabled = raw.enabled !== false;
     analytics.rows = raw.rows && typeof raw.rows === 'object' ? raw.rows : {};
+    analytics.modules = raw.modules && typeof raw.modules === 'object' ? raw.modules : {};
   }
 } catch (e) { /* first run */ }
+
+/* Every folder in www/ with an index.html is an activity module. */
+function listActivities() {
+  try {
+    return fs.readdirSync(ROOT, { withFileTypes: true })
+      .filter(d => d.isDirectory() && !d.name.startsWith('_') && !d.name.startsWith('.') && d.name !== 'admin' && d.name !== 'shared' && d.name !== 'icons')
+      .filter(d => fs.existsSync(path.join(ROOT, d.name, 'index.html')))
+      .map(d => d.name).sort();
+  } catch (e) { return []; }
+}
+function moduleEnabled(key) { return analytics.modules[key] !== false; }
+function moduleMap() {
+  const map = {};
+  listActivities().forEach(k => { map[k] = moduleEnabled(k); });
+  return map;
+}
 let analyticsSaveTimer = null;
 function saveAnalytics(now) {
   const write = () => {
     try {
       fs.mkdirSync(path.dirname(ANALYTICS_FILE), { recursive: true });
-      fs.writeFileSync(ANALYTICS_FILE, JSON.stringify({ enabled: analytics.enabled, rows: analytics.rows }, null, 2));
+      fs.writeFileSync(ANALYTICS_FILE, JSON.stringify({ enabled: analytics.enabled, rows: analytics.rows, modules: analytics.modules }, null, 2));
     } catch (e) { console.error('analytics save failed:', e.message); }
   };
   if (now) { clearTimeout(analyticsSaveTimer); write(); return; }
@@ -317,7 +334,7 @@ function clean(s, max) {
 async function handleAnalytics(req, res, url) {
   const pathName = url.pathname;
   if (pathName === '/api/analytics/config' && req.method === 'GET') {
-    return sendJson(res, 200, { enabled: analytics.enabled });
+    return sendJson(res, 200, { enabled: analytics.enabled, modules: moduleMap() });
   }
   if (pathName === '/api/analytics/event' && req.method === 'POST') {
     if (!eventAllowed(req)) return sendJson(res, 429, { error: 'slow down' });
@@ -351,7 +368,11 @@ async function handleAnalytics(req, res, url) {
       a.activity.localeCompare(b.activity) || b.totalMs - a.totalMs);
     let totalMs = 0;
     rows.forEach(r => { totalMs += r.totalMs; });
-    return sendJson(res, 200, { enabled: analytics.enabled, rows, totalMs, generatedAt: Date.now() });
+    return sendJson(res, 200, {
+      enabled: analytics.enabled, rows, totalMs,
+      activities: listActivities(), modules: moduleMap(),
+      generatedAt: Date.now()
+    });
   }
   if (pathName === '/api/analytics/toggle' && req.method === 'POST') {
     if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
@@ -360,6 +381,16 @@ async function handleAnalytics(req, res, url) {
     analytics.enabled = body.enabled !== false;
     saveAnalytics(true);
     return sendJson(res, 200, { enabled: analytics.enabled });
+  }
+  if (pathName === '/api/modules/toggle' && req.method === 'POST') {
+    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    let body;
+    try { body = await readJson(req, 1024); } catch (e) { return sendJson(res, 400, { error: 'bad json' }); }
+    const key = clean(body.key, 48);
+    if (!key || listActivities().indexOf(key) < 0) return sendJson(res, 400, { error: 'unknown activity' });
+    analytics.modules[key] = body.enabled !== false;
+    saveAnalytics(true);
+    return sendJson(res, 200, { key, modules: moduleMap() });
   }
   if (pathName === '/api/analytics/reset' && req.method === 'POST') {
     if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });

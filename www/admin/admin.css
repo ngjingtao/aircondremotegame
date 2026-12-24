@@ -37,3 +37,14 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;backgrou
 
 .ad-state-on{color:#8ef0b4}
 .ad-state-off{color:#ff9a9a}
+
+.ad-modules-card{margin:14px 0 16px}
+.ad-modules-card h2{margin:0 0 4px;font-size:16px;color:#8fd0ff}
+.ad-modules-note{margin:0 0 12px;font-size:12.5px;color:#9fb3c6;line-height:1.45}
+.ad-mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ad-mod{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.ad-mod b{flex:1;min-width:0;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cfe0f0}
+.ad-mod.off{opacity:.65}
+.ad-mod-btn{padding:5px 9px;border-radius:7px;border:1px solid #3f9f6a;background:rgba(61,220,132,.14);color:#b8f5cf;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.ad-mod-btn.off{border-color:#b25a5a;background:rgba(232,93,93,.12);color:#ffb3b3}
+.ad-mod-btn:disabled{opacity:.5;cursor:not-allowed}

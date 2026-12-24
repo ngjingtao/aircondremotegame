@@ -483,3 +483,14 @@ button{ min-height:28px; }
   .pk-head h2{font-size:16px;}
   .pk-intro{font-size:11px;}
 }
+
+/* admin-controlled activity modules */
+.tile.is-off{display:none !important}
+.module-off{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,8,13,.94);backdrop-filter:blur(6px);color:#e8eef8;}
+.module-off[hidden]{display:none}
+.module-off-card{max-width:460px;text-align:center;padding:30px 26px;border-radius:22px;background:linear-gradient(170deg,#132330,#0a1118);border:1px solid rgba(140,200,240,.25);box-shadow:0 24px 60px rgba(0,0,0,.6);}
+.module-off-ico{font-size:42px;color:#ffd166;margin-bottom:6px;}
+.module-off-card h1{margin:0 0 6px;font-size:21px;color:#8fd0ff;}
+.module-off-card p{margin:6px 0;font-size:14px;line-height:1.5;color:#cfe0f0;}
+.module-off-card .module-off-sub{font-size:12.5px;color:#9fb3c6;}
+.module-off-back{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#bfe8ff,#7fc4f5);color:#06344f;text-decoration:none;font-weight:800;font-size:13px;}

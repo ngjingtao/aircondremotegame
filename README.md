@@ -1744,7 +1744,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        396 assertions over the forty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     633 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     635 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -2005,14 +2005,19 @@ Open **https://jk-play-n-learn.onrender.com/admin/**.
   `play-learn-admin` — change it in production.
 - The dashboard shows **activity**, **sub-section**, **label**, **plays**, **total time**,
   **average** and **last played**.
-- The **Disable tracking** button turns collection off globally; while off, browsers stop
+- **Games & activities** lists all 45 activity modules with an **ON/OFF** button per game.
+  Turning a game OFF hides its tile from the home menu and blocks direct visits with a
+  “This activity is turned off” screen. Turn it back ON to restore it.
+- The **Disable tracking** button turns *analytics collection* off globally; while off, browsers stop
   sending events (they check `/api/analytics/config` on load and every 60 s). Press
   **Enable tracking** to resume.
 - **Forget key** clears the key from this browser tab.
 
 ### What is counted
 
-The shared `shared/telemetry.js` records **active, visible time** only for:
+The home menu and direct pages read the module list from `/api/analytics/config` through
+`shared/modules.js`; `modules` is stored in the same `data/analytics.json` file as the analytics
+switch. The shared `shared/telemetry.js` records **active, visible time** only for:
 
 - the activity page itself (`section: page`),
 - each lesson step (`section: lesson-1 … lesson-6`, with the translated step title),
@@ -2030,6 +2035,7 @@ accounts or IP addresses are stored in the analytics rows.
 | GET | `/api/analytics/summary` | admin (X-Admin-Key): rows + enabled |
 | POST | `/api/analytics/toggle` | admin: `{ enabled }` |
 | POST | `/api/analytics/reset` | admin: clear all rows |
+| POST | `/api/modules/toggle` | admin: `{ key, enabled }` — enable/disable one game |
 
 Data is persisted to `data/analytics.json` (gitignored). On Render the filesystem is
 ephemeral unless you attach a persistent disk and point `ANALYTICS_FILE` to it; otherwise

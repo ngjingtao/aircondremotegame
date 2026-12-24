@@ -1424,6 +1424,13 @@ console.log('\n— Admin analytics dashboard —');
   const admin = fs.readFileSync(path.join(WWW, 'admin', 'admin.js'), 'utf8');
   eq('the admin dashboard has a tracking toggle',
      /api\/analytics\/toggle/.test(admin) && /Disable tracking/.test(admin), true);
+  const modMissing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/shared\/modules\.js/.test(h);
+  });
+  eq('every activity page loads the module gate', modMissing.join(',') || 'none', 'none');
+  eq('the admin dashboard can toggle a single game module',
+     /api\/modules\/toggle/.test(admin) && /data-mod/.test(admin), true);
 }
 
 /* ─────────── report ─────────── */

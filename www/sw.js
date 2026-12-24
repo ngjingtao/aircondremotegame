@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-46-2';
+const CACHE = 'play-learn-46-3';
 
 const ASSETS = [
   './',
@@ -37,6 +37,7 @@ const ASSETS = [
   'shared/playlab.js',
   'shared/playlab.css',
   'shared/telemetry.js',
+  'shared/modules.js',
   'shared/voice.js',
   'shared/shell.js',
   'shared/a11y.js',

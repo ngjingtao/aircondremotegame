@@ -43,7 +43,41 @@
     $('ad-view').hidden = view !== 'view';
   }
 
+  function paintModules(data) {
+    const mods = data.modules || {};
+    const acts = data.activities || Object.keys(mods).sort();
+    const host = $('ad-modules');
+    if (!host) return;
+    host.innerHTML = acts.map(k => {
+      const on = mods[k] !== false;
+      return '<div class="ad-mod' + (on ? '' : ' off') + '">' +
+        '<b title="' + esc(k) + '">' + esc(k) + '</b>' +
+        '<button class="ad-mod-btn' + (on ? '' : ' off') + '" type="button" data-mod="' + esc(k) + '" data-on="' + (on ? '1' : '0') + '">' + (on ? 'ON' : 'OFF') + '</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  async function toggleModule(modKey, on, btn) {
+    if (!modKey) return;
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch('/api/modules/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key },
+        body: JSON.stringify({ key: modKey, enabled: on })
+      });
+      if (r.status === 401) { show('login'); loginMsg('Wrong admin key.', true); return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      await load();
+      msg(modKey + (on ? ' enabled.' : ' disabled.'));
+    } catch (e) {
+      msg('Module toggle failed: ' + e.message, true);
+      if (btn) btn.disabled = false;
+    }
+  }
+
   function paint(data) {
+    paintModules(data);
     enabled = data.enabled !== false;
     $('ad-state').textContent = enabled ? 'ON' : 'OFF';
     $('ad-state').className = enabled ? 'ad-state-on' : 'ad-state-off';
@@ -122,6 +156,13 @@
     $('ad-key').addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
     $('ad-refresh').addEventListener('click', load);
     $('ad-toggle').addEventListener('click', toggle);
+    const modHost = $('ad-modules');
+    if (modHost) modHost.addEventListener('click', ev => {
+      const b = ev.target && ev.target.closest ? ev.target.closest('[data-mod]') : null;
+      if (!b) return;
+      const on = b.dataset.on === '1';
+      toggleModule(b.dataset.mod, !on, b);
+    });
     $('ad-forget').addEventListener('click', () => {
       key = '';
       try { sessionStorage.removeItem('pl-admin-key'); } catch (e) {}
