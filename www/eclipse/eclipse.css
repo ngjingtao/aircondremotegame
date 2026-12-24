@@ -1,0 +1,26 @@
+/* Eclipses & Moon Phases — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+#art [data-lab]{display:none;}
+#art [data-lab].on{display:block;}
+
+#art[data-step="0"] [data-lab="shadows"]{animation:ecShadow 2.6s ease-in-out infinite;}
+@keyframes ecShadow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,209,102,.15));}50%{filter:drop-shadow(0 0 14px rgba(255,209,102,.5));}}
+
+#art[data-step="1"] [data-lab="phases"]{animation:ecPhases 2.6s ease-in-out infinite;}
+@keyframes ecPhases{0%,100%{filter:drop-shadow(0 0 4px rgba(143,208,255,.2));}50%{filter:drop-shadow(0 0 12px rgba(143,208,255,.55));}}
+
+#art[data-step="2"] [data-lab="solar"]{animation:ecSolar 2.4s ease-in-out infinite;}
+@keyframes ecSolar{0%,100%{filter:drop-shadow(0 0 4px rgba(255,209,102,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,209,102,.6));}}
+
+#art[data-step="3"] [data-lab="lunar"]{animation:ecLunar 2.4s ease-in-out infinite;}
+@keyframes ecLunar{0%,100%{filter:drop-shadow(0 0 4px rgba(255,120,90,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,120,90,.65));}}
+
+#art[data-step="4"] [data-lab="tilt"]{animation:ecTilt 2.8s ease-in-out infinite;}
+@keyframes ecTilt{0%,100%{filter:drop-shadow(0 0 4px rgba(255,209,102,.2));}50%{filter:drop-shadow(0 0 12px rgba(255,209,102,.55));}}
+
+#art[data-step="5"] [data-lab="safe"]{animation:ecSafe 2.4s ease-in-out infinite;}
+@keyframes ecSafe{0%,100%{filter:drop-shadow(0 0 3px rgba(142,240,180,.2));}50%{filter:drop-shadow(0 0 10px rgba(142,240,180,.6));}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }

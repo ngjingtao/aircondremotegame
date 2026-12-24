@@ -104,6 +104,8 @@
       tileTempSub: 'From absolute zero to the Sun',
       tileSeasonTitle: 'Day, Night & Seasons',
       tileSeasonSub: 'Earth, Sun and the four season points',
+      tileEclipseTitle: 'Eclipses & Moon Phases',
+      tileEclipseSub: '日食, 月食, 月相 and the 5° tilt',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -164,9 +166,10 @@
       stCarwash: 'Follow a car through pump, soap and rinse',
       stTemp: 'Travel from absolute zero to the Sun',
       stSeason: 'Follow sunlight through day, night and seasons',
+      stEclipse: 'Follow the Moon through phases and eclipses',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Forty-three activities',
+      helpTitle: 'Forty-four activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -410,6 +413,8 @@
       tileTempSub: '从绝对零度到太阳',
       tileSeasonTitle: '昼夜与四季',
       tileSeasonSub: '地球、太阳和春分夏至秋分冬至',
+      tileEclipseTitle: '日食、月食与月相',
+      tileEclipseSub: '日食、月食、月相和 5° 倾斜',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -470,9 +475,10 @@
       stCarwash: '跟着汽车经过水泵、泡沫和冲洗',
       stTemp: '从绝对零度走到太阳',
       stSeason: '跟着阳光走过昼夜和四季',
+      stEclipse: '跟着月球走过月相和两种食',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '四十三个小游戏',
+      helpTitle: '四十四个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -668,7 +674,8 @@
     gps: { icon: '🛰️', tint: '#8ef0b4' },
     carwash: { icon: '🚗', tint: '#5fb6ef' },
     temp: { icon: '🌡️', tint: '#ff7a5a' },
-    season: { icon: '🌍', tint: '#8fd0ff' }
+    season: { icon: '🌍', tint: '#8fd0ff' },
+    eclipse: { icon: '🌘', tint: '#ffd166' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.
