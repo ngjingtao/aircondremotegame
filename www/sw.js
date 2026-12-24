@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-45-1';
+const CACHE = 'play-learn-46-2';
 
 const ASSETS = [
   './',
@@ -36,6 +36,7 @@ const ASSETS = [
   'shared/playkit.js',
   'shared/playlab.js',
   'shared/playlab.css',
+  'shared/telemetry.js',
   'shared/voice.js',
   'shared/shell.js',
   'shared/a11y.js',
@@ -431,6 +432,7 @@ self.addEventListener('fetch', event => {
   /* Narration must never come from the offline cache: it is synthesized on
      demand and can fail; the page has a device-voice fallback for that. */
   if (/\/tts\/?$/.test(url.pathname)) return;
+  if (url.pathname.startsWith('/api/')) return;
 
   /* Page loads go to the network first, so a new deploy is picked up on the
      very next launch — no waiting for a cache-version bump or a double refresh.

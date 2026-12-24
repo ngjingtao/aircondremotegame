@@ -39,6 +39,27 @@ function req(path, method) {
   });
 }
 
+function jsonReq(path, method, body, key) {
+  return new Promise(resolve => {
+    const text = body === undefined ? '' : JSON.stringify(body);
+    const r = http.request({
+      host: 'localhost', port: 5173, path, method: method || 'GET',
+      headers: Object.assign({ 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(text) },
+        key ? { 'X-Admin-Key': key } : {})
+    }, res => {
+      let data = '';
+      res.on('data', c => { data += c; });
+      res.on('end', () => {
+        let json = null;
+        try { json = JSON.parse(data); } catch (e) {}
+        resolve({ status: res.statusCode, json, raw: data });
+      });
+    });
+    r.on('error', e => resolve({ error: e.code || e.message }));
+    r.end(text);
+  });
+}
+
 (async () => {
   let bad = 0;
   for (const [p, label] of tests) {
@@ -95,6 +116,46 @@ function req(path, method) {
 
   const asset = await req('/icons/icon-180.png');
   console.log('png cache-control: ' + asset.cache);
+
+  /* ── analytics API ── */
+  console.log('\n— Analytics API —');
+  const KEY = 'play-learn-admin';
+  const cfg0 = await jsonReq('/api/analytics/config', 'GET');
+  console.log((cfg0.status === 200 && cfg0.json && typeof cfg0.json.enabled === 'boolean' ? 'ok  ' : 'FAIL') + ' config -> ' + cfg0.status);
+  if (cfg0.status !== 200) bad++;
+
+  const ev = await jsonReq('/api/analytics/event', 'POST', {
+    activity: 'test-activity', section: 'lesson-1', label: 'Test step', durationMs: 2500
+  });
+  console.log((ev.status === 200 && ev.json && ev.json.ok ? 'ok  ' : 'FAIL') + ' event -> ' + ev.status);
+  if (ev.status !== 200) bad++;
+
+  const noKey = await jsonReq('/api/analytics/summary', 'GET');
+  console.log((noKey.status === 401 ? 'ok  ' : 'FAIL') + ' summary without key -> ' + noKey.status);
+  if (noKey.status !== 401) bad++;
+
+  const sum = await jsonReq('/api/analytics/summary', 'GET', undefined, KEY);
+  const row = sum.json && sum.json.rows ? sum.json.rows.find(r => r.activity === 'test-activity') : null;
+  console.log((sum.status === 200 && row && row.totalMs >= 2500 ? 'ok  ' : 'FAIL') + ' summary with key -> ' + sum.status + ' row=' + (row ? row.totalMs : 'none'));
+  if (sum.status !== 200 || !row) bad++;
+
+  const off = await jsonReq('/api/analytics/toggle', 'POST', { enabled: false }, KEY);
+  const cfg1 = await jsonReq('/api/analytics/config', 'GET');
+  console.log((off.status === 200 && cfg1.json.enabled === false ? 'ok  ' : 'FAIL') + ' disable -> ' + off.status + ' enabled=' + cfg1.json.enabled);
+  if (off.status !== 200 || cfg1.json.enabled !== false) bad++;
+
+  const skip = await jsonReq('/api/analytics/event', 'POST', {
+    activity: 'test-activity', section: 'lesson-1', label: 'Off step', durationMs: 9000
+  });
+  const sum2 = await jsonReq('/api/analytics/summary', 'GET', undefined, KEY);
+  const row2 = sum2.json.rows.find(r => r.activity === 'test-activity');
+  console.log((skip.status === 202 && row2.totalMs === row.totalMs ? 'ok  ' : 'FAIL') + ' event while off skipped -> ' + skip.status);
+  if (skip.status !== 202 || row2.totalMs !== row.totalMs) bad++;
+
+  await jsonReq('/api/analytics/toggle', 'POST', { enabled: true }, KEY);
+  const reset = await jsonReq('/api/analytics/reset', 'POST', {}, KEY);
+  console.log((reset.status === 200 ? 'ok  ' : 'FAIL') + ' cleanup reset -> ' + reset.status);
+  if (reset.status !== 200) bad++;
 
   process.exit(bad || !alive.status ? 1 : 0);
 })();

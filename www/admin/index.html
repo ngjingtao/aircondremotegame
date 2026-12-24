@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#0b1220" />
+<title>Play &amp; Learn — Admin</title>
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="ad-top">
+    <div class="ad-brand"><span>◧</span> Play &amp; Learn <em>admin</em></div>
+    <div class="ad-actions">
+      <button id="ad-refresh" class="ad-btn ghost" type="button">Refresh</button>
+      <button id="ad-toggle" class="ad-btn warn" type="button">Disable tracking</button>
+      <button id="ad-forget" class="ad-btn ghost" type="button">Forget key</button>
+    </div>
+  </header>
+
+  <main class="ad-main">
+    <section id="ad-login" class="ad-card ad-login">
+      <h1>Admin dashboard</h1>
+      <p>Enter the admin key to view play time by activity and sub-section. Set <code>ADMIN_KEY</code> on the server; the local default is <code>play-learn-admin</code>.</p>
+      <div class="ad-login-row">
+        <input id="ad-key" type="password" autocomplete="off" placeholder="Admin key" />
+        <button id="ad-open" class="ad-btn" type="button">Open dashboard</button>
+      </div>
+      <p id="ad-login-msg" class="ad-msg"></p>
+    </section>
+
+    <section id="ad-view" hidden>
+      <div class="ad-cards">
+        <div class="ad-card ad-stat"><span>Tracking</span><b id="ad-state">—</b></div>
+        <div class="ad-card ad-stat"><span>Total play time</span><b id="ad-total">—</b></div>
+        <div class="ad-card ad-stat"><span>Activities</span><b id="ad-activities">—</b></div>
+        <div class="ad-card ad-stat"><span>Last update</span><b id="ad-updated">—</b></div>
+      </div>
+      <p id="ad-msg" class="ad-msg"></p>
+      <div class="ad-table-wrap">
+        <table class="ad-table">
+          <thead>
+            <tr><th>Activity</th><th>Sub-section</th><th>Label</th><th>Plays</th><th>Total</th><th>Average</th><th>Last</th></tr>
+          </thead>
+          <tbody id="ad-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

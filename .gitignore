@@ -22,3 +22,6 @@ Thumbs.db
 
 # harness memory store
 .memsearch/
+
+# analytics runtime data
+data/

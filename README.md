@@ -1744,7 +1744,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        396 assertions over the forty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     629 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     633 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1994,6 +1994,46 @@ control (chew, fan, rainfall, load, belt speed, frequency, aperture…), a live 
 target band, also worth three mastery stars.
 
 The Play layer is bilingual and uses the same language gate.
+
+---
+
+## Admin dashboard & play-time analytics
+
+Open **https://jk-play-n-learn.onrender.com/admin/**.
+
+- Enter the admin key. Set `ADMIN_KEY` on the server; the local default is
+  `play-learn-admin` — change it in production.
+- The dashboard shows **activity**, **sub-section**, **label**, **plays**, **total time**,
+  **average** and **last played**.
+- The **Disable tracking** button turns collection off globally; while off, browsers stop
+  sending events (they check `/api/analytics/config` on load and every 60 s). Press
+  **Enable tracking** to resume.
+- **Forget key** clears the key from this browser tab.
+
+### What is counted
+
+The shared `shared/telemetry.js` records **active, visible time** only for:
+
+- the activity page itself (`section: page`),
+- each lesson step (`section: lesson-1 … lesson-6`, with the translated step title),
+- each Play mode (`section: play`).
+
+It sends `{ activity, section, label, durationMs }` to `POST /api/analytics/event`. No names,
+accounts or IP addresses are stored in the analytics rows.
+
+### API
+
+| Method | Path | Use |
+|---|---|---|
+| GET | `/api/analytics/config` | public `{ enabled }` |
+| POST | `/api/analytics/event` | record one section duration |
+| GET | `/api/analytics/summary` | admin (X-Admin-Key): rows + enabled |
+| POST | `/api/analytics/toggle` | admin: `{ enabled }` |
+| POST | `/api/analytics/reset` | admin: clear all rows |
+
+Data is persisted to `data/analytics.json` (gitignored). On Render the filesystem is
+ephemeral unless you attach a persistent disk and point `ANALYTICS_FILE` to it; otherwise
+counters reset on redeploy.
 
 ---
 

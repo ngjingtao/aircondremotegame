@@ -109,13 +109,19 @@
     applyText();
     overlay.hidden = false;
     open = true;
+    track('play', 'Play');
     if (ARG.voice) ARG.voice.stop();
     if (ARG.audio && ARG.audio.blip) ARG.audio.blip();
+  }
+
+  function track(section, label) {
+    try { document.dispatchEvent(new CustomEvent('arg:section', { detail: { section, label } })); } catch (e) {}
   }
 
   function close() {
     if (overlay) overlay.hidden = true;
     open = false;
+    track('page', 'Page');
   }
 
   function button() {

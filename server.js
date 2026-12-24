@@ -228,6 +228,149 @@ async function handleTts(req, res, url) {
 }
 
 /* ─────────────────────────────────────────
+   Play-time analytics and admin dashboard API
+
+   The browser sends one event per activity section (page, lesson step,
+   play mode) with its duration. The server aggregates by activity + section.
+   GET  /api/analytics/config          public { enabled }
+   POST /api/analytics/event           { activity, section, label, durationMs }
+   GET  /api/analytics/summary         admin: rows + enabled
+   POST /api/analytics/toggle          admin: { enabled }
+   POST /api/analytics/reset           admin: clear all rows
+
+   Admin requests use X-Admin-Key. Set ADMIN_KEY on the host; the default
+   below is only a local starting key and should be changed in production.
+   Data is persisted to data/analytics.json (mount a disk on Render to keep
+   it across deploys). The switch can be turned off from /admin/.
+   ───────────────────────────────────────── */
+const ADMIN_KEY = process.env.ADMIN_KEY || 'play-learn-admin';
+const ANALYTICS_FILE = process.env.ANALYTICS_FILE || path.join(__dirname, 'data', 'analytics.json');
+const analytics = { enabled: true, rows: {} };
+try {
+  const raw = JSON.parse(fs.readFileSync(ANALYTICS_FILE, 'utf8'));
+  if (raw && typeof raw === 'object') {
+    analytics.enabled = raw.enabled !== false;
+    analytics.rows = raw.rows && typeof raw.rows === 'object' ? raw.rows : {};
+  }
+} catch (e) { /* first run */ }
+let analyticsSaveTimer = null;
+function saveAnalytics(now) {
+  const write = () => {
+    try {
+      fs.mkdirSync(path.dirname(ANALYTICS_FILE), { recursive: true });
+      fs.writeFileSync(ANALYTICS_FILE, JSON.stringify({ enabled: analytics.enabled, rows: analytics.rows }, null, 2));
+    } catch (e) { console.error('analytics save failed:', e.message); }
+  };
+  if (now) { clearTimeout(analyticsSaveTimer); write(); return; }
+  clearTimeout(analyticsSaveTimer);
+  analyticsSaveTimer = setTimeout(write, 300);
+}
+function sendJson(res, status, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(status, Object.assign({
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(body),
+    'Cache-Control': 'no-store'
+  }, SECURITY));
+  res.end(body);
+}
+function readJson(req, limit) {
+  return new Promise((resolve, reject) => {
+    let n = 0; const chunks = [];
+    req.on('data', c => {
+      n += c.length;
+      if (n > (limit || 16384)) { reject(new Error('too large')); try { req.destroy(); } catch (e) {} return; }
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      try {
+        const text = Buffer.concat(chunks).toString('utf8');
+        resolve(text ? JSON.parse(text) : {});
+      } catch (e) { reject(e); }
+    });
+    req.on('error', reject);
+  });
+}
+function adminOk(req, url) {
+  const key = req.headers['x-admin-key'] || url.searchParams.get('key') || '';
+  if (!key) return false;
+  const a = Buffer.from(String(key));
+  const b = Buffer.from(ADMIN_KEY);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+const eventHits = new Map();
+function eventAllowed(req) {
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+    (req.socket && req.socket.remoteAddress) || 'unknown';
+  const now = Date.now();
+  let b = eventHits.get(ip);
+  if (!b || now - b.t > 60000) { b = { t: now, n: 0 }; eventHits.set(ip, b); }
+  b.n++;
+  if (eventHits.size > 500) {
+    for (const [k, v] of eventHits) if (now - v.t > 120000) eventHits.delete(k);
+  }
+  return b.n <= 240;
+}
+function clean(s, max) {
+  return String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max || 80);
+}
+async function handleAnalytics(req, res, url) {
+  const pathName = url.pathname;
+  if (pathName === '/api/analytics/config' && req.method === 'GET') {
+    return sendJson(res, 200, { enabled: analytics.enabled });
+  }
+  if (pathName === '/api/analytics/event' && req.method === 'POST') {
+    if (!eventAllowed(req)) return sendJson(res, 429, { error: 'slow down' });
+    let body;
+    try { body = await readJson(req, 4096); } catch (e) { return sendJson(res, 400, { error: 'bad json' }); }
+    if (!analytics.enabled) return sendJson(res, 202, { ok: false, enabled: false });
+    const activity = clean(body.activity, 48);
+    const section = clean(body.section, 80);
+    const label = clean(body.label, 120);
+    const durationMs = Math.round(Number(body.durationMs));
+    if (!activity || !section || !isFinite(durationMs) || durationMs < 500 || durationMs > 3600000) {
+      return sendJson(res, 400, { error: 'bad event' });
+    }
+    const key = activity + '|' + section;
+    let row = analytics.rows[key];
+    if (!row) {
+      if (Object.keys(analytics.rows).length >= 600) return sendJson(res, 202, { ok: false });
+      row = { activity, section, label, totalMs: 0, plays: 0, last: 0 };
+      analytics.rows[key] = row;
+    }
+    row.label = label || row.label || section;
+    row.totalMs += durationMs;
+    row.plays += 1;
+    row.last = Date.now();
+    saveAnalytics();
+    return sendJson(res, 200, { ok: true });
+  }
+  if (pathName === '/api/analytics/summary' && req.method === 'GET') {
+    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    const rows = Object.keys(analytics.rows).map(k => analytics.rows[k]).sort((a, b) =>
+      a.activity.localeCompare(b.activity) || b.totalMs - a.totalMs);
+    let totalMs = 0;
+    rows.forEach(r => { totalMs += r.totalMs; });
+    return sendJson(res, 200, { enabled: analytics.enabled, rows, totalMs, generatedAt: Date.now() });
+  }
+  if (pathName === '/api/analytics/toggle' && req.method === 'POST') {
+    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    let body;
+    try { body = await readJson(req, 1024); } catch (e) { return sendJson(res, 400, { error: 'bad json' }); }
+    analytics.enabled = body.enabled !== false;
+    saveAnalytics(true);
+    return sendJson(res, 200, { enabled: analytics.enabled });
+  }
+  if (pathName === '/api/analytics/reset' && req.method === 'POST') {
+    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    analytics.rows = {};
+    saveAnalytics(true);
+    return sendJson(res, 200, { ok: true });
+  }
+  return sendJson(res, 404, { error: 'not found' });
+}
+
+/* ─────────────────────────────────────────
    Resolve a URL to a file inside ROOT.
    Returns { file } or { status } — never throws.
    ───────────────────────────────────────── */
@@ -288,15 +431,21 @@ function sendFile(res, file, stat, req) {
    Request handler
    ───────────────────────────────────────── */
 function handle(req, res) {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    return reply(res, 405, 'Method not allowed');
-  }
-
   let urlObj;
   try {
     urlObj = new URL(req.url || '/', 'http://localhost');
   } catch (e) {
     return reply(res, 400, 'Bad request');
+  }
+  if (urlObj.pathname.startsWith('/api/')) {
+    handleAnalytics(req, res, urlObj).catch(e => {
+      console.error('analytics handler failed:', e && e.message);
+      try { sendJson(res, 500, { error: 'analytics failed' }); } catch (e2) {}
+    });
+    return;
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return reply(res, 405, 'Method not allowed');
   }
   if (urlObj.pathname === '/tts') {
     handleTts(req, res, urlObj).catch(e => {

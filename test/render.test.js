@@ -1407,6 +1407,25 @@ console.log('\n— Play mode: Brush Your Teeth —');
   eq('  → clearing it awards mastery stars', /award\('teeth', 3\)/.test(js), true);
 }
 
+/* ─────────── Admin analytics dashboard ─────────── */
+console.log('\n— Admin analytics dashboard —');
+{
+  const dirs = PAGES.map(p => p.dir);
+  const missing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/shared\/telemetry\.js/.test(h);
+  });
+  const homeHas = /shared\/telemetry\.js/.test(fs.readFileSync(path.join(WWW, 'index.html'), 'utf8'));
+  eq('every activity page loads telemetry', missing.join(',') || 'none', 'none');
+  eq('the home page loads telemetry too', homeHas, true);
+  const tel = fs.readFileSync(path.join(WWW, 'shared', 'telemetry.js'), 'utf8');
+  eq('  → it sends section durations to the analytics API',
+     /api\/analytics\/event/.test(tel) && /arg:section/.test(tel), true);
+  const admin = fs.readFileSync(path.join(WWW, 'admin', 'admin.js'), 'utf8');
+  eq('the admin dashboard has a tracking toggle',
+     /api\/analytics\/toggle/.test(admin) && /Disable tracking/.test(admin), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');

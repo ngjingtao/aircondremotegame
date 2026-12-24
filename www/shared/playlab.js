@@ -5,10 +5,15 @@ window.ARG = window.ARG || {};
   const NS = 'http://www.w3.org/2000/svg';
   let current = null;
 
+  function track(section, label) {
+    try { document.dispatchEvent(new CustomEvent('arg:section', { detail: { section, label } })); } catch (e) {}
+  }
+
   function close() {
     if (current && current.ov) current.ov.hidden = true;
     current = null;
     if (ARG.voice) ARG.voice.stop();
+    track('page', 'Page');
   }
 
   function open(opts) {
@@ -49,6 +54,7 @@ window.ARG = window.ARG || {};
     ov.querySelector('.playlab-close').addEventListener('click', close);
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     current = api;
+    track('play', 'Play');
     if (ARG.voice) ARG.voice.stop();
     return api;
   }

@@ -82,6 +82,10 @@
     if (brushing) removeAt(p.x, p.y);
   }
 
+  function track(section, label) {
+    try { document.dispatchEvent(new CustomEvent('arg:section', { detail: { section, label } })); } catch (e) {}
+  }
+
   function open() {
     const ov = $('play-overlay');
     if (!ov) return;
@@ -94,6 +98,7 @@
     buildPlaque();
     ov.hidden = false;
     brushing = false;
+    track('play', 'Play');
     if (ARG.audio && ARG.audio.blip) ARG.audio.blip();
   }
 
@@ -101,6 +106,7 @@
     const ov = $('play-overlay');
     if (ov) ov.hidden = true;
     brushing = false;
+    track('page', 'Page');
     if (ARG.voice) ARG.voice.stop();
   }
 

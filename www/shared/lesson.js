@@ -112,6 +112,11 @@ ARG.lesson = (function () {
 
     paint();
     if (cfg.scene && cfg.scene.show) cfg.scene.show(i, S);
+    try {
+      document.dispatchEvent(new CustomEvent('arg:section', {
+        detail: { section: 'lesson-' + (i + 1), label: t(list[i].title) }
+      }));
+    } catch (e) {}
 
     if (changed) {
       if (els.wordDef) { els.wordDef.hidden = true; els.wordDef.textContent = ''; }
@@ -140,6 +145,11 @@ ARG.lesson = (function () {
     S.step = 0;
     paint();
     if (cfg.scene && cfg.scene.show) cfg.scene.show(0, S);
+    try {
+      document.dispatchEvent(new CustomEvent('arg:section', {
+        detail: { section: 'lesson-1', label: t(list[0].title) }
+      }));
+    } catch (e) {}
     speakStep();
     if (ARG.audio && ARG.audio.blip) ARG.audio.blip();
   }
