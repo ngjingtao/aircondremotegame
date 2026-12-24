@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **forty-two** activities for a curious kid. The home screen shows forty-two picture
+One little app, **forty-three** activities for a curious kid. The home screen shows forty-three picture
 tiles — tap one and you're in.
 
 ```
@@ -61,9 +61,9 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All forty-two activities speak **English and 中文**, work offline, and are installable as an app.
+All forty-three activities speak **English and 中文**, work offline, and are installable as an app.
 
-The forty-two tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The forty-three tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
@@ -74,7 +74,7 @@ and **Electricity & machines** (4).
 
 ### The two-level menu
 
-With forty-two activities, the home is a **two-level menu** rather than one long scroll:
+With forty-three activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the forty-two activities together: a collection that
-every activity writes to. Forty-seven stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the forty-three activities together: a collection that
+every activity writes to. Forty-eight stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -177,6 +177,7 @@ its render loop.
 | 🛰️ How GPS Works | 1 | find your position with four satellites |
 | 🚗 Car Wash & Pump | 1 | follow a car through pump, soap and rinse |
 | 🌡️ What is Temperature? | 1 | travel from absolute zero to the Sun |
+| 🌍 Day, Night & Seasons | 1 | follow sunlight through day, night and seasons |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1716,6 +1717,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ temp.css                          thermometer + temperature ladder
 │  └─ js/ i18n.js · state.js · scene.js · main.js
+├─ season/                              ── activity 43 ──
+│  ├─ index.html
+│  ├─ season.css                        Sun, Earth, terminator, four season panels
+│  └─ js/ i18n.js · state.js · scene.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1727,9 +1732,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        396 assertions over the forty-two activities
+test/sim.test.js                        396 assertions over the forty-three activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     587 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     601 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1899,6 +1904,24 @@ cold cards make the contrast clear.
 
 ---
 
+## 43 · 🌍 Day, Night & Seasons
+
+A six-step lesson on Earth’s rotation, tilt and the four season points.
+
+| # | Step | The picture | What it teaches |
+|---|---|---|---|
+| 1 | **Day and night** | Sun + half-lit Earth | rotation once per ~24 h; day side, night side, terminator |
+| 2 | **Morning, noon, evening, night** | sunrise/noon/sunset markers | east-to-west apparent motion from west-to-east rotation |
+| 3 | **The tilted axis** | 23.5° axis + orbit | revolution 365.25 days; seasons come from tilt, not distance |
+| 4 | **春分 & 秋分** | two equinox panels | Sun over the equator; day ≈ night 12 h; terminator through poles |
+| 5 | **夏至** | June solstice panel | North Pole tilts toward Sun; direct at 23.5° N; northern summer |
+| 6 | **冬至** | December solstice panel | North Pole tilts away; direct at 23.5° S; northern winter |
+
+The scene shows the Sun, a half-lit rotating Earth with axis and terminator, and a 2×2 chart of
+春分 / 夏至 / 秋分 / 冬至 with the direct-sun latitude marked on each globe.
+
+---
+
 ## Play mode across every activity
 
 Every activity now has a **▶ Play** layer. Learn/demo modes stay exactly as they were.
@@ -1944,7 +1967,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty-two
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty-three
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply

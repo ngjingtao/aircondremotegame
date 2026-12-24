@@ -102,6 +102,8 @@
       tileCarwashSub: 'Pump, pressure, foam, rinse and the automatic line',
       tileTempTitle: 'What is Temperature?',
       tileTempSub: 'From absolute zero to the Sun',
+      tileSeasonTitle: 'Day, Night & Seasons',
+      tileSeasonSub: 'Earth, Sun and the four season points',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -161,9 +163,10 @@
       stGps: 'Find your position with four satellites',
       stCarwash: 'Follow a car through pump, soap and rinse',
       stTemp: 'Travel from absolute zero to the Sun',
+      stSeason: 'Follow sunlight through day, night and seasons',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Forty-two activities',
+      helpTitle: 'Forty-three activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -405,6 +408,8 @@
       tileCarwashSub: '水泵、压力、泡沫、冲洗和自动洗车线',
       tileTempTitle: '温度是什么',
       tileTempSub: '从绝对零度到太阳',
+      tileSeasonTitle: '昼夜与四季',
+      tileSeasonSub: '地球、太阳和春分夏至秋分冬至',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -464,9 +469,10 @@
       stGps: '用四颗卫星找到你的位置',
       stCarwash: '跟着汽车经过水泵、泡沫和冲洗',
       stTemp: '从绝对零度走到太阳',
+      stSeason: '跟着阳光走过昼夜和四季',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '四十二个小游戏',
+      helpTitle: '四十三个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -661,7 +667,8 @@
     thunder: { icon: '⛈️', tint: '#8fd0ff' },
     gps: { icon: '🛰️', tint: '#8ef0b4' },
     carwash: { icon: '🚗', tint: '#5fb6ef' },
-    temp: { icon: '🌡️', tint: '#ff7a5a' }
+    temp: { icon: '🌡️', tint: '#ff7a5a' },
+    season: { icon: '🌍', tint: '#8fd0ff' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

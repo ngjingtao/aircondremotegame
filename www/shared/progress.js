@@ -2,7 +2,7 @@
    shared/progress.js — the sticker book
 
    Every activity records what a child has managed; the home screen shows it
-   all as one collection. That is the only thing that ties the forty-two activities
+   all as one collection. That is the only thing that ties the forty-three activities
    together into one world, so it lives here rather than in any of them.
 
    Ids are strings and the value is 1..3 stars, or 0 for "not done yet".
@@ -62,7 +62,8 @@ ARG.progress = (function () {
     { id: 'thunder', activity: 'thunder', label: 'stThunder' },
     { id: 'gps', activity: 'gps', label: 'stGps' },
     { id: 'carwash', activity: 'carwash', label: 'stCarwash' },
-    { id: 'temp', activity: 'temp', label: 'stTemp' }
+    { id: 'temp', activity: 'temp', label: 'stTemp' },
+    { id: 'season', activity: 'season', label: 'stSeason' }
   ];
 
   const IDS = STICKERS.map(s => s.id);
