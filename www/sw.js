@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-41-2';
+const CACHE = 'play-learn-42-1';
 
 const ASSETS = [
   './',
@@ -372,7 +372,14 @@ const ASSETS = [
   'carwash/js/i18n.js',
   'carwash/js/state.js',
   'carwash/js/scene.js',
-  'carwash/js/main.js'
+  'carwash/js/main.js',
+
+  'temp/index.html',
+  'temp/temp.css',
+  'temp/js/i18n.js',
+  'temp/js/state.js',
+  'temp/js/scene.js',
+  'temp/js/main.js'
 ];
 
 self.addEventListener('install', event => {

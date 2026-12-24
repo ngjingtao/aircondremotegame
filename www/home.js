@@ -100,6 +100,8 @@
       tileGpsSub: 'Satellites, radio timing and trilateration',
       tileCarwashTitle: 'Car Wash & Pump',
       tileCarwashSub: 'Pump, pressure, foam, rinse and the automatic line',
+      tileTempTitle: 'What is Temperature?',
+      tileTempSub: 'From absolute zero to the Sun',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -158,9 +160,10 @@
       stThunder: 'Follow lightning from charge to thunder',
       stGps: 'Find your position with four satellites',
       stCarwash: 'Follow a car through pump, soap and rinse',
+      stTemp: 'Travel from absolute zero to the Sun',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Forty-one activities',
+      helpTitle: 'Forty-two activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -400,6 +403,8 @@
       tileGpsSub: '卫星、无线电计时和三球定位',
       tileCarwashTitle: '洗车与水泵',
       tileCarwashSub: '水泵、压力、泡沫、冲洗和自动洗车线',
+      tileTempTitle: '温度是什么',
+      tileTempSub: '从绝对零度到太阳',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -458,9 +463,10 @@
       stThunder: '跟着闪电从电荷走到雷声',
       stGps: '用四颗卫星找到你的位置',
       stCarwash: '跟着汽车经过水泵、泡沫和冲洗',
+      stTemp: '从绝对零度走到太阳',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '四十一个小游戏',
+      helpTitle: '四十二个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -654,7 +660,8 @@
     plant: { icon: '🌿', tint: '#6fbf5f' },
     thunder: { icon: '⛈️', tint: '#8fd0ff' },
     gps: { icon: '🛰️', tint: '#8ef0b4' },
-    carwash: { icon: '🚗', tint: '#5fb6ef' }
+    carwash: { icon: '🚗', tint: '#5fb6ef' },
+    temp: { icon: '🌡️', tint: '#ff7a5a' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

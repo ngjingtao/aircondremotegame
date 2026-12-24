@@ -1,0 +1,26 @@
+/* What is Temperature? — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+.lab{opacity:.26;transition:opacity .25s, filter .25s;}
+.lab.on{opacity:1;filter:drop-shadow(0 0 7px rgba(255,200,140,.45));}
+
+#art[data-step="0"] [data-lab="thermo"]{animation:tpThermo 2.2s ease-in-out infinite;}
+@keyframes tpThermo{0%,100%{filter:drop-shadow(0 0 4px rgba(255,180,100,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,180,100,.7));}}
+
+#art[data-step="1"] [data-lab="ice"]{animation:tpIce 2s ease-in-out infinite;}
+@keyframes tpIce{0%,100%{filter:drop-shadow(0 0 3px rgba(143,208,255,.3));}50%{filter:drop-shadow(0 0 10px rgba(143,208,255,.8));}}
+
+#art[data-step="2"] [data-lab="room"]{animation:tpRoom 2s ease-in-out infinite;}
+@keyframes tpRoom{0%,100%{filter:drop-shadow(0 0 3px rgba(142,240,180,.2));}50%{filter:drop-shadow(0 0 10px rgba(142,240,180,.65));}}
+
+#art[data-step="3"] [data-lab="boil"]{animation:tpBoil 1.8s ease-in-out infinite;}
+@keyframes tpBoil{0%,100%{filter:drop-shadow(0 0 3px rgba(255,209,102,.2));}50%{filter:drop-shadow(0 0 10px rgba(255,209,102,.7));}}
+
+#art[data-step="4"] [data-lab="hot"]{animation:tpHot 2s ease-in-out infinite;}
+@keyframes tpHot{0%,100%{filter:drop-shadow(0 0 4px rgba(255,90,74,.2));}50%{filter:drop-shadow(0 0 12px rgba(255,90,74,.7));}}
+
+#art[data-step="5"] [data-lab="cold"]{animation:tpCold 2.2s ease-in-out infinite;}
+@keyframes tpCold{0%,100%{filter:drop-shadow(0 0 4px rgba(95,182,239,.2));}50%{filter:drop-shadow(0 0 12px rgba(95,182,239,.7));}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }

@@ -375,7 +375,8 @@ const PAGES = [
   { dir: 'plant', name: 'How Plants Make Oxygen', loop: false },
   { dir: 'thunder', name: 'Why Thunder Happens', loop: false },
   { dir: 'gps', name: 'How GPS Works', loop: false },
-  { dir: 'carwash', name: 'Car Wash & Pump', loop: false }
+  { dir: 'carwash', name: 'Car Wash & Pump', loop: false },
+  { dir: 'temp', name: 'What is Temperature?', loop: false }
 ];
 
 console.log('\n— Every page boots —');
@@ -980,26 +981,26 @@ console.log('\n— Home tiles —');
   const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
 
   const tiles = html.match(/class="tile tile-[a-z]+(?: [^"]*)?"/g) || [];
-  eq('the home screen has forty-one tiles', tiles.length, 41);
+  eq('the home screen has forty-two tiles', tiles.length, 42);
 
   /* level-1 groups make the larger collection navigable */
   const groupBlocks = html.match(/<section class="group"[\s\S]*?<\/section>/g) || [];
   eq('the home screen has seven groups', groupBlocks.length, 7);
   const groupCounts = groupBlocks.map(b => (b.match(/class="tile tile-/g) || []).length);
-  eq('  → grouped 3 / 4 / 3 / 6 / 9 / 5 / 11', groupCounts.join(','), '3,4,3,6,9,5,11');
+  eq('  → grouped 3 / 4 / 3 / 6 / 9 / 6 / 11', groupCounts.join(','), '3,4,3,6,9,6,11');
   const groupKeys = groupBlocks.map(b => (b.match(/data-group="([^"]+)"/) || [])[1]);
   eq('  → home, kitchen, water, nature, body, science, machines',
      groupKeys.join(','), 'home,kitchen,water,nature,body,science,machines');
   eq('  → every group has a heading', (html.match(/class="group-title"/g) || []).length, 7);
 
   const svgs = html.match(/class="tile-svg"[^>]*viewBox="([^"]+)"/g) || [];
-  eq('every tile is an illustration, not a stack of spans', svgs.length, 41);
+  eq('every tile is an illustration, not a stack of spans', svgs.length, 42);
   eq('  → all on one 96×96 canvas', svgs.every(s => /viewBox="0 0 96 96"/.test(s)), true);
 
   /* three depth layers — the parallax and the idle drift both count on them */
   const layer = n => (html.match(new RegExp('class="tl ' + n + '"', 'g')) || []).length;
   eq('every scene has a back, mid and front layer',
-     layer('back') === 41 && layer('mid') === 41 && layer('front') === 41, true);
+     layer('back') === 42 && layer('mid') === 42 && layer('front') === 42, true);
 
   /* the tile illustrations use one shared palette. Every paint a shape asks for
      has to exist, or the shape silently renders black — and a paint nobody uses
@@ -1056,7 +1057,7 @@ console.log('\n— The two-level menu —');
     speaker: 'machines', computer: 'machines', power: 'machines', safety: 'machines',
     motor: 'machines', camera: 'machines', testpanel: 'machines', kitlab: 'machines',
     ear: 'body', eye: 'body', rainbow: 'science', baggage: 'body', restaurant: 'kitchen',
-    teeth: 'body', biomes: 'nature', telegraph: 'machines', blood: 'body', flow: 'body', plant: 'nature', thunder: 'nature', gps: 'machines', carwash: 'machines'
+    teeth: 'body', biomes: 'nature', telegraph: 'machines', blood: 'body', flow: 'body', plant: 'nature', thunder: 'nature', gps: 'machines', carwash: 'machines', temp: 'science'
   };
   const wrong = Object.keys(topicOf).filter(function (dir) {
     const page = fs.readFileSync(path.join(WWW, dir, 'index.html'), 'utf8');
@@ -1100,7 +1101,7 @@ console.log('\n— Phone and iPad layouts —');
   const panelPages = ['aircond', 'aircare', 'breath', 'cycle', 'engine', 'food', 'hood',
     'indah', 'laundry', 'sandwich', 'toilet', 'tree', 'waterhome', 'weather',
     'electric', 'magnet', 'light', 'sunbear', 'speaker', 'computer', 'power', 'safety',
-    'motor', 'camera', 'testpanel', 'kitlab', 'ear', 'eye', 'rainbow', 'baggage', 'restaurant', 'teeth', 'biomes', 'telegraph', 'blood', 'flow', 'plant', 'thunder', 'gps', 'carwash'];
+    'motor', 'camera', 'testpanel', 'kitlab', 'ear', 'eye', 'rainbow', 'baggage', 'restaurant', 'teeth', 'biomes', 'telegraph', 'blood', 'flow', 'plant', 'thunder', 'gps', 'carwash', 'temp'];
   const missing = panelPages.filter(p => {
     const js = fs.readFileSync(path.join(WWW, p, 'js', 'main.js'), 'utf8');
     return !/ARG\.shell\.isStacked\(\)/.test(js) || !/ARG\.shell\.stackPanel\(/.test(js);
@@ -1178,7 +1179,7 @@ console.log('\n— Sticker book on the home screen —');
 
   const p = boot('.');
   if (p.bootError) bad('home — boots', p.bootError);
-  else eq('the book draws itself on boot', p.document.getElementById('book-count').textContent, '0 / 46');
+  else eq('the book draws itself on boot', p.document.getElementById('book-count').textContent, '0 / 47');
 }
 
 /* ─────────── the science lab: steps, words and reading ─────────── */
@@ -1222,7 +1223,9 @@ console.log('\n— Science and machines: eight step-by-step lessons —');
     { dir: 'gps', sticker: 'gps',
       labs: ['sat', 'signal', 'time', 'trilat', 'clock', 'use'] },
     { dir: 'carwash', sticker: 'carwash',
-      labs: ['dirt', 'pump', 'rinse', 'soap', 'dry', 'auto'] }
+      labs: ['dirt', 'pump', 'rinse', 'soap', 'dry', 'auto'] },
+    { dir: 'temp', sticker: 'temp',
+      labs: ['thermo', 'ice', 'room', 'boil', 'hot', 'cold'] }
   ];
 
   const lessonJs = fs.readFileSync(path.join(WWW, 'shared', 'lesson.js'), 'utf8');
