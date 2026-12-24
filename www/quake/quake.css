@@ -1,0 +1,26 @@
+/* Earthquakes — scene */
+.art-wrap{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 6px;}
+#art{width:100%;height:100%;display:block;}
+
+#art [data-lab]{display:none;}
+#art [data-lab].on{display:block;}
+
+#art[data-step="0"] [data-lab="plates"]{animation:eqPlates 2.6s ease-in-out infinite;}
+@keyframes eqPlates{0%,100%{filter:drop-shadow(0 0 4px rgba(255,180,90,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,180,90,.55));}}
+
+#art[data-step="1"] [data-lab="stress"]{animation:eqStress 2.2s ease-in-out infinite;}
+@keyframes eqStress{0%,100%{filter:drop-shadow(0 0 4px rgba(255,180,90,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,209,102,.7));}}
+
+#art[data-step="2"] [data-lab="focus"]{animation:eqFocus 2.4s ease-in-out infinite;}
+@keyframes eqFocus{0%,100%{filter:drop-shadow(0 0 4px rgba(255,180,90,.2));}50%{filter:drop-shadow(0 0 14px rgba(255,180,90,.7));}}
+
+#art[data-step="3"] [data-lab="waves"]{animation:eqWaves 2.4s ease-in-out infinite;}
+@keyframes eqWaves{0%,100%{filter:drop-shadow(0 0 4px rgba(143,208,255,.2));}50%{filter:drop-shadow(0 0 12px rgba(143,208,255,.6));}}
+
+#art[data-step="4"] [data-lab="measure"]{animation:eqMeasure 2.4s ease-in-out infinite;}
+@keyframes eqMeasure{0%,100%{filter:drop-shadow(0 0 4px rgba(142,240,180,.2));}50%{filter:drop-shadow(0 0 12px rgba(142,240,180,.6));}}
+
+#art[data-step="5"] [data-lab="safe"]{animation:eqSafe 2.4s ease-in-out infinite;}
+@keyframes eqSafe{0%,100%{filter:drop-shadow(0 0 4px rgba(142,240,180,.2));}50%{filter:drop-shadow(0 0 12px rgba(142,240,180,.6));}}
+
+@media (max-width:520px){ .art-wrap{padding:2px 4px;} }

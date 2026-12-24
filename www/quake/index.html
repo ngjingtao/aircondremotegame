@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="地震：板块、断层、应力、震源与震中、P/S/面波、震级地震仪和趴下掩护抓牢安全行动。" />
+<meta name="format-detection" content="telephone=no" />
+<!-- pwa -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="地震" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<!-- /pwa -->
+<title>地震 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="../shared/lesson.css" />
+<link rel="stylesheet" href="quake.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#nature" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand">
+      <span class="tb-logo">🌐</span>
+      <span class="tb-title" data-i18n="title">Earthquakes</span>
+    </div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudStep">Step</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="ctl-panel">
+      <div id="ctl-scaler">
+        <div class="ctl" id="ctl">
+
+          <div class="ls-head">
+            <span class="ls-kicker" data-i18n="lead">When the ground shakes</span>
+            <span class="ls-count" id="ls-count">1 / 6</span>
+            <button class="ls-read" id="ls-replay" data-action="replay" title="Read again">🔊</button>
+          </div>
+          <div class="ls-track"><i id="ls-bar"></i></div>
+
+          <div class="ls-steps" id="ls-steps"></div>
+
+          <h3 class="ls-title" id="ls-title"></h3>
+          <div class="fact-card ls-fact" id="ls-fact"></div>
+
+          <div class="ls-words" id="ls-words"></div>
+          <div class="ls-worddef" id="ls-worddef" hidden></div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="ls-back" data-action="prev" data-i18n="back">BACK</button>
+            <button class="nav-btn go" id="ls-next" data-action="next" data-i18n="next">NEXT</button>
+          </div>
+
+          <div class="result" id="ls-result" hidden>
+            <div class="res-stars">★☆☆</div>
+            <p id="ls-result-text"></p>
+            <button class="nav-btn" data-action="again" data-i18n="again">START AGAIN</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="scene">
+
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">When the ground shakes</span>
+        <span class="scene-status" id="scene-status" data-i18n="status">Following the current</span>
+      </div>
+
+      <div class="art-wrap">
+        <img id="art-plate" class="art-plate" alt="" hidden />
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="eqMantle" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a2a1a"/><stop offset="55%" stop-color="#c05a1a"/><stop offset="100%" stop-color="#5a1a10"/>
+            </linearGradient>
+            <linearGradient id="eqCrust" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3a5a3a"/><stop offset="45%" stop-color="#5a4a2a"/><stop offset="100%" stop-color="#3a2a1a"/>
+            </linearGradient>
+            <linearGradient id="eqGround" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4a6a3a"/><stop offset="100%" stop-color="#2a3a1a"/>
+            </linearGradient>
+            <radialGradient id="eqStar">
+              <stop offset="0%" stop-color="#fff3b0"/><stop offset="60%" stop-color="#ffb347"/><stop offset="100%" stop-color="#e85d5d"/>
+            </radialGradient>
+            <radialGradient id="eqGlow">
+              <stop offset="0%" stop-color="rgba(255,180,90,.5)"/><stop offset="100%" stop-color="rgba(255,180,90,0)"/>
+            </radialGradient>
+            <filter id="eqSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#02060b" flood-opacity=".55"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0a1118"/>
+
+          <!-- 1 plates -->
+          <g class="lab" data-lab="plates" filter="url(#eqSoft)">
+            <rect x="0" y="250" width="340" height="270" fill="url(#eqMantle)"/>
+            <path d="M0 250 q40 -14 80 0 q40 14 80 0 q40 -14 80 0 q40 14 100 0 V340 q-30 16 -70 0 q-40 -16 -80 0 q-40 16 -80 0 q-40 -16 -110 0 Z" fill="url(#eqCrust)" stroke="#2a1a0c" stroke-width="1.4"/>
+            <path d="M170 240 L156 340 L176 450" fill="none" stroke="#e85d5d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M60 300 H140 M200 300 H290" stroke="#8ef0b4" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+            <path d="M140 300 l-12 -8 v16 Z" fill="#8ef0b4"/><path d="M200 300 l12 -8 v16 Z" fill="#8ef0b4"/>
+            <text x="80" y="288" text-anchor="middle" font-size="9" font-weight="800" fill="#e8f4ff" font-family="system-ui">PLATE A</text>
+            <text x="250" y="288" text-anchor="middle" font-size="9" font-weight="800" fill="#e8f4ff" font-family="system-ui">PLATE B</text>
+            <text x="170" y="238" text-anchor="middle" font-size="8" fill="#ffb3a0" font-family="system-ui">FAULT</text>
+            <text x="170" y="390" text-anchor="middle" font-size="9" fill="#ffd9a0" font-family="system-ui">MANTLE</text>
+            <text x="170" y="430" text-anchor="middle" font-size="8" fill="#ffb3a0" font-family="system-ui">plates move → rocks catch → energy stores</text>
+          </g>
+
+          <!-- 2 stress -->
+          <g class="lab" data-lab="stress">
+            <rect width="340" height="520" fill="#0a1118"/>
+            <rect x="0" y="270" width="340" height="250" fill="url(#eqMantle)" opacity=".7"/>
+            <rect x="30" y="190" width="120" height="90" rx="6" fill="url(#eqCrust)" stroke="#2a1a0c" stroke-width="1.4"/>
+            <rect x="190" y="190" width="120" height="90" rx="6" fill="url(#eqCrust)" stroke="#2a1a0c" stroke-width="1.4"/>
+            <g stroke="#ffd166" stroke-width="2" fill="none">
+              <path d="M150 200 q12 12 0 24 q-12 12 0 24 q12 12 0 24"/>
+              <path d="M190 200 q-12 12 0 24 q12 12 0 24 q-12 12 0 24"/>
+              <path d="M60 220 q20 -14 40 0 M240 220 q20 -14 40 0"/>
+            </g>
+            <path d="M20 240 H80" stroke="#8ef0b4" stroke-width="6" stroke-linecap="round"/>
+            <path d="M80 240 l-12 -8 v16 Z" fill="#8ef0b4"/>
+            <path d="M320 240 H260" stroke="#8ef0b4" stroke-width="6" stroke-linecap="round"/>
+            <path d="M260 240 l12 -8 v16 Z" fill="#8ef0b4"/>
+            <circle cx="170" cy="240" r="30" fill="url(#eqGlow)"/>
+            <path d="M170 226 l7 14 l-14 0 Z M170 246 l7 14 l-14 0 Z" fill="#ffd166"/>
+            <text x="170" y="168" text-anchor="middle" font-size="9" fill="#ffd166" font-family="system-ui">STRESS BUILDS</text>
+            <text x="170" y="330" text-anchor="middle" font-size="9" fill="#ffb3a0" font-family="system-ui">when friction fails: RUPTURE</text>
+          </g>
+
+          <!-- 3 focus -->
+          <g class="lab" data-lab="focus">
+            <rect x="0" y="0" width="340" height="150" fill="#16242e"/>
+            <rect x="0" y="150" width="340" height="370" fill="#3a2a1a"/>
+            <path d="M0 150 q40 -12 80 0 q40 12 80 0 q40 -12 80 0 q40 12 100 0 V180 q-30 12 -70 0 q-40 -12 -80 0 q-40 12 -80 0 q-40 -12 -110 0 Z" fill="#4a6a3a"/>
+            <g fill="none" stroke="#ffb3a0" stroke-width="1.4" opacity=".55">
+              <circle cx="170" cy="340" r="60"/><circle cx="170" cy="340" r="110"/>
+              <circle cx="170" cy="340" r="160"/><circle cx="170" cy="340" r="210"/>
+            </g>
+            <circle cx="170" cy="340" r="14" fill="url(#eqStar)"/>
+            <circle cx="170" cy="340" r="30" fill="url(#eqGlow)"/>
+            <text x="190" y="362" font-size="9" fill="#ffd166" font-family="system-ui">FOCUS</text>
+            <circle cx="170" cy="152" r="7" fill="#8ef0b4"/>
+            <path d="M170 152 V340" stroke="#8ef0b4" stroke-width="1.6" stroke-dasharray="4 5"/>
+            <text x="188" y="150" font-size="9" fill="#8ef0b4" font-family="system-ui">EPICENTER</text>
+            <path d="M170 340 V152" stroke="#8ef0b4" stroke-width="1.4" stroke-dasharray="3 5" opacity=".6"/>
+            <text x="170" y="480" text-anchor="middle" font-size="9" fill="#ffd9a0" font-family="system-ui">waves spread from the focus</text>
+          </g>
+
+          <!-- 4 waves -->
+          <g class="lab" data-lab="waves">
+            <rect width="340" height="520" fill="#0a1118"/>
+            <text x="24" y="46" font-size="11" font-weight="800" fill="#8fd0ff" font-family="system-ui">SEISMIC WAVES</text>
+            <!-- P wave -->
+            <g transform="translate(20 90)">
+              <rect x="0" y="0" width="300" height="80" rx="8" fill="#101c28" stroke="#2f4a63" stroke-width="1"/>
+              <text x="10" y="18" font-size="9" font-weight="800" fill="#8ef0b4" font-family="system-ui">P · PUSH-PULL · FASTEST</text>
+              <path d="M10 48 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0 q10 -14 20 0" fill="none" stroke="#8ef0b4" stroke-width="2.4"/>
+            </g>
+            <!-- S wave -->
+            <g transform="translate(20 190)">
+              <rect x="0" y="0" width="300" height="80" rx="8" fill="#101c28" stroke="#2f4a63" stroke-width="1"/>
+              <text x="10" y="18" font-size="9" font-weight="800" fill="#ffd166" font-family="system-ui">S · SIDE-TO-SIDE · SLOWER</text>
+              <path d="M10 48 q15 -22 30 0 q15 22 30 0 q15 -22 30 0 q15 22 30 0 q15 -22 30 0 q15 22 30 0 q15 -22 30 0" fill="none" stroke="#ffd166" stroke-width="2.4"/>
+            </g>
+            <!-- surface wave -->
+            <g transform="translate(20 290)">
+              <rect x="0" y="0" width="300" height="90" rx="8" fill="#101c28" stroke="#2f4a63" stroke-width="1"/>
+              <text x="10" y="18" font-size="9" font-weight="800" fill="#ff9a7a" font-family="system-ui">SURFACE · ROLLING · OFTEN MOST DAMAGE</text>
+              <path d="M10 54 q20 -24 40 0 q20 24 40 0 q20 -24 40 0 q20 24 40 0 q20 -24 40 0 q20 24 40 0 q20 -24 40 0" fill="none" stroke="#ff9a7a" stroke-width="2.6"/>
+              <path d="M10 70 H300" stroke="#3f6b86" stroke-width="2"/>
+            </g>
+            <text x="170" y="430" text-anchor="middle" font-size="9" fill="#9fb3c6" font-family="system-ui">Seismograph records all three</text>
+          </g>
+
+          <!-- 5 measure -->
+          <g class="lab" data-lab="measure">
+            <rect width="340" height="520" fill="#0a1118"/>
+            <rect x="20" y="40" width="300" height="150" rx="12" fill="#101c28" stroke="#2f4a63" stroke-width="1.4"/>
+            <path d="M40 110 q10 -30 20 0 q10 30 20 0 q10 -20 20 0 q10 20 20 0 q10 -36 20 0 q10 36 20 0 q10 -18 20 0 q10 18 20 0 q10 -28 20 0 q10 28 20 0 q10 -14 20 0 q10 14 20 0" fill="none" stroke="#8ef0b4" stroke-width="2.4"/>
+            <text x="30" y="66" font-size="10" font-weight="800" fill="#8fd0ff" font-family="system-ui">SEISMOGRAPH TRACE</text>
+            <text x="30" y="176" font-size="8" fill="#9fb3c6" font-family="system-ui">magnitude · logarithmic</text>
+            <g>
+              <rect x="30" y="220" width="280" height="12" rx="6" fill="#1b2f40"/>
+              <rect x="30" y="220" width="120" height="12" rx="6" fill="#8ef0b4"/>
+              <rect x="150" y="220" width="70" height="12" fill="#ffd166"/>
+              <rect x="220" y="220" width="60" height="12" fill="#ff9a5a"/>
+              <rect x="280" y="220" width="30" height="12" rx="6" fill="#e85d5d"/>
+              <text x="30" y="250" font-size="8" fill="#9fb3c6" font-family="system-ui">1</text>
+              <text x="170" y="250" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">5</text>
+              <text x="300" y="250" text-anchor="end" font-size="8" fill="#9fb3c6" font-family="system-ui">9</text>
+              <text x="170" y="278" text-anchor="middle" font-size="8" fill="#ffd166" font-family="system-ui">each whole step ≈ 32× more energy</text>
+            </g>
+            <g transform="translate(24 310)">
+              <text x="0" y="0" font-size="9" fill="#8ef0b4" font-family="system-ui">small: felt, little damage</text>
+              <text x="0" y="28" font-size="9" fill="#ffd166" font-family="system-ui">moderate: objects fall</text>
+              <text x="0" y="56" font-size="9" fill="#ff9a5a" font-family="system-ui">strong: buildings damaged</text>
+              <text x="0" y="84" font-size="9" fill="#ff9a7a" font-family="system-ui">major: landslides, tsunami risk</text>
+            </g>
+            <text x="24" y="430" font-size="8" fill="#9fb3c6" font-family="system-ui">Intensity = how strong the shaking is at a place</text>
+          </g>
+
+          <!-- 6 safety -->
+          <g class="lab" data-lab="safe">
+            <rect width="340" height="520" fill="#0a1118"/>
+            <rect x="20" y="30" width="300" height="220" rx="12" fill="#16242e" stroke="#3f6b86" stroke-width="1.4"/>
+            <text x="30" y="52" font-size="10" font-weight="800" fill="#8ef0b4" font-family="system-ui">DROP · COVER · HOLD ON</text>
+            <!-- table -->
+            <rect x="120" y="110" width="110" height="10" rx="4" fill="#8a6a3a"/>
+            <rect x="126" y="120" width="10" height="80" fill="#6a4a1a"/>
+            <rect x="214" y="120" width="10" height="80" fill="#6a4a1a"/>
+            <!-- person under -->
+            <circle cx="168" cy="150" r="12" fill="#f0d0b0"/>
+            <path d="M150 178 q18 -22 36 0 v28 h-36 Z" fill="#5fb6ef"/>
+            <path d="M150 188 q-18 6 -22 16 M186 188 q18 6 22 16" stroke="#f0d0b0" stroke-width="7" stroke-linecap="round"/>
+            <text x="170" y="220" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">under a strong table</text>
+            <!-- kit -->
+            <g transform="translate(40 290)">
+              <rect width="76" height="52" rx="8" fill="#c05a2a" stroke="#7a3010" stroke-width="1.4"/>
+              <path d="M24 0 h28 v8 h-28 Z" fill="#7a3010"/>
+              <path d="M14 22 h48 M38 22 v16" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+              <text x="38" y="74" text-anchor="middle" font-size="8" fill="#ffd9a0" font-family="system-ui">EMERGENCY KIT</text>
+            </g>
+            <!-- tsunami high ground -->
+            <g transform="translate(150 300)">
+              <path d="M0 70 L40 20 L80 70 Z" fill="#4a6a3a"/>
+              <path d="M40 28 V68" stroke="#e8f4ff" stroke-width="2" stroke-dasharray="3 4"/>
+              <path d="M0 80 q20 -10 40 0 q20 10 40 0" fill="none" stroke="#5fb6ef" stroke-width="4"/>
+              <text x="40" y="104" text-anchor="middle" font-size="8" fill="#8fd0ff" font-family="system-ui">COAST → HIGH GROUND</text>
+            </g>
+            <text x="170" y="470" text-anchor="middle" font-size="8" fill="#9fb3c6" font-family="system-ui">Earthquakes cannot be predicted — prepare, practise, plan.</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="pane-note" id="pane-note"></div>
+    </section>
+
+  </main>
+</div>
+
+<div id="help-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2 id="help-title">How earthquakes work</h2>
+    <div id="help-body" class="help-body"></div>
+    <button class="overlay-close" id="help-close">OK</button>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="../shared/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="../shared/lesson.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>
