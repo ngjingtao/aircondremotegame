@@ -1483,6 +1483,23 @@ console.log('\n— Delight layer —');
      /dl-random/.test(d) && /burst/.test(d) && /prefers-reduced-motion/.test(fs.readFileSync(path.join(WWW, 'shared', 'ui.css'), 'utf8')), true);
 }
 
+/* ─────────── 3D depth layer ─────────── */
+console.log('\n— 3D depth layer —');
+{
+  const dirs = PAGES.map(p => p.dir);
+  const missing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/shared\/depth\.css/.test(h) || !/shared\/depth\.js/.test(h);
+  });
+  const home = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
+  if (!/shared\/depth\.css/.test(home) || !/shared\/depth\.js/.test(home)) missing.push('home');
+  eq('every page loads the 3D depth stage', missing.join(',') || 'none', 'none');
+  const css = fs.readFileSync(path.join(WWW, 'shared', 'depth.css'), 'utf8');
+  const js = fs.readFileSync(path.join(WWW, 'shared', 'depth.js'), 'utf8');
+  eq('  → perspective tile tilt, floor grid and stage lighting exist',
+     /perspective\(/.test(css) && /--rx/.test(css) && /rotateX/.test(css) && /--sx/.test(js), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');

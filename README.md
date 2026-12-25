@@ -1744,7 +1744,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        396 assertions over the forty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     640 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     642 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -2014,6 +2014,22 @@ screen) adds the same playful feedback everywhere:
 - **Game panels.** Play cards, lesson result cards and OK banners pop in; the outcome emoji
   bounces; the lesson progress bar shimmers.
 - **Reduced motion.** All of the above have `prefers-reduced-motion: reduce` fallbacks.
+
+---
+
+## 3D depth layer
+
+`shared/depth.css` + `shared/depth.js` add a consistent 3D stage to every activity and the home
+screen:
+
+- **Home tiles tilt in 3D** under a mouse or trackpad (pointer-fine only), with the art lifted
+  on a Z layer, a highlight sweep and a deep shadow. Touch devices get the static lifted card.
+- **Activity scenes** sit on a perspective floor grid with a radial spotlight that follows the
+  pointer, a soft floor shadow under the illustration, and a drop-shadowed SVG stage.
+- **Cards and buttons** use bevel highlights, bottom-edge thickness and pressed depth for
+  controls, lesson step buttons, Play cards and result panels.
+- **Stickers** get the same lifted depth and glow.
+- All motion respects `prefers-reduced-motion`.
 
 ---
 
