@@ -1,70 +1,245 @@
 {
+  "id": "./",
   "name": "边玩边学",
   "short_name": "边玩边学",
   "description": "四十五个给小朋友的互动小游戏：玩空调、吃东西、开火车、呼吸与血液循环、空调的秘密、马桶、英达丽水、抽油烟机、洗衣日、从种子到大树、早餐三明治、家里的水、水循环、气象站、汽车发动机怎样工作，还有电、磁铁、光、马来熊、扬声器、电脑、电的旅程、安全用电、电动机、拍照、测试面板、电磁实验箱、耳朵、眼睛、彩虹、机场行李、兔子餐厅、刷牙步骤、地球生物群系、摩尔斯电报、血细胞、血液流动与呼吸、植物制造氧气、雷声、GPS、洗车、温度、昼夜四季、日月食和地震。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "display_override": [
+    "fullscreen",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0b1220",
   "theme_color": "#0b1220",
   "lang": "zh-CN",
-  "categories": ["education", "games", "kids"],
+  "categories": [
+    "education",
+    "games",
+    "kids"
+  ],
   "icons": [
-    { "src": "icons/icon-120.png", "sizes": "120x120", "type": "image/png" },
-    { "src": "icons/icon-152.png", "sizes": "152x152", "type": "image/png" },
-    { "src": "icons/icon-167.png", "sizes": "167x167", "type": "image/png" },
-    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-120.png",
+      "sizes": "120x120",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-167.png",
+      "sizes": "167x167",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "玩空调", "url": "aircond/index.html" },
-    { "name": "吃东西", "url": "food/index.html" },
-    { "name": "开火车", "url": "train/index.html" },
-    { "name": "呼吸与血液循环", "url": "breath/index.html" },
-    { "name": "空调的秘密", "url": "aircare/index.html" },
-    { "name": "马桶", "url": "toilet/index.html" },
-    { "name": "英达丽水", "url": "indah/index.html" },
-    { "name": "抽油烟机", "url": "hood/index.html" },
-    { "name": "洗衣日", "url": "laundry/index.html" },
-    { "name": "从种子到大树", "url": "tree/index.html" },
-    { "name": "早餐三明治", "url": "sandwich/index.html" },
-    { "name": "家里的水", "url": "waterhome/index.html" },
-    { "name": "水循环", "url": "cycle/index.html" },
-    { "name": "气象站", "url": "weather/index.html" },
-    { "name": "汽车发动机怎样工作", "url": "engine/index.html" },
-    { "name": "电的旅行", "url": "electric/index.html" },
-    { "name": "磁铁的秘密", "url": "magnet/index.html" },
-    { "name": "光和影子", "url": "light/index.html" },
-    { "name": "马来熊", "url": "sunbear/index.html" },
-    { "name": "扬声器", "url": "speaker/index.html" },
-    { "name": "电脑", "url": "computer/index.html" },
-    { "name": "电的旅程", "url": "power/index.html" },
-    { "name": "安全用电", "url": "safety/index.html" },
-    { "name": "电动机", "url": "motor/index.html" },
-    { "name": "拍照", "url": "camera/index.html" },
-    { "name": "测试面板", "url": "testpanel/index.html" },
-    { "name": "电磁实验箱", "url": "kitlab/index.html" },
-    { "name": "耳朵怎样听见", "url": "ear/index.html" },
-    { "name": "眼睛怎样看见", "url": "eye/index.html" },
-    { "name": "彩虹与光", "url": "rainbow/index.html" },
-    { "name": "机场行李系统", "url": "baggage/index.html" },
-    { "name": "兔子餐厅", "url": "restaurant/index.html" },
-    { "name": "刷牙步骤", "url": "teeth/index.html" },
-    { "name": "地球的生物群系", "url": "biomes/index.html" },
-    { "name": "摩尔斯电报", "url": "telegraph/index.html" },
-    { "name": "血细胞", "url": "blood/index.html" },
-    { "name": "血液流动与呼吸", "url": "flow/index.html" },
-    { "name": "植物怎样制造氧气", "url": "plant/index.html" },
-    { "name": "雷声为什么会响", "url": "thunder/index.html" },
-    { "name": "GPS 怎样工作", "url": "gps/index.html" },
-    { "name": "洗车与水泵", "url": "carwash/index.html" },
-    { "name": "温度是什么", "url": "temp/index.html" },
-    { "name": "昼夜与四季", "url": "season/index.html" },
-    { "name": "日食、月食与月相", "url": "eclipse/index.html" },
-    { "name": "地震", "url": "quake/index.html" }
+    {
+      "name": "玩空调",
+      "url": "aircond/index.html"
+    },
+    {
+      "name": "吃东西",
+      "url": "food/index.html"
+    },
+    {
+      "name": "开火车",
+      "url": "train/index.html"
+    },
+    {
+      "name": "呼吸与血液循环",
+      "url": "breath/index.html"
+    },
+    {
+      "name": "空调的秘密",
+      "url": "aircare/index.html"
+    },
+    {
+      "name": "马桶",
+      "url": "toilet/index.html"
+    },
+    {
+      "name": "英达丽水",
+      "url": "indah/index.html"
+    },
+    {
+      "name": "抽油烟机",
+      "url": "hood/index.html"
+    },
+    {
+      "name": "洗衣日",
+      "url": "laundry/index.html"
+    },
+    {
+      "name": "从种子到大树",
+      "url": "tree/index.html"
+    },
+    {
+      "name": "早餐三明治",
+      "url": "sandwich/index.html"
+    },
+    {
+      "name": "家里的水",
+      "url": "waterhome/index.html"
+    },
+    {
+      "name": "水循环",
+      "url": "cycle/index.html"
+    },
+    {
+      "name": "气象站",
+      "url": "weather/index.html"
+    },
+    {
+      "name": "汽车发动机怎样工作",
+      "url": "engine/index.html"
+    },
+    {
+      "name": "电的旅行",
+      "url": "electric/index.html"
+    },
+    {
+      "name": "磁铁的秘密",
+      "url": "magnet/index.html"
+    },
+    {
+      "name": "光和影子",
+      "url": "light/index.html"
+    },
+    {
+      "name": "马来熊",
+      "url": "sunbear/index.html"
+    },
+    {
+      "name": "扬声器",
+      "url": "speaker/index.html"
+    },
+    {
+      "name": "电脑",
+      "url": "computer/index.html"
+    },
+    {
+      "name": "电的旅程",
+      "url": "power/index.html"
+    },
+    {
+      "name": "安全用电",
+      "url": "safety/index.html"
+    },
+    {
+      "name": "电动机",
+      "url": "motor/index.html"
+    },
+    {
+      "name": "拍照",
+      "url": "camera/index.html"
+    },
+    {
+      "name": "测试面板",
+      "url": "testpanel/index.html"
+    },
+    {
+      "name": "电磁实验箱",
+      "url": "kitlab/index.html"
+    },
+    {
+      "name": "耳朵怎样听见",
+      "url": "ear/index.html"
+    },
+    {
+      "name": "眼睛怎样看见",
+      "url": "eye/index.html"
+    },
+    {
+      "name": "彩虹与光",
+      "url": "rainbow/index.html"
+    },
+    {
+      "name": "机场行李系统",
+      "url": "baggage/index.html"
+    },
+    {
+      "name": "兔子餐厅",
+      "url": "restaurant/index.html"
+    },
+    {
+      "name": "刷牙步骤",
+      "url": "teeth/index.html"
+    },
+    {
+      "name": "地球的生物群系",
+      "url": "biomes/index.html"
+    },
+    {
+      "name": "摩尔斯电报",
+      "url": "telegraph/index.html"
+    },
+    {
+      "name": "血细胞",
+      "url": "blood/index.html"
+    },
+    {
+      "name": "血液流动与呼吸",
+      "url": "flow/index.html"
+    },
+    {
+      "name": "植物怎样制造氧气",
+      "url": "plant/index.html"
+    },
+    {
+      "name": "雷声为什么会响",
+      "url": "thunder/index.html"
+    },
+    {
+      "name": "GPS 怎样工作",
+      "url": "gps/index.html"
+    },
+    {
+      "name": "洗车与水泵",
+      "url": "carwash/index.html"
+    },
+    {
+      "name": "温度是什么",
+      "url": "temp/index.html"
+    },
+    {
+      "name": "昼夜与四季",
+      "url": "season/index.html"
+    },
+    {
+      "name": "日食、月食与月相",
+      "url": "eclipse/index.html"
+    },
+    {
+      "name": "地震",
+      "url": "quake/index.html"
+    }
   ]
 }

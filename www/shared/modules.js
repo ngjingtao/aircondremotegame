@@ -25,6 +25,11 @@
       if (off) a.setAttribute('aria-hidden', 'true');
       else a.removeAttribute('aria-hidden');
     });
+    const groups = $.querySelectorAll ? $.querySelectorAll('.group') : [];
+    Array.prototype.forEach.call(groups, g => {
+      const vis = g.querySelectorAll('a.tile:not(.is-off)').length;
+      g.classList.toggle('is-off-group', vis === 0);
+    });
   }
 
   function overlayFor(key) {
@@ -59,12 +64,27 @@
       .then(d => {
         if (!d || !d.modules) return;
         modules = d.modules;
+        writeCache();
         applyPage();
       })
       .catch(() => {});
   }
 
+  function readCache() {
+    try {
+      const raw = localStorage.getItem('arg.modules.v1');
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return d && typeof d === 'object' ? d : null;
+    } catch (e) { return null; }
+  }
+  function writeCache() {
+    try { localStorage.setItem('arg.modules.v1', JSON.stringify(modules)); } catch (e) {}
+  }
+
   function boot() {
+    const cached = readCache();
+    if (cached) { modules = cached; applyPage(); }
     load();
     setInterval(load, 60000);
   }

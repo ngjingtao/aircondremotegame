@@ -1,0 +1,17 @@
+/* Device Lab (dev only) */
+  body{margin:0;background:#0b1220;color:#cbd5e1;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px 40px;}
+  h1{font-size:16px;margin:0 0 4px;color:#38bdf8;}
+  p.note{font-size:12.5px;color:#7f8ea8;margin:0 0 8px;}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 22px;font-size:12px;}
+  .bar button{
+    background:rgba(255,255,255,.07);color:#e8eef8;border:1px solid rgba(255,255,255,.12);
+    border-radius:8px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer;
+  }
+  .bar button.on{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.5);color:#bfe9ff;}
+  .row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .device{display:flex;flex-direction:column;gap:6px;}
+  .label{font-size:11px;color:#93a3bd;letter-spacing:.4px;text-transform:uppercase;}
+  .frame{border:10px solid #1e2839;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6);background:#000;}
+  .frame.tablet{border-radius:22px;}
+  iframe{display:block;border:0;background:#0b1220;}
+  a{color:#7dd3fc;}

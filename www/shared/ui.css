@@ -494,3 +494,4 @@ button{ min-height:28px; }
 .module-off-card p{margin:6px 0;font-size:14px;line-height:1.5;color:#cfe0f0;}
 .module-off-card .module-off-sub{font-size:12.5px;color:#9fb3c6;}
 .module-off-back{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#bfe8ff,#7fc4f5);color:#06344f;text-decoration:none;font-weight:800;font-size:13px;}
+.group.is-off-group{display:none !important}

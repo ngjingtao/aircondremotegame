@@ -1744,7 +1744,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        396 assertions over the forty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     635 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     638 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)

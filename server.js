@@ -308,6 +308,27 @@ function readJson(req, limit) {
     req.on('error', reject);
   });
 }
+const adminFails = new Map();
+function adminIp(req) {
+  return (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+    (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+function adminAllowed(req) {
+  const ip = adminIp(req);
+  const now = Date.now();
+  let b = adminFails.get(ip);
+  if (!b || now - b.t > 60000) { b = { t: now, n: 0 }; adminFails.set(ip, b); }
+  if (adminFails.size > 500) {
+    for (const [k, v] of adminFails) if (now - v.t > 120000) adminFails.delete(k);
+  }
+  return b.n < 30;
+}
+function adminFail(req) {
+  const ip = adminIp(req);
+  const b = adminFails.get(ip) || { t: Date.now(), n: 0 };
+  b.n++;
+  adminFails.set(ip, b);
+}
 function adminOk(req, url) {
   const key = req.headers['x-admin-key'] || url.searchParams.get('key') || '';
   if (!key) return false;
@@ -333,6 +354,9 @@ function clean(s, max) {
 }
 async function handleAnalytics(req, res, url) {
   const pathName = url.pathname;
+  if (['/api/analytics/summary', '/api/analytics/toggle', '/api/analytics/reset', '/api/modules/toggle'].indexOf(pathName) >= 0 && !adminAllowed(req)) {
+    return sendJson(res, 429, { error: 'too many admin attempts' });
+  }
   if (pathName === '/api/analytics/config' && req.method === 'GET') {
     return sendJson(res, 200, { enabled: analytics.enabled, modules: moduleMap() });
   }
@@ -363,7 +387,7 @@ async function handleAnalytics(req, res, url) {
     return sendJson(res, 200, { ok: true });
   }
   if (pathName === '/api/analytics/summary' && req.method === 'GET') {
-    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    if (!adminOk(req, url)) { adminFail(req); return sendJson(res, 401, { error: 'admin key required' }); }
     const rows = Object.keys(analytics.rows).map(k => analytics.rows[k]).sort((a, b) =>
       a.activity.localeCompare(b.activity) || b.totalMs - a.totalMs);
     let totalMs = 0;
@@ -375,7 +399,7 @@ async function handleAnalytics(req, res, url) {
     });
   }
   if (pathName === '/api/analytics/toggle' && req.method === 'POST') {
-    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    if (!adminOk(req, url)) { adminFail(req); return sendJson(res, 401, { error: 'admin key required' }); }
     let body;
     try { body = await readJson(req, 1024); } catch (e) { return sendJson(res, 400, { error: 'bad json' }); }
     analytics.enabled = body.enabled !== false;
@@ -383,7 +407,7 @@ async function handleAnalytics(req, res, url) {
     return sendJson(res, 200, { enabled: analytics.enabled });
   }
   if (pathName === '/api/modules/toggle' && req.method === 'POST') {
-    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    if (!adminOk(req, url)) { adminFail(req); return sendJson(res, 401, { error: 'admin key required' }); }
     let body;
     try { body = await readJson(req, 1024); } catch (e) { return sendJson(res, 400, { error: 'bad json' }); }
     const key = clean(body.key, 48);
@@ -393,7 +417,7 @@ async function handleAnalytics(req, res, url) {
     return sendJson(res, 200, { key, modules: moduleMap() });
   }
   if (pathName === '/api/analytics/reset' && req.method === 'POST') {
-    if (!adminOk(req, url)) return sendJson(res, 401, { error: 'admin key required' });
+    if (!adminOk(req, url)) { adminFail(req); return sendJson(res, 401, { error: 'admin key required' }); }
     analytics.rows = {};
     saveAnalytics(true);
     return sendJson(res, 200, { ok: true });
@@ -523,6 +547,7 @@ process.on('unhandledRejection', err => {
 });
 
 server.listen(PORT, HOST, () => {
+  if (!process.env.ADMIN_KEY) console.warn('ADMIN_KEY is not set — /admin/ uses the default key play-learn-admin. Set ADMIN_KEY in production.');
   console.log('Play & Learn — serving ' + ROOT);
   console.log('Listening on http://localhost:' + PORT);
 });

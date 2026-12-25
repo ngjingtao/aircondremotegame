@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#0b1220" />
+<meta name="description" content="Play & Learn admin dashboard: play-time analytics and per-game enable/disable switches." />
 <title>Play &amp; Learn — Admin</title>
 <link rel="stylesheet" href="admin.css" />
 </head>
@@ -23,7 +24,7 @@
       <h1>Admin dashboard</h1>
       <p>Enter the admin key to view play time by activity and sub-section. Set <code>ADMIN_KEY</code> on the server; the local default is <code>play-learn-admin</code>.</p>
       <div class="ad-login-row">
-        <input id="ad-key" type="password" autocomplete="off" placeholder="Admin key" />
+        <input id="ad-key" type="password" autocomplete="off" placeholder="Admin key" aria-label="Admin key" />
         <button id="ad-open" class="ad-btn" type="button">Open dashboard</button>
       </div>
       <p id="ad-login-msg" class="ad-msg"></p>

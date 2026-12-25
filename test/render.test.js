@@ -1433,6 +1433,41 @@ console.log('\n— Admin analytics dashboard —');
      /api\/modules\/toggle/.test(admin) && /data-mod/.test(admin), true);
 }
 
+/* ─────────── Static audit ─────────── */
+console.log('\n— Static audit —');
+{
+  const sw = fs.readFileSync(path.join(WWW, 'sw.js'), 'utf8');
+  const assets = (sw.match(/const ASSETS = \[([\s\S]*?)\];/) || ['', ''])[1]
+    .match(/'([^']+)'/g) || [];
+  const missing = assets.map(x => x.slice(1, -1)).filter(a => !fs.existsSync(path.join(WWW, a)));
+  eq('every service-worker asset exists', missing.join(',') || 'none', 'none');
+  const htmls = [];
+  (function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(d => {
+      const full = path.join(dir, d.name);
+      if (d.isDirectory()) { if (d.name !== 'art') walk(full); }
+      else if (d.name.endsWith('.html')) htmls.push(full);
+    });
+  })(WWW);
+  const dupes = [];
+  htmls.forEach(f => {
+    const s = fs.readFileSync(f, 'utf8');
+    const ids = s.match(/\sid="([^"]+)"/g) || [];
+    const seen = new Set();
+    ids.forEach(x => {
+      const id = x.slice(5, -1);
+      if (seen.has(id)) dupes.push(path.relative(WWW, f) + '#' + id);
+      seen.add(id);
+    });
+  });
+  eq('no page has duplicate element ids', dupes.join(',') || 'none', 'none');
+  eq('every page has a viewport, title and description',
+     htmls.every(f => {
+       const s = fs.readFileSync(f, 'utf8');
+       return /name="viewport"/.test(s) && /<title>/.test(s) && /name="description"/.test(s);
+     }), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');
