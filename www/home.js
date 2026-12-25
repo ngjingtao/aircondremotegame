@@ -108,6 +108,8 @@
       tileEclipseSub: '日食, 月食, 月相 and the 5° tilt',
       tileQuakeTitle: 'Earthquakes',
       tileQuakeSub: 'Plates, faults, seismic waves and safety',
+      tileCoolerTitle: 'Evaporative Air Cooler',
+      tileCoolerSub: 'Press the buttons — power, speed, cool, swing, timer, UV, auto and lock',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -170,9 +172,10 @@
       stSeason: 'Follow sunlight through day, night and seasons',
       stEclipse: 'Follow the Moon through phases and eclipses',
       stQuake: 'Follow stress in the crust to safety',
+      stCooler: 'Press the buttons and feel evaporative cooling',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Forty-five activities',
+      helpTitle: 'Forty-six activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -420,6 +423,8 @@
       tileEclipseSub: '日食、月食、月相和 5° 倾斜',
       tileQuakeTitle: '地震',
       tileQuakeSub: '板块、断层、地震波和安全',
+      tileCoolerTitle: '冷风机',
+      tileCoolerSub: '按下按钮——电源、风速、制冷、摆风、定时、UV、自动和童锁',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -482,9 +487,10 @@
       stSeason: '跟着阳光走过昼夜和四季',
       stEclipse: '跟着月球走过月相和两种食',
       stQuake: '跟着地壳应力走到安全行动',
+      stCooler: '按下按键，感受水蒸发降温',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '四十五个小游戏',
+      helpTitle: '四十六个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -682,7 +688,8 @@
     temp: { icon: '🌡️', tint: '#ff7a5a' },
     season: { icon: '🌍', tint: '#8fd0ff' },
     eclipse: { icon: '🌘', tint: '#ffd166' },
-    quake: { icon: '🌐', tint: '#ff9a5a' }
+    quake: { icon: '🌐', tint: '#ff9a5a' },
+    cooler: { icon: '❄️', tint: '#8fd0ff' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

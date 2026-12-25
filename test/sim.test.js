@@ -898,7 +898,7 @@ console.log('\n— The sticker book —');
   const p = ARG.progress;
 
   p.reset();
-  eq('the book has fifty stickers', p.count, 50);
+  eq('the book has fifty-one stickers', p.count, 51);
   eq('and starts empty', p.earned(), 0);
   eq('  → with no stars', p.total(), 0);
 
@@ -917,12 +917,12 @@ console.log('\n— The sticker book —');
   eq('the total adds the stars up', p.total(), 4);
 
   const book = p.book();
-  eq('every catalogue sticker is in the book', book.length, 50);
+  eq('every catalogue sticker is in the book', book.length, 51);
   eq('  → each knows its activity', book[0].activity, 'aircond');
   eq('  → and has a label to explain it', typeof book[0].label, 'string');
   const acts = {};
   book.forEach(c => { acts[c.activity] = (acts[c.activity] || 0) + 1; });
-  eq('every activity in the app contributes', Object.keys(acts).length, 45);
+  eq('every activity in the app contributes', Object.keys(acts).length, 46);
   eq('  → the two with missions contribute three each, the laundry two, the rest one',
      acts.aircond === 3 && acts.train === 3 && acts.laundry === 2 &&
      acts.tree === 1 && acts.sandwich === 1 && acts.waterhome === 1 &&
@@ -935,7 +935,8 @@ console.log('\n— The sticker book —');
      acts.baggage === 1 && acts.restaurant === 1 && acts.teeth === 1 &&
      acts.biomes === 1 && acts.telegraph === 1 && acts.blood === 1 && acts.flow === 1 &&
      acts.plant === 1 && acts.thunder === 1 && acts.gps === 1 && acts.carwash === 1 &&
-     acts.temp === 1 && acts.season === 1 && acts.eclipse === 1 && acts.quake === 1, true);
+     acts.temp === 1 && acts.season === 1 && acts.eclipse === 1 && acts.quake === 1 &&
+     acts.cooler === 1, true);
 
   /* a corrupt store must not take the home screen down with it */
   const ARG2 = load('shared', ['shared/progress.js']);
@@ -1195,6 +1196,55 @@ console.log('\n— Morse Telegraph —');
 
   sim.reset();
   eq('a word has a meaning for 中文', sim.word().zh.length > 0, true);
+}
+
+console.log('\n— Evaporative Air Cooler —');
+{
+  const ARG = load('cooler', ['cooler/js/state.js']);
+  const sim = ARG.sim;
+  sim.reset();
+  sim.press('power');
+  eq('power starts the fan', sim.s.power, true);
+  sim.press('cool');
+  eq('cool starts the water pump', sim.s.cool, true);
+  sim.tick(2);
+  eq('  → outlet air drops below room temperature', sim.s.outlet < sim.s.room, true);
+  eq('  → water is used', sim.s.water < 80, true);
+  eq('  → badge condition is reached', sim.s.achieved, true);
+  sim.press('speed');
+  eq('speed cycles low to medium', sim.s.speed, 2);
+  sim.press('swing');
+  eq('swing toggles', sim.s.swing, true);
+  sim.press('uv');
+  eq('UV toggles', sim.s.uv, true);
+  sim.press('lock');
+  eq('child lock turns on', sim.s.lock, true);
+  sim.press('speed');
+  eq('  → locked buttons are refused', sim.s.speed, 2);
+  sim.press('lock');
+  eq('  → lock can be released', sim.s.lock, false);
+
+  sim.reset();
+  sim.press('power');
+  sim.press('auto');
+  eq('Auto picks medium speed at 28°C', sim.s.speed, 2);
+  eq('  → and enables cooling', sim.s.cool, true);
+
+  sim.reset();
+  sim.press('power');
+  sim.s.water = 0;
+  sim.press('cool');
+  eq('Cool refuses to start with an empty tank', sim.s.cool, false);
+  sim.press('refill');
+  eq('Refill fills the tank', sim.s.water, 100);
+
+  sim.reset();
+  sim.press('power');
+  sim.press('timer');
+  eq('timer starts at one hour', sim.s.timerH, 1);
+  sim.tick(3600);
+  eq('the timer switches the power off', sim.s.power, false);
+  eq('  → and clears the timer', sim.s.timerMin, 0);
 }
 
 console.log('\n— Language gate —');

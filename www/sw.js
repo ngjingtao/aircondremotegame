@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-47-1';
+const CACHE = 'play-learn-47-2';
 
 const ASSETS = [
   './',
@@ -408,7 +408,15 @@ const ASSETS = [
   'quake/js/i18n.js',
   'quake/js/state.js',
   'quake/js/scene.js',
-  'quake/js/main.js'
+  'quake/js/main.js',
+
+  'cooler/index.html',
+  'cooler/cooler.css',
+  'cooler/js/i18n.js',
+  'cooler/js/state.js',
+  'cooler/js/scene.js',
+  'cooler/js/panel.js',
+  'cooler/js/main.js'
 ];
 
 self.addEventListener('install', event => {

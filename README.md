@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **forty-five** activities for a curious kid. The home screen shows forty-five picture
+One little app, **forty-six** activities for a curious kid. The home screen shows forty-six picture
 tiles — tap one and you're in.
 
 ```
@@ -61,9 +61,9 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All forty-five activities speak **English and 中文**, work offline, and are installable as an app.
+All forty-six activities speak **English and 中文**, work offline, and are installable as an app.
 
-The forty-five tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The forty-six tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
@@ -74,7 +74,7 @@ and **Electricity & machines** (4).
 
 ### The two-level menu
 
-With forty-five activities, the home is a **two-level menu** rather than one long scroll:
+With forty-six activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the forty-five activities together: a collection that
-every activity writes to. Fifty stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the forty-six activities together: a collection that
+every activity writes to. Fifty-one stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -180,6 +180,7 @@ its render loop.
 | 🌍 Day, Night & Seasons | 1 | follow sunlight through day, night and seasons |
 | 🌘 Eclipses & Moon Phases | 1 | follow the Moon through phases and eclipses |
 | 🌐 Earthquakes | 1 | follow stress in the crust to safety |
+| ❄️ Evaporative Air Cooler | 1 | press the buttons and cool with water evaporation |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1731,6 +1732,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ quake.css                         plates, fault, focus, waves, seismograph, safety
 │  └─ js/ i18n.js · state.js · scene.js · main.js
+├─ cooler/                              ── activity 46 ──
+│  ├─ index.html
+│  ├─ cooler.css                        display, keypad, cutaway, water tank, fan, louvres
+│  └─ js/ i18n.js · state.js · scene.js · panel.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1742,9 +1747,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        396 assertions over the forty-five activities
+test/sim.test.js                        414 assertions over the forty-six activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     642 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     646 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -2033,6 +2038,30 @@ screen:
 
 ---
 
+## 46 · ❄️ Evaporative Air Cooler
+
+A pressable OUBER-style evaporative air cooler in the **Home machines** group.
+
+| Button | Action |
+|---|---|
+| **Power** | starts/stops the fan and panel |
+| **Speed** | cycles Low → Medium → High |
+| **Cool** | runs the water pump through the honeycomb pad (needs water) |
+| **Swing** | moves the louvres left/right |
+| **Timer** | cycles Off → 1 → 2 → 4 → 8 hours, auto power-off |
+| **UV** | UV steriliser lamp glow |
+| **Auto** | picks speed from room temperature and cools when water is available |
+| **Lock** | child lock — blocks the other buttons until unlocked |
+| **Refill** | fills the water tank to 100% |
+
+The cutaway shows warm air entering the wet honeycomb pad, water droplets running when Cool is
+on, the spinning fan, swinging louvres, UV glow, water tank/pump/float and cool air leaving.
+Display shows outlet temperature (drops from 28 °C to ~24 °C with Cool), room, speed, timer,
+water level and lit feature icons. The guide explains the full evaporative loop and that it
+is **not** an air conditioner (no compressor or refrigerant).
+
+---
+
 ## Admin dashboard & play-time analytics
 
 Open **https://jk-play-n-learn.onrender.com/admin/**.
@@ -2041,7 +2070,7 @@ Open **https://jk-play-n-learn.onrender.com/admin/**.
   `play-learn-admin` — change it in production.
 - The dashboard shows **activity**, **sub-section**, **label**, **plays**, **total time**,
   **average** and **last played**.
-- **Games & activities** lists all 45 activity modules with an **ON/OFF** button per game.
+- **Games & activities** lists all 46 activity modules with an **ON/OFF** button per game.
   Turning a game OFF hides its tile from the home menu and blocks direct visits with a
   “This activity is turned off” screen. Turn it back ON to restore it.
 - The **Disable tracking** button turns *analytics collection* off globally; while off, browsers stop
@@ -2096,7 +2125,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty-five
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty-six
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply

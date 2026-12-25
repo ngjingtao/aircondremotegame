@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="冷风机：按键控制电源、风速、制冷、摆风、定时、UV、自动、童锁和加水，看水蒸发怎样让空气变凉。" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="冷风机" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<title>冷风机 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="cooler.css" />
+<link rel="stylesheet" href="../shared/depth.css" />
+</head>
+<body data-page="cooler">
+<script src="../shared/telemetry.js"></script>
+<script src="../shared/modules.js"></script>
+
+<div id="app">
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#home" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand"><span class="tb-logo">❄️</span><span class="tb-title" data-i18n="title">Evaporative Air Cooler</span></div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="hudOutlet">Outlet</span><b id="hud-outlet">28°C</b></div>
+      <div class="hud-chip hud-score"><span class="hud-label" data-i18n="hudWater">Water</span><b id="hud-water">80%</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn" id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="ctl-panel">
+      <div id="ctl-scaler"><div class="ctl" id="ctl">
+        <div class="cl-display">
+          <div class="cl-disp-main"><span data-i18n="outlet">Outlet air</span><b id="disp-temp">28</b><i>°C</i></div>
+          <div class="cl-disp-row"><span data-i18n="room">Room</span><b id="disp-room">28°C</b>
+            <span data-i18n="speed">Speed</span><b id="disp-speed">Low</b>
+            <span data-i18n="timer">Timer</span><b id="disp-timer">Off</b></div>
+          <div class="cl-water"><span data-i18n="water">Water tank</span><div class="cl-water-bar"><i id="disp-water"></i></div><b id="disp-water-val">80%</b></div>
+          <div class="cl-icons">
+            <span data-icon="power">⏻</span><span data-icon="cool">❄️</span><span data-icon="swing">↔</span>
+            <span data-icon="uv">UV</span><span data-icon="auto">Auto</span><span data-icon="lock">🔒</span>
+          </div>
+        </div>
+
+        <div class="cl-keys">
+          <button class="key-btn" data-action="power"><b>⏻</b><span data-i18n="btnPower">Power</span></button>
+          <button class="key-btn" data-action="speed"><b>🌀</b><span data-i18n="btnSpeed">Speed</span></button>
+          <button class="key-btn" data-action="cool"><b>❄️</b><span data-i18n="btnCool">Cool</span></button>
+          <button class="key-btn" data-action="swing"><b>↔</b><span data-i18n="btnSwing">Swing</span></button>
+          <button class="key-btn" data-action="timer"><b>⏱</b><span data-i18n="btnTimer">Timer</span></button>
+          <button class="key-btn" data-action="uv"><b>UV</b><span data-i18n="btnUV">UV</span></button>
+          <button class="key-btn" data-action="auto"><b>A</b><span data-i18n="btnAuto">Auto</span></button>
+          <button class="key-btn" data-action="lock"><b>🔒</b><span data-i18n="btnLock">Lock</span></button>
+        </div>
+
+        <div class="cl-util">
+          <button class="util-btn" data-action="refill"><b>💧</b><span data-i18n="btnRefill">Refill</span></button>
+          <button class="util-btn" id="btn-guide"><b>?</b><span data-i18n="btnGuide">How it works</span></button>
+          <button class="util-btn" data-action="reset"><b>↺</b><span data-i18n="btnReset">Reset</span></button>
+        </div>
+
+        <div class="cl-fact" id="cl-fact"></div>
+        <div class="cl-feedback" id="cl-feedback"></div>
+      </div></div>
+    </section>
+
+    <section id="scene">
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">OUBER-style air cooler</span>
+        <span class="scene-status" id="scene-status" data-i18n="statusOff">Ready — press Power</span>
+      </div>
+      <div class="art-wrap">
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="clBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f4f7fb"/><stop offset="55%" stop-color="#d5e0ea"/><stop offset="100%" stop-color="#9fb0c0"/>
+            </linearGradient>
+            <linearGradient id="clCap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b8c5d2"/><stop offset="100%" stop-color="#7f90a0"/>
+            </linearGradient>
+            <linearGradient id="clTank" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e2ecf4"/><stop offset="100%" stop-color="#a9bac8"/>
+            </linearGradient>
+            <linearGradient id="clWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8fd0ff"/><stop offset="100%" stop-color="#2f8fd0"/>
+            </linearGradient>
+            <pattern id="clPad" width="12" height="12" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="#2f7fa8"/>
+              <path d="M0 12 L12 0 M0 0 H12 M0 0 V12" stroke="#8fd0ff" stroke-width="1.2" opacity=".7"/>
+            </pattern>
+            <radialGradient id="clGlow">
+              <stop offset="0%" stop-color="rgba(143,208,255,.45)"/><stop offset="100%" stop-color="rgba(143,208,255,0)"/>
+            </radialGradient>
+            <radialGradient id="clUV">
+              <stop offset="0%" stop-color="rgba(180,120,255,.55)"/><stop offset="100%" stop-color="rgba(180,120,255,0)"/>
+            </radialGradient>
+            <filter id="clSoft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#02060b" flood-opacity=".5"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="#0c1622"/>
+          <rect y="430" width="340" height="90" fill="#071018"/>
+          <ellipse cx="170" cy="458" rx="128" ry="18" fill="#02060b" opacity=".55"/>
+
+          <!-- warm room air in -->
+          <g class="cl-in">
+            <g stroke="#ffb347" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9">
+              <path class="cl-arrow a1" d="M8 170 H66"/><path class="cl-arrow a2" d="M8 214 H60"/><path class="cl-arrow a3" d="M8 258 H66"/>
+            </g>
+            <g fill="#ffb347"><path class="cl-arrow a1" d="M66 163 l12 7 l-12 7 Z"/><path class="cl-arrow a2" d="M60 208 l12 6 l-12 6 Z"/><path class="cl-arrow a3" d="M66 251 l12 7 l-12 7 Z"/></g>
+            <text x="10" y="148" font-size="8" fill="#ffb347" font-family="system-ui">WARM AIR</text>
+          </g>
+
+          <!-- cooler body (cutaway) -->
+          <g filter="url(#clSoft)">
+            <rect x="52" y="86" width="236" height="352" rx="20" fill="url(#clBody)" stroke="#5f7188" stroke-width="2.2"/>
+            <rect x="46" y="72" width="248" height="26" rx="10" fill="url(#clCap)" stroke="#5f7188" stroke-width="1.6"/>
+            <rect x="58" y="102" width="224" height="326" rx="13" fill="#10202e" stroke="#7f90a0" stroke-width="1.4"/>
+          </g>
+
+          <!-- control display (scene miniature) -->
+          <g>
+            <rect x="214" y="108" width="60" height="72" rx="7" fill="#06101a" stroke="#8fd0ff" stroke-width="1.2"/>
+            <text id="scene-temp" x="244" y="142" text-anchor="middle" font-size="21" font-weight="800" fill="#8ef0b4" font-family="ui-monospace,monospace">28</text>
+            <text x="244" y="157" text-anchor="middle" font-size="8" fill="#8fd0ff" font-family="system-ui">28°C ROOM</text>
+            <text id="scene-mode" x="244" y="173" text-anchor="middle" font-size="7.5" fill="#ffd166" font-family="system-ui">OFF</text>
+          </g>
+
+          <!-- honeycomb cooling pad -->
+          <g id="cl-pad">
+            <rect x="70" y="112" width="128" height="180" rx="8" fill="url(#clPad)" stroke="#8fd0ff" stroke-width="1.6"/>
+            <rect x="70" y="112" width="128" height="180" rx="8" fill="#bfe8ff" opacity=".12"/>
+            <text x="134" y="104" text-anchor="middle" font-size="7.5" fill="#8fd0ff" font-family="system-ui">HONEYCOMB PAD</text>
+            <!-- wet droplets run down when Cool is on -->
+            <g class="cl-drops" fill="#dff6ff">
+              <circle cx="86" cy="130" r="2.4"/><circle cx="106" cy="122" r="2"/><circle cx="126" cy="134" r="2.4"/>
+              <circle cx="146" cy="124" r="2"/><circle cx="166" cy="136" r="2.4"/><circle cx="182" cy="126" r="2"/>
+              <circle cx="94" cy="164" r="2"/><circle cx="118" cy="172" r="2.4"/><circle cx="140" cy="160" r="2"/>
+              <circle cx="162" cy="174" r="2.4"/><circle cx="178" cy="162" r="2"/><circle cx="104" cy="210" r="2.2"/>
+              <circle cx="132" cy="218" r="2.4"/><circle cx="158" cy="208" r="2"/><circle cx="176" cy="222" r="2.2"/>
+              <circle cx="90" cy="250" r="2"/><circle cx="122" cy="260" r="2.4"/><circle cx="156" cy="252" r="2"/>
+            </g>
+            <g class="cl-frost" fill="#dff6ff" opacity=".8">
+              <circle cx="80" cy="118" r="4"/><circle cx="100" cy="112" r="3"/><circle cx="186" cy="120" r="4"/><circle cx="168" cy="114" r="3"/>
+              <circle cx="78" cy="286" r="4"/><circle cx="188" cy="282" r="4"/>
+            </g>
+          </g>
+
+          <!-- UV lamp above pad -->
+          <g id="cl-uv">
+            <ellipse cx="134" cy="112" rx="74" ry="46" fill="url(#clUV)" opacity=".0"/>
+            <rect x="84" y="100" width="100" height="6" rx="3" fill="#6a4a9a"/>
+          </g>
+
+          <!-- fan behind outlet -->
+          <g id="cl-fan" transform="translate(252 250)">
+            <circle r="36" fill="#0c1a26" stroke="#5f7188" stroke-width="2"/>
+            <g id="cl-blades">
+              <path d="M0 0 C-16 -8 -24 -30 -8 -34 C8 -30 8 -12 0 0 Z" fill="#8fd0ff" opacity=".9"/>
+              <path d="M0 0 C16 8 30 24 34 8 C30 -8 12 -8 0 0 Z" fill="#8fd0ff" opacity=".8" transform="rotate(120)"/>
+              <path d="M0 0 C-16 8 -30 24 -34 8 C-30 -8 -12 -8 0 0 Z" fill="#8fd0ff" opacity=".8" transform="rotate(240)"/>
+              <circle r="6" fill="#e8eef8"/>
+            </g>
+            <circle r="36" fill="none" stroke="#8fd0ff" stroke-width="1.2" opacity=".4"/>
+            <text y="52" text-anchor="middle" font-size="7" fill="#9fb3c6" font-family="system-ui">FAN</text>
+          </g>
+
+          <!-- damp louvres -->
+          <g id="cl-out">
+            <g class="cl-arrows" stroke="#8fd0ff" stroke-width="3.4" stroke-linecap="round" fill="none">
+              <path class="cl-out-arrow o1" d="M292 236 H326"/><path class="cl-out-arrow o2" d="M292 260 H328"/><path class="cl-out-arrow o3" d="M292 284 H326"/>
+            </g>
+            <g fill="#8fd0ff">
+              <path class="cl-out-arrow o1" d="M326 229 l11 7 l-11 7 Z"/><path class="cl-out-arrow o2" d="M328 253 l11 7 l-11 7 Z"/><path class="cl-out-arrow o3" d="M326 277 l11 7 l-11 7 Z"/>
+            </g>
+            <text x="310" y="318" text-anchor="middle" font-size="7.5" fill="#8fd0ff" font-family="system-ui">COOL AIR</text>
+          </g>
+          <g id="cl-louvres" transform="translate(286 230)">
+            <g fill="#aab8c8" stroke="#5f7188" stroke-width="1">
+              <rect x="-8" y="0" width="16" height="8" rx="3" transform="rotate(28)"/>
+              <rect x="-8" y="22" width="16" height="8" rx="3" transform="rotate(28)"/>
+              <rect x="-8" y="44" width="16" height="8" rx="3" transform="rotate(28)"/>
+              <rect x="-8" y="66" width="16" height="8" rx="3" transform="rotate(28)"/>
+            </g>
+          </g>
+
+          <!-- tank, pump and float -->
+          <g filter="url(#clSoft)">
+            <rect x="62" y="346" width="216" height="86" rx="12" fill="url(#clTank)" stroke="#5f7188" stroke-width="2"/>
+            <rect id="cl-water-rect" x="70" y="366" width="200" height="58" rx="8" fill="url(#clWater)" opacity=".9"/>
+            <path d="M70 372 q25 -8 50 0 q25 8 50 0 q25 -8 50 0 q25 8 50 0" fill="none" stroke="#dff6ff" stroke-width="2" opacity=".55"/>
+            <circle cx="88" cy="398" r="10" fill="#27323f" stroke="#8fa0b4" stroke-width="1.6"/>
+            <path d="M84 398 h8 M88 394 v8" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+            <text x="188" y="426" text-anchor="middle" font-size="7.5" fill="#23435a" font-family="system-ui">WATER TANK · PUMP · FLOAT</text>
+          </g>
+
+          <!-- pump line into pad -->
+          <path d="M88 388 V306 H112 V294" fill="none" stroke="#bfe8ff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+          <g fill="#bfe8ff"><circle cx="112" cy="292" r="3"/></g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="help-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="help-title" data-i18n="helpTitle">How an evaporative air cooler works</h2>
+      <p id="help-sub" data-i18n="helpSub">Water evaporation, a fan and a honeycomb pad</p>
+      <div id="help-body"></div>
+      <button class="overlay-close" id="help-close">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/delight.js"></script>
+<script src="../shared/depth.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>
