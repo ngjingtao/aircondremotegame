@@ -1468,6 +1468,21 @@ console.log('\n— Static audit —');
      }), true);
 }
 
+/* ─────────── Delight layer ─────────── */
+console.log('\n— Delight layer —');
+{
+  const dirs = PAGES.map(p => p.dir);
+  const missing = dirs.filter(d => {
+    const h = fs.readFileSync(path.join(WWW, d, 'index.html'), 'utf8');
+    return !/shared\/delight\.js/.test(h);
+  });
+  const homeHas = /shared\/delight\.js/.test(fs.readFileSync(path.join(WWW, 'index.html'), 'utf8'));
+  eq('every activity and home load the delight layer', missing.join(',') || (homeHas ? 'none' : 'home'), 'none');
+  const d = fs.readFileSync(path.join(WWW, 'shared', 'delight.js'), 'utf8');
+  eq('  → confetti + random play + reduced-motion handling',
+     /dl-random/.test(d) && /burst/.test(d) && /prefers-reduced-motion/.test(fs.readFileSync(path.join(WWW, 'shared', 'ui.css'), 'utf8')), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');

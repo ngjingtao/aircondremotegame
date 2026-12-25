@@ -432,3 +432,34 @@
   .cat-go{font-size:28px;}
   .cat-back{font-size:13px;padding:9px 16px;margin-bottom:14px;}
 }
+
+/* ── home polish: living tiles, shine sweep, sticker sparkle ── */
+.tiles .tile{animation:hlTileIn .45s cubic-bezier(.2,.8,.3,1) both}
+.tiles .tile:nth-child(1){animation-delay:.02s}.tiles .tile:nth-child(2){animation-delay:.05s}
+.tiles .tile:nth-child(3){animation-delay:.08s}.tiles .tile:nth-child(4){animation-delay:.11s}
+.tiles .tile:nth-child(5){animation-delay:.14s}.tiles .tile:nth-child(6){animation-delay:.17s}
+.tiles .tile:nth-child(7){animation-delay:.2s}.tiles .tile:nth-child(8){animation-delay:.23s}
+.tiles .tile:nth-child(9){animation-delay:.26s}.tiles .tile:nth-child(10){animation-delay:.29s}
+.tiles .tile:nth-child(11){animation-delay:.32s}
+@keyframes hlTileIn{0%{opacity:0;transform:translateY(10px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.tile{isolation:isolate}
+.tile::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);opacity:0}
+.tile:hover::before{animation:hlShine .75s ease-out;opacity:1}
+@keyframes hlShine{0%{left:-70%}100%{left:130%}}
+.tile-art{overflow:hidden}
+.tile-svg{transition:transform .28s cubic-bezier(.2,.8,.3,1.2)}
+.tile:hover .tile-svg{transform:translateY(-2px) scale(1.05) rotate(-1deg)}
+.tile:hover{box-shadow:0 16px 36px rgba(0,0,0,.4),0 0 0 1px rgba(143,208,255,.14)}
+.tile:active .tile-art{transform:scale(.97)}
+.sticker.got{animation:hlSticker 2.8s ease-in-out infinite}
+.sticker.got:nth-child(even){animation-delay:1.4s}
+@keyframes hlSticker{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.sticker.got:hover{animation-play-state:paused;transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px rgba(0,0,0,.35),0 0 0 1px rgba(255,209,102,.3)}
+.sticker.got .st-icon{display:inline-block;animation:hlBob 3.2s ease-in-out infinite}
+@keyframes hlBob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.tile-go{transition:transform .2s ease}
+.tile:hover .tile-go{transform:translateX(3px) scale(1.15)}
+@media (prefers-reduced-motion: reduce){
+  .tiles .tile,.sticker.got,.sticker.got .st-icon,.tile::before{animation:none !important}
+  .tile:hover,.tile:hover .tile-svg,.tile:hover .tile-go{transform:none !important}
+}

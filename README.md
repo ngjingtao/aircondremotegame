@@ -1744,7 +1744,7 @@ scripts/stamp.js                        stamps the sw.js cache from the git comm
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        396 assertions over the forty-five activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     638 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     640 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -1994,6 +1994,26 @@ control (chew, fan, rainfall, load, belt speed, frequency, aperture…), a live 
 target band, also worth three mastery stars.
 
 The Play layer is bilingual and uses the same language gate.
+
+---
+
+## Fun layer & graphics polish
+
+A shared `shared/delight.js` (loaded after the sticker book on every activity and the home
+screen) adds the same playful feedback everywhere:
+
+- **Sticker celebrations.** Every time a sticker or star rating improves, a confetti burst,
+  white flash, floating 🌟/⭐ badge and haptic pulse fire — lessons, bespoke games and the
+  generic Play experiments all go through `ARG.progress.award`.
+- **Tap sparkles.** Buttons, tiles and other controls throw a small sparkle burst on press.
+- **Random play button.** A fixed 🎲 **Surprise me / 随机玩一个** button on the home screen opens
+  a random currently-enabled activity.
+- **Living home tiles.** Tiles fade in staggered, lift with a shine sweep, and their SVG
+  illustrations gently scale and tilt on hover.
+- **Sticker book.** Earned stickers bob gently, pause on hover and lift with a golden ring.
+- **Game panels.** Play cards, lesson result cards and OK banners pop in; the outcome emoji
+  bounces; the lesson progress bar shimmers.
+- **Reduced motion.** All of the above have `prefers-reduced-motion: reduce` fallbacks.
 
 ---
 
