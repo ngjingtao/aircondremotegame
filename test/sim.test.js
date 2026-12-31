@@ -898,7 +898,7 @@ console.log('\n— The sticker book —');
   const p = ARG.progress;
 
   p.reset();
-  eq('the book has fifty-one stickers', p.count, 51);
+  eq('the book has fifty-two stickers', p.count, 52);
   eq('and starts empty', p.earned(), 0);
   eq('  → with no stars', p.total(), 0);
 
@@ -917,12 +917,12 @@ console.log('\n— The sticker book —');
   eq('the total adds the stars up', p.total(), 4);
 
   const book = p.book();
-  eq('every catalogue sticker is in the book', book.length, 51);
+  eq('every catalogue sticker is in the book', book.length, 52);
   eq('  → each knows its activity', book[0].activity, 'aircond');
   eq('  → and has a label to explain it', typeof book[0].label, 'string');
   const acts = {};
   book.forEach(c => { acts[c.activity] = (acts[c.activity] || 0) + 1; });
-  eq('every activity in the app contributes', Object.keys(acts).length, 46);
+  eq('every activity in the app contributes', Object.keys(acts).length, 47);
   eq('  → the two with missions contribute three each, the laundry two, the rest one',
      acts.aircond === 3 && acts.train === 3 && acts.laundry === 2 &&
      acts.tree === 1 && acts.sandwich === 1 && acts.waterhome === 1 &&
@@ -936,7 +936,7 @@ console.log('\n— The sticker book —');
      acts.biomes === 1 && acts.telegraph === 1 && acts.blood === 1 && acts.flow === 1 &&
      acts.plant === 1 && acts.thunder === 1 && acts.gps === 1 && acts.carwash === 1 &&
      acts.temp === 1 && acts.season === 1 && acts.eclipse === 1 && acts.quake === 1 &&
-     acts.cooler === 1, true);
+     acts.cooler === 1 && acts.brave === 1, true);
 
   /* a corrupt store must not take the home screen down with it */
   const ARG2 = load('shared', ['shared/progress.js']);
@@ -1245,6 +1245,65 @@ console.log('\n— Evaporative Air Cooler —');
   sim.tick(3600);
   eq('the timer switches the power off', sim.s.power, false);
   eq('  → and clears the timer', sim.s.timerMin, 0);
+}
+
+console.log('\n— Brave Shot Quest —');
+{
+  const ARG = load('brave', ['brave/js/state.js']);
+  const sim = ARG.sim;
+  sim.reset();
+  sim.press('patient', { dataset: { id: 'bunny' } });
+  eq('choosing a patient sets the plush', sim.s.patient, 'bunny');
+  sim.press('role', { dataset: { id: 'nurse' } });
+  eq('role reverse: child is the nurse', sim.s.role, 'nurse');
+  sim.press('next');
+  eq('start advances to pack the calm kit', sim.s.stage, 'kit');
+
+  sim.press('next');
+  eq('empty kit is gently refused', sim.s.feedback, 'pickTwo');
+  sim.press('coping', { dataset: { id: 'breath' } });
+  sim.press('coping', { dataset: { id: 'count' } });
+  sim.press('coping', { dataset: { id: 'song' } });
+  eq('only two calm cards fit', sim.s.kit.length, 2);
+  sim.press('comfort', { dataset: { id: 'blanket' } });
+  sim.press('next');
+  eq('kit advances to check-in', sim.s.stage, 'checkin');
+
+  sim.press('next');
+  eq('feelings check-in requires a feeling card', sim.s.feedback, 'pickFeeling');
+  sim.press('feeling', { dataset: { id: 'worried' } });
+  eq('worried is accepted without judgement', sim.s.feeling, 'worried');
+  sim.press('next');
+  eq('check-in advances to waiting room', sim.s.stage, 'waiting');
+
+  sim.press('next');
+  eq('waiting room needs a silly card', sim.s.feedback, 'drawFirst');
+  sim.press('silly');
+  eq('drawing a silly card works', !!sim.s.silly, true);
+  sim.press('next');
+  eq('waiting room advances to nurse room', sim.s.stage, 'nurse');
+
+  sim.press('next');
+  eq('nurse room needs cleaning first', sim.s.feedback, 'cleanFirst');
+  sim.press('bandage', { dataset: { id: 'blue' } });
+  eq('bandage waits for the gentle poke', sim.s.feedback, 'pokeFirst');
+  sim.press('calm', { dataset: { id: 'breath' } });
+  eq('trying a calm card earns one token', sim.s.tokens, 1);
+  sim.press('clean');
+  sim.press('poke');
+  eq('gentle poke works only on the plush', sim.s.poke, true);
+  sim.press('bandage', { dataset: { id: 'blue' } });
+  eq('blue bandage chosen', sim.s.bandage, 'blue');
+  sim.press('next');
+  eq('adventure completes at the reward', sim.s.stage, 'reward');
+  eq('  → plan is saved to the device', !!ARG.store.get('arg.bravePlan'), true);
+  sim.press('pause');
+  sim.press('pause');
+  eq('asking for a pause earns exactly one token', sim.s.tokens, 2);
+  eq('  → plan records both calm cards', sim.plan().kit.join(','), 'breath,count');
+  eq('  → plan records the comfort item', sim.plan().comfort, 'blanket');
+  sim.reset();
+  eq('play again resets the adventure', sim.s.stage, 'start');
 }
 
 console.log('\n— Language gate —');

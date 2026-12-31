@@ -110,6 +110,8 @@
       tileQuakeSub: 'Plates, faults, seismic waves and safety',
       tileCoolerTitle: 'Evaporative Air Cooler',
       tileCoolerSub: 'Press the buttons — power, speed, cool, swing, timer, UV, auto and lock',
+      tileBraveTitle: 'Brave Shot Quest',
+      tileBraveSub: 'A calm clinic adventure — no losing, stop any time',
       groupHome: 'Home machines',
       groupKitchen: 'Kitchen',
       groupWater: 'Water systems',
@@ -173,9 +175,10 @@
       stEclipse: 'Follow the Moon through phases and eclipses',
       stQuake: 'Follow stress in the crust to safety',
       stCooler: 'Press the buttons and feel evaporative cooling',
+      stBrave: 'Try your calm plan at the pretend clinic',
       foot: 'Made for curious kids',
       help: '?',
-      helpTitle: 'Forty-six activities',
+      helpTitle: 'Forty-seven activities',
       helpBody: `
         <h3>❄ Play Aircond</h3>
         <ul>
@@ -425,6 +428,8 @@
       tileQuakeSub: '板块、断层、地震波和安全',
       tileCoolerTitle: '冷风机',
       tileCoolerSub: '按下按钮——电源、风速、制冷、摆风、定时、UV、自动和童锁',
+      tileBraveTitle: '勇敢的一针',
+      tileBraveSub: '平静的诊所小冒险——不会输，随时可以停',
       groupHome: '家里的机器',
       groupKitchen: '厨房',
       groupWater: '水系统',
@@ -488,9 +493,10 @@
       stEclipse: '跟着月球走过月相和两种食',
       stQuake: '跟着地壳应力走到安全行动',
       stCooler: '按下按键，感受水蒸发降温',
+      stBrave: '在假诊所里试试你的冷静计划',
       foot: '给充满好奇心的小朋友',
       help: '?',
-      helpTitle: '四十六个小游戏',
+      helpTitle: '四十七个小游戏',
       helpBody: `
         <h3>❄ 玩空调</h3>
         <ul>
@@ -689,7 +695,8 @@
     season: { icon: '🌍', tint: '#8fd0ff' },
     eclipse: { icon: '🌘', tint: '#ffd166' },
     quake: { icon: '🌐', tint: '#ff9a5a' },
-    cooler: { icon: '❄️', tint: '#8fd0ff' }
+    cooler: { icon: '❄️', tint: '#8fd0ff' },
+    brave: { icon: '🎈', tint: '#c8a8ff' }
   };
 
   /* level 1 → one card per group; level 2 → that group's tiles.

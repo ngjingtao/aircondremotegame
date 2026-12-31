@@ -115,6 +115,7 @@
 .tile-eclipse .tile-art{background:linear-gradient(160deg,#101828,#060a12);}
 .tile-quake .tile-art{background:linear-gradient(160deg,#1a2028,#0b1016);}
 .tile-cooler .tile-art{background:linear-gradient(160deg,#14324a,#0a1a2a);}
+.tile-brave .tile-art{background:linear-gradient(160deg,#2a2040,#141024);}
 .tile-img{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;border-radius:inherit;display:block;

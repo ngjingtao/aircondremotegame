@@ -380,7 +380,8 @@ const PAGES = [
   { dir: 'season', name: 'Day, Night & Seasons', loop: false },
   { dir: 'eclipse', name: 'Eclipses & Moon Phases', loop: false },
   { dir: 'quake', name: 'Earthquakes', loop: false },
-  { dir: 'cooler', name: 'Evaporative Air Cooler' }
+  { dir: 'cooler', name: 'Evaporative Air Cooler' },
+  { dir: 'brave', name: 'Brave Shot Quest', loop: false }
 ];
 
 console.log('\n— Every page boots —');
@@ -985,26 +986,26 @@ console.log('\n— Home tiles —');
   const html = fs.readFileSync(path.join(WWW, 'index.html'), 'utf8');
 
   const tiles = html.match(/class="tile tile-[a-z]+(?: [^"]*)?"/g) || [];
-  eq('the home screen has forty-six tiles', tiles.length, 46);
+  eq('the home screen has forty-seven tiles', tiles.length, 47);
 
   /* level-1 groups make the larger collection navigable */
   const groupBlocks = html.match(/<section class="group"[\s\S]*?<\/section>/g) || [];
   eq('the home screen has seven groups', groupBlocks.length, 7);
   const groupCounts = groupBlocks.map(b => (b.match(/class="tile tile-/g) || []).length);
-  eq('  → grouped 4 / 4 / 3 / 9 / 9 / 6 / 11', groupCounts.join(','), '4,4,3,9,9,6,11');
+  eq('  → grouped 4 / 4 / 3 / 9 / 10 / 6 / 11', groupCounts.join(','), '4,4,3,9,10,6,11');
   const groupKeys = groupBlocks.map(b => (b.match(/data-group="([^"]+)"/) || [])[1]);
   eq('  → home, kitchen, water, nature, body, science, machines',
      groupKeys.join(','), 'home,kitchen,water,nature,body,science,machines');
   eq('  → every group has a heading', (html.match(/class="group-title"/g) || []).length, 7);
 
   const svgs = html.match(/class="tile-svg"[^>]*viewBox="([^"]+)"/g) || [];
-  eq('every tile is an illustration, not a stack of spans', svgs.length, 46);
+  eq('every tile is an illustration, not a stack of spans', svgs.length, 47);
   eq('  → all on one 96×96 canvas', svgs.every(s => /viewBox="0 0 96 96"/.test(s)), true);
 
   /* three depth layers — the parallax and the idle drift both count on them */
   const layer = n => (html.match(new RegExp('class="tl ' + n + '"', 'g')) || []).length;
   eq('every scene has a back, mid and front layer',
-     layer('back') === 46 && layer('mid') === 46 && layer('front') === 46, true);
+     layer('back') === 47 && layer('mid') === 47 && layer('front') === 47, true);
 
   /* the tile illustrations use one shared palette. Every paint a shape asks for
      has to exist, or the shape silently renders black — and a paint nobody uses
@@ -1061,7 +1062,7 @@ console.log('\n— The two-level menu —');
     speaker: 'machines', computer: 'machines', power: 'machines', safety: 'machines',
     motor: 'machines', camera: 'machines', testpanel: 'machines', kitlab: 'machines',
     ear: 'body', eye: 'body', rainbow: 'science', baggage: 'body', restaurant: 'kitchen',
-    teeth: 'body', biomes: 'nature', telegraph: 'machines', blood: 'body', flow: 'body', plant: 'nature', thunder: 'nature', gps: 'machines', carwash: 'machines', temp: 'science', season: 'nature', eclipse: 'nature', quake: 'nature', cooler: 'home'
+    teeth: 'body', biomes: 'nature', telegraph: 'machines', blood: 'body', flow: 'body', plant: 'nature', thunder: 'nature', gps: 'machines', carwash: 'machines', temp: 'science', season: 'nature', eclipse: 'nature', quake: 'nature', cooler: 'home', brave: 'body'
   };
   const wrong = Object.keys(topicOf).filter(function (dir) {
     const page = fs.readFileSync(path.join(WWW, dir, 'index.html'), 'utf8');
@@ -1105,7 +1106,7 @@ console.log('\n— Phone and iPad layouts —');
   const panelPages = ['aircond', 'aircare', 'breath', 'cycle', 'engine', 'food', 'hood',
     'indah', 'laundry', 'sandwich', 'toilet', 'tree', 'waterhome', 'weather',
     'electric', 'magnet', 'light', 'sunbear', 'speaker', 'computer', 'power', 'safety',
-    'motor', 'camera', 'testpanel', 'kitlab', 'ear', 'eye', 'rainbow', 'baggage', 'restaurant', 'teeth', 'biomes', 'telegraph', 'blood', 'flow', 'plant', 'thunder', 'gps', 'carwash', 'temp', 'season', 'eclipse', 'quake', 'cooler'];
+    'motor', 'camera', 'testpanel', 'kitlab', 'ear', 'eye', 'rainbow', 'baggage', 'restaurant', 'teeth', 'biomes', 'telegraph', 'blood', 'flow', 'plant', 'thunder', 'gps', 'carwash', 'temp', 'season', 'eclipse', 'quake', 'cooler', 'brave'];
   const missing = panelPages.filter(p => {
     const js = fs.readFileSync(path.join(WWW, p, 'js', 'main.js'), 'utf8');
     return !/ARG\.shell\.isStacked\(\)/.test(js) || !/ARG\.shell\.stackPanel\(/.test(js);
@@ -1183,7 +1184,7 @@ console.log('\n— Sticker book on the home screen —');
 
   const p = boot('.');
   if (p.bootError) bad('home — boots', p.bootError);
-  else eq('the book draws itself on boot', p.document.getElementById('book-count').textContent, '0 / 51');
+  else eq('the book draws itself on boot', p.document.getElementById('book-count').textContent, '0 / 52');
 }
 
 /* ─────────── the science lab: steps, words and reading ─────────── */
@@ -1499,6 +1500,20 @@ console.log('\n— 3D depth layer —');
   const js = fs.readFileSync(path.join(WWW, 'shared', 'depth.js'), 'utf8');
   eq('  → perspective tile tilt, floor grid and stage lighting exist',
      /perspective\(/.test(css) && /--rx/.test(css) && /rotateX/.test(css) && /--sx/.test(js), true);
+}
+
+/* ─────────── Brave Shot Quest safety & design ─────────── */
+console.log('\n— Brave Shot Quest —');
+{
+  const h = fs.readFileSync(path.join(WWW, 'brave', 'index.html'), 'utf8');
+  const js = fs.readFileSync(path.join(WWW, 'brave', 'js', 'i18n.js'), 'utf8');
+  const st = fs.readFileSync(path.join(WWW, 'brave', 'js', 'state.js'), 'utf8');
+  eq('clinic adventure has pause, guide and a no-failure rule',
+     /btn-pause/.test(h) && /help-overlay/.test(h) && /pause-overlay/.test(h) && /Crying is okay/.test(js), true);
+  eq('  → it never promises “won’t hurt”, and tokens come from calm cards/pause',
+     !/Shots (won’t|won't) hurt/i.test(js) && /S\.tokens\+\+/.test(st) && /askPause/.test(st), true);
+  eq('  → no needle imagery: gentle poke sticker and bandage only',
+     /pokeDone/.test(st) && /br-bandage/.test(h) && !/syringe/i.test(h), true);
 }
 
 /* ─────────── report ─────────── */

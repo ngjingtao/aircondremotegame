@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-47-2';
+const CACHE = 'play-learn-48-1';
 
 const ASSETS = [
   './',
@@ -416,7 +416,15 @@ const ASSETS = [
   'cooler/js/state.js',
   'cooler/js/scene.js',
   'cooler/js/panel.js',
-  'cooler/js/main.js'
+  'cooler/js/main.js',
+
+  'brave/index.html',
+  'brave/brave.css',
+  'brave/js/i18n.js',
+  'brave/js/state.js',
+  'brave/js/scene.js',
+  'brave/js/panel.js',
+  'brave/js/main.js'
 ];
 
 self.addEventListener('install', event => {

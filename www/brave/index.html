@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="../shared/config.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script src="../shared/prepaint.js"></script>
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="勇敢的一针：和孩子一起玩的诊所假装游戏，练习感觉表达、冷静卡、暂停和真诊所计划，不承诺打针不痛。" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="勇敢的一针" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png" />
+<link rel="apple-touch-icon" sizes="167x167" href="../icons/icon-167.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="../icons/icon-152.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="../icons/icon-120.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png" />
+<title>勇敢的一针 · 边玩边学</title>
+<link rel="stylesheet" href="../shared/ui.css" />
+<link rel="stylesheet" href="brave.css" />
+<link rel="stylesheet" href="../shared/depth.css" />
+</head>
+<body data-page="brave">
+<script src="../shared/telemetry.js"></script>
+<script src="../shared/modules.js"></script>
+
+<div id="app">
+  <header id="topbar">
+    <a class="tb-btn home" href="../index.html#body" title="Back to menu">‹ <span data-i18n="menu">Menu</span></a>
+    <div class="tb-brand"><span class="tb-logo">🎈</span><span class="tb-title" data-i18n="title">Brave Shot Quest</span></div>
+    <div class="tb-hud">
+      <div class="hud-chip"><span class="hud-label" data-i18n="tokens">Bravery tokens</span><b id="hud-tokens">0</b></div>
+      <div class="hud-chip hud-score"><span class="hud-label" id="hud-stage-label" data-i18n="stageStart">Choose patient</span><b id="hud-step">1 / 6</b></div>
+    </div>
+    <div class="tb-buttons">
+      <button class="tb-btn" id="btn-panel" title="Hide controls">◧</button>
+      <button class="tb-btn" id="btn-voice" title="Voice">🗣️</button>
+      <button class="tb-btn" id="btn-lang">EN</button>
+      <button class="tb-btn" id="btn-sound">🔊</button>
+      <button class="tb-btn tb-pause" id="btn-pause" title="Pause" aria-label="Pause">⏸</button>
+      <button class="tb-btn" id="btn-help" title="Grown-up guide" aria-label="Grown-up guide">?</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="ctl-panel">
+      <div id="ctl-scaler"><div class="ctl br-ctl" id="ctl">
+        <div class="br-stage" id="br-stage"></div>
+        <div class="br-feedback" id="br-feedback" role="status" aria-live="polite"></div>
+        <div class="br-footer">
+          <button class="br-guide-btn" id="btn-guide" type="button">
+            <span>👪</span><span data-i18n="guideButton">Grown-up guide</span>
+          </button>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="scene">
+      <div class="scene-top">
+        <span class="scene-lead" data-i18n="lead">Clinic adventure</span>
+        <span class="scene-status" id="scene-status" data-i18n="stageStart">Choose patient</span>
+      </div>
+      <div class="art-wrap">
+        <svg id="art" viewBox="0 0 340 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dff2f6"/><stop offset="100%" stop-color="#a8cfd8"/>
+            </linearGradient>
+            <linearGradient id="brFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8fb8c2"/><stop offset="100%" stop-color="#4f7d89"/>
+            </linearGradient>
+            <linearGradient id="brBed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cfe0e6"/>
+            </linearGradient>
+            <radialGradient id="brGlow">
+              <stop offset="0%" stop-color="rgba(255,209,102,.55)"/><stop offset="100%" stop-color="rgba(255,209,102,0)"/>
+            </radialGradient>
+            <radialGradient id="brSoft">
+              <stop offset="0%" stop-color="rgba(255,255,255,.7)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+            <filter id="brShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#16323a" flood-opacity=".32"/>
+            </filter>
+          </defs>
+
+          <rect width="340" height="520" fill="url(#brWall)"/>
+          <rect y="392" width="340" height="128" fill="url(#brFloor)"/>
+          <path d="M0 392 H340" stroke="#6f9aa4" stroke-width="2"/>
+          <circle cx="170" cy="90" r="120" fill="url(#brSoft)" opacity=".7"/>
+
+          <!-- clinic map stations -->
+          <path d="M46 148 C96 176 96 206 128 222 C166 242 170 286 206 310 C236 330 250 360 282 382"
+                fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 9"/>
+          <g class="br-station st-start" data-node="start">
+            <circle cx="44" cy="142" r="27" fill="#fffaf0" stroke="#8fb8c2" stroke-width="2"/>
+            <text x="44" y="150" text-anchor="middle" font-size="24" font-family="system-ui">🏥</text>
+            <text x="44" y="182" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2d5661" font-family="system-ui">CHECK-IN</text>
+          </g>
+          <g class="br-station st-kit" data-node="kit">
+            <circle cx="92" cy="196" r="23" fill="#fffaf0" stroke="#8fb8c2" stroke-width="2"/>
+            <text x="92" y="204" text-anchor="middle" font-size="21" font-family="system-ui">🎒</text>
+            <text x="92" y="226" text-anchor="middle" font-size="6.5" font-weight="800" fill="#2d5661" font-family="system-ui">CALM KIT</text>
+          </g>
+          <g class="br-station st-checkin" data-node="checkin">
+            <circle cx="132" cy="236" r="23" fill="#fffaf0" stroke="#8fb8c2" stroke-width="2"/>
+            <text x="132" y="243" text-anchor="middle" font-size="20" font-family="system-ui">🙂</text>
+            <text x="132" y="266" text-anchor="middle" font-size="6.5" font-weight="800" fill="#2d5661" font-family="system-ui">FEELINGS</text>
+          </g>
+          <g class="br-station st-waiting" data-node="waiting">
+            <circle cx="196" cy="300" r="23" fill="#fffaf0" stroke="#8fb8c2" stroke-width="2"/>
+            <text x="196" y="307" text-anchor="middle" font-size="20" font-family="system-ui">🪑</text>
+            <text x="196" y="330" text-anchor="middle" font-size="6.5" font-weight="800" fill="#2d5661" font-family="system-ui">WAITING</text>
+          </g>
+          <g class="br-station st-nurse" data-node="nurse">
+            <circle cx="252" cy="370" r="23" fill="#fffaf0" stroke="#8fb8c2" stroke-width="2"/>
+            <text x="252" y="378" text-anchor="middle" font-size="20" font-family="system-ui">🩹</text>
+            <text x="252" y="400" text-anchor="middle" font-size="6.5" font-weight="800" fill="#2d5661" font-family="system-ui">NURSE</text>
+          </g>
+          <g class="br-station st-reward" data-node="reward">
+            <circle cx="300" cy="452" r="20" fill="#fffaf0" stroke="#e0b04a" stroke-width="2"/>
+            <text x="300" y="459" text-anchor="middle" font-size="18" font-family="system-ui">🏅</text>
+            <text x="300" y="480" text-anchor="middle" font-size="6" font-weight="800" fill="#7a5a12" font-family="system-ui">REWARD</text>
+          </g>
+
+          <!-- plush patient on a soft bed -->
+          <g filter="url(#brShadow)">
+            <rect x="54" y="328" width="232" height="58" rx="22" fill="url(#brBed)" stroke="#8fb8c2" stroke-width="2"/>
+            <rect x="48" y="372" width="244" height="16" rx="8" fill="#7fb0ba"/>
+          </g>
+          <text id="br-patient-emoji" x="170" y="310" text-anchor="middle" font-size="86" font-family="system-ui">🧸</text>
+          <text id="br-patient-name" x="170" y="352" text-anchor="middle" font-size="13" font-weight="900" fill="#2d5661" font-family="system-ui">Fluffy</text>
+          <text x="170" y="414" text-anchor="middle" font-size="7.5" fill="#3f6a75" font-family="system-ui">PLUSH PATIENT · PRETEND ONLY</text>
+
+          <!-- bandage after gentle poke -->
+          <g id="br-bandage-g">
+            <rect id="br-bandage" x="205" y="346" width="28" height="11" rx="5" fill="#5fb6ef" stroke="#2f7fa8" stroke-width="1.4" transform="rotate(-18 219 351)"/>
+            <rect x="215" y="344" width="8" height="15" rx="2" fill="#dff6ff" opacity=".85" transform="rotate(-18 219 351)"/>
+          </g>
+          <g id="br-poke-sticker">
+            <circle cx="242" cy="310" r="14" fill="#ffd166" stroke="#b8862b" stroke-width="2"/>
+            <text x="242" y="315" text-anchor="middle" font-size="14" font-family="system-ui">⭐</text>
+          </g>
+
+          <!-- stage props -->
+          <g id="br-props">
+            <!-- kit -->
+            <g class="br-prop p-kit">
+              <rect x="24" y="430" width="62" height="46" rx="10" fill="#5fb6ef" stroke="#2f7fa8" stroke-width="2"/>
+              <path d="M42 430 v-10 h26 v10" fill="none" stroke="#2f7fa8" stroke-width="4"/>
+              <rect x="42" y="446" width="26" height="18" rx="4" fill="#fffaf0"/>
+              <text x="55" y="460" text-anchor="middle" font-size="12" font-family="system-ui">🃏</text>
+            </g>
+            <!-- waiting -->
+            <g class="br-prop p-waiting">
+              <rect x="98" y="438" width="58" height="10" rx="4" fill="#c05a3a"/>
+              <rect x="104" y="448" width="6" height="24" fill="#8a3a22"/>
+              <rect x="144" y="448" width="6" height="24" fill="#8a3a22"/>
+              <rect x="166" y="430" width="44" height="30" rx="5" fill="#fffaf0" stroke="#8fb8c2" stroke-width="1.4" transform="rotate(6 188 445)"/>
+              <text x="188" y="450" text-anchor="middle" font-size="12" font-family="system-ui">🤪</text>
+            </g>
+            <!-- nurse -->
+            <g class="br-prop p-nurse">
+              <rect x="92" y="424" width="156" height="16" rx="6" fill="#e8f4f8" stroke="#8fb8c2" stroke-width="1.6"/>
+              <text x="170" y="454" text-anchor="middle" font-size="8" fill="#2d5661" font-family="system-ui">GENTLE POKE STICKER · ONLY ON PLUSH</text>
+            </g>
+            <!-- check-in feeling card -->
+            <g class="br-prop p-checkin">
+              <rect x="232" y="188" width="72" height="46" rx="9" fill="#fffaf0" stroke="#8fb8c2" stroke-width="1.6" transform="rotate(6 268 211)"/>
+              <text x="268" y="218" text-anchor="middle" font-size="19" font-family="system-ui" transform="rotate(6 268 211)">🙂</text>
+              <text x="268" y="252" text-anchor="middle" font-size="6.5" fill="#2d5661" font-family="system-ui">HOW I FEEL</text>
+            </g>
+            <!-- reward -->
+            <g class="br-prop p-reward">
+              <circle cx="170" cy="452" r="34" fill="url(#brGlow)"/>
+              <text x="170" y="464" text-anchor="middle" font-size="34" font-family="system-ui">🏅</text>
+            </g>
+          </g>
+
+          <!-- start prompt -->
+          <g class="br-prop p-start">
+            <text x="170" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#2d5661" font-family="system-ui">A CALM, COOPERATIVE ADVENTURE</text>
+            <text x="170" y="136" text-anchor="middle" font-size="8" fill="#3f6a75" font-family="system-ui">No losing · Stop any time · Pretend only</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- pause overlay -->
+  <div id="pause-overlay" class="overlay" hidden>
+    <div class="overlay-card pause-card">
+      <h2 data-i18n="pauseTitle">Pause</h2>
+      <div class="pause-circle"><span></span></div>
+      <p class="pause-breathe" data-i18n="breathe">Breathe in… breathe out…</p>
+      <p id="pause-body" data-i18n="pauseBody">You can stop or take a breath. Nothing here is a race.</p>
+      <div class="pause-actions">
+        <button class="pause-continue" id="pause-continue" type="button" data-i18n="continue">Continue</button>
+        <button class="pause-stop" id="pause-stop" type="button" data-i18n="stopForNow">Stop for now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- grown-up guide -->
+  <div id="help-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="help-title" data-i18n="guideTitle">For the grown-up</h2>
+      <p id="help-sub" data-i18n="guideSub">Brave Shot Quest — how to use it gently</p>
+      <div id="help-body" class="help-body"></div>
+      <button class="overlay-close" id="help-close">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/store.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/progress.js"></script>
+<script src="../shared/delight.js"></script>
+<script src="../shared/depth.js"></script>
+<script src="../shared/voice.js"></script>
+<script src="../shared/a11y.js"></script>
+<script src="../shared/audio.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/state.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/main.js"></script>
+<script src="../pwa.js"></script>
+</body>
+</html>

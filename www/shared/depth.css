@@ -95,3 +95,10 @@
   #scene,#scene::before,.art-wrap::after{transition:none !important}
   .tile{transform:none !important}
 }
+
+/* calm clinic stage keeps its daylight palette */
+body[data-page="brave"] #scene{background:radial-gradient(60% 50% at var(--sx,50%) var(--sy,38%), rgba(255,255,255,.55), transparent 70%), linear-gradient(180deg,#dff2f6,#9fcbd5) !important;}
+body[data-page="brave"] #scene::before{background:radial-gradient(60% 45% at var(--sx,50%) var(--sy,34%), rgba(255,255,255,.4), transparent 70%), linear-gradient(180deg,transparent 65%,rgba(45,86,97,.18));}
+body[data-page="brave"] #scene::after{opacity:.22;}
+body[data-page="brave"] .scene-top{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.18));border-bottom:1px solid rgba(45,86,97,.16);}
+body[data-page="brave"] .art-wrap svg{filter:drop-shadow(0 12px 16px rgba(26,62,74,.28));}

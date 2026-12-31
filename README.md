@@ -2,7 +2,7 @@
 
 [![Build Android APK](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml/badge.svg)](https://github.com/ngjingtao/aircondremotegame/actions/workflows/android.yml)
 
-One little app, **forty-six** activities for a curious kid. The home screen shows forty-six picture
+One little app, **forty-seven** activities for a curious kid. The home screen shows forty-seven picture
 tiles — tap one and you're in.
 
 ```
@@ -61,20 +61,20 @@ tiles — tap one and you're in.
 > cards; tap one to get here.
 
 Everything is hand-drawn in **CSS + inline SVG** — no images, no sprite sheets, no build step.
-All forty-six activities speak **English and 中文**, work offline, and are installable as an app.
+All forty-seven activities speak **English and 中文**, work offline, and are installable as an app.
 
-The forty-six tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
+The forty-seven tiles are SVG scenes rather than icons: each shows a *moment* from its activity,
 painted from one shared palette and split into three depth layers that drift gently and pull
 apart on hover. They are the only place the character guidelines in
 [`docs/character-bible.md`](docs/character-bible.md) are applied so far.
 
-The activities are grouped under seven topics: **Home machines** (3), **Kitchen** (3),
-**Water systems** (3), **Nature & weather** (3), **Body & transport** (3), **Science lab** (4)
-and **Electricity & machines** (4).
+The activities are grouped under seven topics: **Home machines** (4), **Kitchen** (4),
+**Water systems** (3), **Nature & weather** (9), **Body & transport** (10), **Science lab** (6)
+and **Electricity & machines** (11).
 
 ### The two-level menu
 
-With forty-six activities, the home is a **two-level menu** rather than one long scroll:
+With forty-seven activities, the home is a **two-level menu** rather than one long scroll:
 
 1. **Topics** — seven cards, each with its icon, name, a one-line description and the number of
    activities. The newest group spans the full row, so the odd count stays tidy.
@@ -128,8 +128,8 @@ The shared rules live in `www/shared/ui.css` (phone sheet, fitted card and top b
 
 ### The sticker book
 
-Under the tiles is the one thing that ties the forty-six activities together: a collection that
-every activity writes to. Fifty-one stickers, earned by doing the thing the activity is about —
+Under the tiles is the one thing that ties the forty-seven activities together: a collection that
+every activity writes to. Fifty-two stickers, earned by doing the thing the activity is about —
 `shared/progress.js` holds the catalogue and the storage, and each activity awards its own from
 its render loop.
 
@@ -181,6 +181,7 @@ its render loop.
 | 🌘 Eclipses & Moon Phases | 1 | follow the Moon through phases and eclipses |
 | 🌐 Earthquakes | 1 | follow stress in the crust to safety |
 | ❄️ Evaporative Air Cooler | 1 | press the buttons and cool with water evaporation |
+| 🎈 Brave Shot Quest | 1 | try your calm plan at the pretend clinic |
 
 An earned sticker takes its activity's accent colour and shows the stars; the rest sit dimmed
 behind a dashed outline, so there is always something obviously missing. Awards only ever go
@@ -1736,6 +1737,10 @@ www/                          ← the whole app (no build step)
 │  ├─ index.html
 │  ├─ cooler.css                        display, keypad, cutaway, water tank, fan, louvres
 │  └─ js/ i18n.js · state.js · scene.js · panel.js · main.js
+├─ brave/                               ── activity 47 ──
+│  ├─ index.html
+│  ├─ brave.css                         calm clinic map, cards, bandage, pause breathing
+│  └─ js/ i18n.js · state.js · scene.js · panel.js · main.js
 ├─ _devicelab.html                      dev-only: phone & iPad previews
 docs/character-bible.md                 the character, the palettes and the house style
 docs/art/                               illustration handoff: brief, prompts, integration
@@ -1747,9 +1752,9 @@ server.js                               static server + /tts neural voice ($PORT
 render.yaml                             Render blueprint (build + start commands)
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
-test/sim.test.js                        414 assertions over the forty-six activities
+test/sim.test.js                        437 assertions over the forty-seven activities
 test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     646 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     652 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -2062,6 +2067,38 @@ is **not** an air conditioner (no compressor or refrigerant).
 
 ---
 
+## 47 · 🎈 Brave Shot Quest — Clinic Adventure
+
+A cooperative **pretend-play** game for a child who feels worried about injections. It is
+not about teaching injection technique and never promises that shots won’t hurt.
+
+- **Clinic map:** Check-in → Waiting Room → Nurse Room → Brave Reward; a plush patient
+  (Fluffy / Bunny / Bear) can be the patient, and the child can choose to be the helper or the nurse.
+- **Calm kit:** choose 2 coping cards (slow breaths, squeeze plush, count 1–5, I-spy, silly song,
+  look away, hold a hand) and 1 comfort item.
+- **Check-in:** choose any feeling card; every feeling is accepted and the parent script
+  acknowledges it.
+- **Waiting room:** draw a silly distraction card (find blue, animal sound, count chairs,
+  funny face, I-spy, silly walk).
+- **Nurse room:** clean → try a calm card → gentle poke sticker on the plush → choose a
+  bandage colour → done. There is **no needle imagery** and no pretend poke on a person;
+  the only poke is a round sticker pressed on the plush/toy.
+- **Pause card** is always in the top bar; it opens a breathing circle and lets the child
+  continue or stop. Asking for a pause earns a bravery token.
+- **Bravery tokens** are awarded for trying a calm card or asking for a pause — never for
+  “not crying”.
+- **Reward & plan:** a badge, debrief prompts (“What helped? What will you choose at the real
+  clinic?”) and a saved real-visit plan card (patient, 2 calm cards, comfort item, bandage colour).
+- **Grown-up guide:** clear before-you-play notes (tell the child honestly, practice 1–2 days
+  before, no real needles, never trick or surprise him, stop if distressed), parent scripts,
+  safety rules and variations (role reversal, waiting-room-only, light education cards).
+
+The parent guide explicitly says: shots can feel like a quick pinch; crying is okay; brave
+means trying the calm plan, not being silent; do not promise “it won’t hurt” or hide the needle.
+The adventure is saved as a sticker (`brave`) and is fully bilingual.
+
+---
+
 ## Admin dashboard & play-time analytics
 
 Open **https://jk-play-n-learn.onrender.com/admin/**.
@@ -2070,7 +2107,7 @@ Open **https://jk-play-n-learn.onrender.com/admin/**.
   `play-learn-admin` — change it in production.
 - The dashboard shows **activity**, **sub-section**, **label**, **plays**, **total time**,
   **average** and **last played**.
-- **Games & activities** lists all 46 activity modules with an **ON/OFF** button per game.
+- **Games & activities** lists all 47 activity modules with an **ON/OFF** button per game.
   Turning a game OFF hides its tile from the home menu and blocks direct visits with a
   “This activity is turned off” screen. Turn it back ON to restore it.
 - The **Disable tracking** button turns *analytics collection* off globally; while off, browsers stop
@@ -2125,7 +2162,7 @@ call a scene, so a `render()` that throws still passes every one of them while t
 completely dead. It happened: the train's scene referenced an undefined `clamp`, which threw on
 every frame — and because `main.js` calls `render()` *before* it schedules
 `requestAnimationFrame`, the throw killed the animation loop at boot. Pressing the throttle did
-nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty-six
+nothing at all, yet all 56 simulation assertions passed. So this test boots each of the forty-seven
 pages for real — reading the exact `<script>` list out of its own HTML and loading it in order
 into a small fake DOM — then drives the `requestAnimationFrame` loop for ~3 seconds of frames and
 fails on any throw, on boot or on any later frame. The train is checked as behaviour too: apply
