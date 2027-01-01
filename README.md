@@ -1771,7 +1771,7 @@ scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        437 assertions over the forty-seven activities
 test/voice.test.js                       54 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges, replay and guide reading
 test/playkit.test.js                     16 assertions: real Play-button presses, spoken feedback, theory reading and rewards
-test/render.test.js                     655 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/render.test.js                     657 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)

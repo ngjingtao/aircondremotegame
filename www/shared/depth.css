@@ -27,7 +27,8 @@
   -webkit-mask-image:linear-gradient(transparent,#000 45%,transparent);
   mask-image:linear-gradient(transparent,#000 45%,transparent);
 }
-#scene > *{position:relative;z-index:1}
+/* Never position every scene child here. Train, in particular, owns the
+   absolute geometry and z-index of its track, scenery, train and foreground. */
 .art-wrap::after{
   content:"";position:absolute;left:16%;right:16%;bottom:5%;height:9%;z-index:0;pointer-events:none;
   border-radius:50%;
@@ -95,6 +96,10 @@
   #scene,#scene::before,.art-wrap::after{transition:none !important}
   .tile{transform:none !important}
 }
+
+/* the train already has a complete landscape; no generic floor grid over it */
+body[data-page="train"] #scene::before,
+body[data-page="train"] #scene::after{display:none;}
 
 /* calm clinic stage keeps its daylight palette */
 body[data-page="brave"] #scene{background:radial-gradient(60% 50% at var(--sx,50%) var(--sy,38%), rgba(255,255,255,.55), transparent 70%), linear-gradient(180deg,#dff2f6,#9fcbd5) !important;}

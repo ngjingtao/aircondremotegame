@@ -1530,6 +1530,17 @@ console.log('\n— Child feedback and reading —');
      /btn-read-guide/.test(voice) && /tts-replay/.test(voice) && /replayCaption/.test(voice), true);
 }
 
+/* ─────────── Train scene geometry ─────────── */
+console.log('\n— Train scene geometry —');
+{
+  const depth = fs.readFileSync(path.join(WWW, 'shared', 'depth.css'), 'utf8');
+  const trainCss = fs.readFileSync(path.join(WWW, 'train', 'train.css'), 'utf8');
+  eq('shared 3D styling never overrides custom scene-child positioning',
+     !/#scene\s*>\s*\*/.test(depth), true);
+  eq('the train keeps its absolute position and own z-index',
+     /\.train\{[^}]*position:absolute[^}]*z-index:8/.test(trainCss.replace(/\s+/g, ' ')), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');

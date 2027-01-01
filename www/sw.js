@@ -6,7 +6,7 @@
    Bump CACHE when you ship a change.
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE = 'play-learn-48-2';
+const CACHE = 'play-learn-48-3';
 
 const ASSETS = [
   './',
