@@ -38,17 +38,36 @@ function eq(label, actual, want) {
 
 function makeButton() {
   const classes = new Set();
+  const listeners = {};
   return {
     hidden: false,
     textContent: '',
     title: '',
+    children: [],
+    parentNode: null,
+    isConnected: true,
+    style: {},
     classList: {
       add: c => classes.add(c),
       remove: c => classes.delete(c),
       toggle: (c, on) => { if (on === undefined) { classes.has(c) ? classes.delete(c) : classes.add(c); } else if (on) classes.add(c); else classes.delete(c); },
       contains: c => classes.has(c)
     },
-    addEventListener() {}
+    setAttribute(k, v) { this['attr-' + k] = String(v); },
+    getAttribute(k) { return this['attr-' + k] || null; },
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
+    removeEventListener(type, fn) {
+      const list = listeners[type] || [];
+      const i = list.indexOf(fn); if (i >= 0) list.splice(i, 1);
+    },
+    dispatch(type) {
+      const ev = { preventDefault() {}, stopPropagation() {} };
+      (listeners[type] || []).forEach(fn => fn(ev));
+    },
+    appendChild(c) { c.parentNode = this; this.children.push(c); return c; },
+    insertBefore(c) { c.parentNode = this; this.children.unshift(c); return c; },
+    querySelector() { return null; },
+    focus() {}
   };
 }
 
@@ -113,11 +132,27 @@ function load(opts) {
   const document = {
     addEventListener() {},
     removeEventListener() {},
-    getElementById: id => (opts.buttons ? getEl(id) : null),
+    getElementById: id => (opts.buttons ? (els[id] || null) : null),
     querySelectorAll: () => [],
+    querySelector() { return null; },
+    createElement: () => makeButton(),
     documentElement: { lang: 'zh-CN', classList: { add() {}, remove() {}, toggle() {} } },
     hidden: false
   };
+  if (opts.buttons) getEl('btn-voice');
+  if (opts.caption) {
+    const body = makeButton();
+    body.id = 'body';
+    const append = body.appendChild;
+    body.appendChild = c => { const out = append.call(body, c); if (c.id) els[c.id] = c; return out; };
+    const insert = body.insertBefore;
+    body.insertBefore = c => { const out = insert.call(body, c); if (c.id) els[c.id] = c; return out; };
+    document.body = body;
+    const helpBody = getEl('help-body');
+    helpBody.textContent = 'Why it works. A short theory guide.';
+    body.appendChild(helpBody);
+    getEl('help-close');
+  }
 
   const sandbox = {
     console, Math, Date, JSON, Number, String, Array, Object, Boolean, RegExp,
@@ -293,6 +328,37 @@ console.log('\n— Voice: a new sentence owns the card —');
   v.speakIn(second, '第二句');
   old.onend();
   eq('a stale end leaves the new sentence alone', second.innerHTML, '第二句');
+}
+
+console.log('\n— Voice: replay and the theory-guide reader —');
+{
+  const p = load({ buttons: true, caption: true });
+  const v = p.ARG.voice;
+  v.speak('你好世界');
+  v.stop();
+  const caption = p.els['tts-caption'];
+  ok('the read-along caption is created with controls', !!caption && caption.children.length === 2);
+  eq('the last sentence stays available after stopping', caption.hidden, false);
+  const actions = caption.children[1];
+  actions.children[0].dispatch('pointerdown');
+  eq('Replay speaks the last sentence again', p.calls.native.length, 2);
+  eq('  → with the same text', p.calls.native[1].text, '你好世界');
+  actions.children[1].dispatch('pointerdown');
+  eq('Stop closes the caption', caption.hidden, true);
+}
+{
+  const p = load({ buttons: true, caption: true });
+  const v = p.ARG.voice;
+  p.ARG.i18n.lang = 'en';
+  v.setLang('en');
+  v.attach('btn-voice');
+  const guide = p.els['btn-read-guide'];
+  ok('the theory guide gets a visible Read guide button', !!guide && /Read guide/.test(guide.textContent));
+  guide.dispatch('click');
+  ok('  → and it reads the theory aloud', p.calls.native.some(c => /short theory guide/.test(c.text)));
+  eq('  → the same button now offers Stop', /Stop reading/.test(guide.textContent), true);
+  guide.dispatch('click');
+  eq('  → pressing Stop ends the narration', v.speaking, false);
 }
 
 (async () => {

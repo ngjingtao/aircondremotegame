@@ -45,6 +45,15 @@ ARG.voice = (function () {
   let cloudGesture = null;
   let cloudResume = null;
 
+  /* These are declared before refreshVoices(): the first voice refresh calls
+     notify(), which also paints the caption controls. */
+  let captionEl = null;
+  let captionText = null;
+  let captionReplay = null;
+  let captionStop = null;
+  let captionHideTimer = 0;
+  let lastSpeech = null;
+
   function native() {
     try { return window.AndroidTts || null; } catch (e) { return null; }
   }
@@ -177,8 +186,6 @@ ARG.voice = (function () {
   let speakingEl = null;
   let wordMarks = null;
   let outlineEl = null;
-  let captionEl = null;
-  let captionText = null;
   let lastSpokeAt = 0;
 
   /* ─────────── the read-along caption ───────────
@@ -192,25 +199,81 @@ ARG.voice = (function () {
     captionEl.id = 'tts-caption';
     captionEl.className = 'tts-caption';
     captionEl.hidden = true;
+    captionEl.setAttribute('role', 'region');
     captionText = document.createElement('span');
     captionText.id = 'tts-caption-text';
     captionEl.appendChild(captionText);
+
+    const actions = document.createElement('span');
+    actions.className = 'tts-caption-actions';
+    captionReplay = document.createElement('button');
+    captionReplay.id = 'tts-replay';
+    captionReplay.type = 'button';
+    captionReplay.className = 'tts-caption-btn replay';
+    captionReplay.addEventListener('pointerdown', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      replayCaption();
+    });
+    captionStop = document.createElement('button');
+    captionStop.id = 'tts-stop';
+    captionStop.type = 'button';
+    captionStop.className = 'tts-caption-btn stop';
+    captionStop.addEventListener('pointerdown', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      stop();
+      hideCaption();
+    });
+    actions.appendChild(captionReplay);
+    actions.appendChild(captionStop);
+    captionEl.appendChild(actions);
     document.body.appendChild(captionEl);
+    paintCaptionState();
     return captionText;
+  }
+
+  function paintCaptionState() {
+    if (!captionReplay || !captionStop) return;
+    const replayText = lang === 'zh' ? '再听一遍' : 'Listen again';
+    const stopText = lang === 'zh' ? '停止朗读' : 'Stop reading';
+    captionReplay.textContent = '🔊 ' + (lang === 'zh' ? '再听' : 'Again');
+    captionReplay.title = replayText;
+    captionReplay.setAttribute('aria-label', replayText);
+    captionReplay.hidden = !!cloudResume;
+    captionStop.textContent = '■';
+    captionStop.title = stopText;
+    captionStop.setAttribute('aria-label', stopText);
+    captionEl.setAttribute('aria-label', lang === 'zh' ? '朗读字幕' : 'Read-aloud caption');
+  }
+
+  function replayCaption() {
+    if (cloudResume) { cloudResume(); return; }
+    if (!lastSpeech || !enabled) return;
+    const previous = lastSpeech;
+    if (previous.el && previous.el.isConnected !== false) speakIn(previous.el, previous.text, previous.opts);
+    else speak(previous.text, previous.opts);
+  }
+
+  function rememberSpeech(el, text, opts) {
+    lastSpeech = { el: el || null, text, opts: opts || null };
   }
 
   function captionOn(text) {
     const el = ensureCaption();
     if (!el) return null;
+    if (captionHideTimer) { clearTimeout(captionHideTimer); captionHideTimer = 0; }
     el.textContent = text;
     if (captionEl) {
       captionEl.hidden = false;
       captionEl.classList.remove('tts-waiting');
     }
+    paintCaptionState();
     return el;
   }
 
   function hideCaption() {
+    if (captionHideTimer) { clearTimeout(captionHideTimer); captionHideTimer = 0; }
     if (!captionEl) return;
     captionEl.hidden = true;
     captionEl.classList.remove('tts-waiting');
@@ -224,6 +287,7 @@ ARG.voice = (function () {
     }
     captionEl.hidden = false;
     captionEl.classList.add('tts-waiting');
+    paintCaptionState();
   }
 
   function clearTapHint() {
@@ -277,7 +341,18 @@ ARG.voice = (function () {
   function endHighlight() {
     if (speakingEl) speakingEl.classList.remove('tts-reading');
     clearHighlight();
-    hideCaption();
+    /* Leave the last sentence on screen: a child can replay it without having
+       to find the card again. It never blocks the game controls. */
+    if (captionEl && lastSpeech && !captionEl.hidden) {
+      if (captionHideTimer) clearTimeout(captionHideTimer);
+      captionHideTimer = setTimeout(() => {
+        captionHideTimer = 0;
+        if (!current && !cloudResume) hideCaption();
+      }, 12000);
+    } else {
+      hideCaption();
+    }
+    paintCaptionState();
   }
 
   /* Begin a new narration. The generation makes every callback from the
@@ -544,6 +619,7 @@ ARG.voice = (function () {
   function speakIn(el, text, opts) {
     startSpeech();
     const body = clean(text);
+    rememberSpeech(el, body, opts);
     if (!enabled || !body) { endHighlight(); return false; }
     if (el) {
       beginHighlight(el, body);
@@ -559,6 +635,7 @@ ARG.voice = (function () {
   function speak(text, opts) {
     startSpeech();
     const body = clean(text);
+    rememberSpeech(null, body, opts);
     if (!enabled || !body) return false;
     const cap = captionOn(body);
     if (cap) beginHighlight(cap, body);
@@ -598,7 +675,10 @@ ARG.voice = (function () {
 
   function setLang(l) { lang = l === 'zh' ? 'zh' : 'en'; }
 
-  function notify() { watchers.forEach(fn => { try { fn(state()); } catch (e) {} }); }
+  function notify() {
+    paintCaptionState();
+    watchers.forEach(fn => { try { fn(state()); } catch (e) {} });
+  }
   function watch(fn) { watchers.push(fn); fn(state()); }
 
   function state() {
@@ -615,11 +695,44 @@ ARG.voice = (function () {
     };
   }
 
+  /* Every activity has the same theory guide. Give it a real, large
+     Read / Stop button instead of relying on an invisible tap-to-read trick. */
+  function attachGuideReader() {
+    const body = document.getElementById('help-body');
+    if (!body || !body.parentNode || document.getElementById('btn-read-guide')) return;
+    const b = document.createElement('button');
+    b.id = 'btn-read-guide';
+    b.type = 'button';
+    b.className = 'tts-guide-btn';
+    b.setAttribute('aria-controls', 'help-body');
+    function paint() {
+      const text = current ? (lang === 'zh' ? '■ 停止朗读' : '■ Stop reading')
+        : (lang === 'zh' ? '🔊 朗读指南' : '🔊 Read guide');
+      b.textContent = text;
+      b.title = current ? (lang === 'zh' ? '停止朗读' : 'Stop reading')
+        : (lang === 'zh' ? '朗读这份指南' : 'Read this guide aloud');
+      b.setAttribute('aria-label', b.title);
+      b.classList.toggle('reading', !!current);
+    }
+    b.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); });
+    b.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (current) { stop(); return; }
+      const text = clean(body.textContent);
+      if (text) speakIn(body, text);
+    });
+    body.parentNode.insertBefore(b, body);
+    watch(paint);
+    const close = document.getElementById('help-close');
+    if (close) close.addEventListener('click', () => { if (current) stop(); });
+  }
+
   /* wires up the 🗣️ button in the top bar */
   function attach(btnId) {
     syncLang();
     const b = document.getElementById(btnId || 'btn-voice');
-    if (!b) return;
+    if (!b) { attachGuideReader(); return; }
     const paint = () => {
       const ok = hasSpeech();
       b.hidden = !ok;
@@ -635,6 +748,7 @@ ARG.voice = (function () {
     });
     watch(paint);
     paint();
+    attachGuideReader();
 
     /* on Android the native bridge can land just after the page boots; check
        again so the button does not stay hidden if the WebView has no voices */
@@ -658,8 +772,13 @@ ARG.voice = (function () {
   function speakOnTap(el, getText) {
     if (!el) return;
     el.style.cursor = 'pointer';
-    el.addEventListener('pointerdown', ev => {
-      ev.stopPropagation();
+    if (el.tagName !== 'BUTTON' && !(el.querySelector && el.querySelector('button, a, input, [role="button"]'))) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+    }
+    el.title = lang === 'zh' ? '点一下朗读；再点一下停止' : 'Tap to listen; tap again to stop';
+    function activate(ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       if (current) {
         /* the first tap is also what unlocks a blocked neural sentence */
         if (cloudResume) { cloudResume(); return; }
@@ -667,6 +786,10 @@ ARG.voice = (function () {
       }
       const txt = typeof getText === 'function' ? getText() : (el.textContent || '');
       speakIn(el, txt);
+    }
+    el.addEventListener('pointerdown', activate);
+    el.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') activate(ev);
     });
   }
 
@@ -675,6 +798,7 @@ ARG.voice = (function () {
   function speakLinked(el, text, opts) {
     startSpeech();
     const body = clean(text);
+    rememberSpeech(null, body, opts);
     if (!enabled || !body) return false;
     const cap = captionOn(body);
     if (cap) beginHighlight(cap, body);

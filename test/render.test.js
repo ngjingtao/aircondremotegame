@@ -1516,6 +1516,20 @@ console.log('\n— Brave Shot Quest —');
      /pokeDone/.test(st) && /br-bandage/.test(h) && !/syringe/i.test(h), true);
 }
 
+/* ─────────── Child feedback and reading ─────────── */
+console.log('\n— Child feedback and reading —');
+{
+  const kit = fs.readFileSync(path.join(WWW, 'shared', 'playkit.js'), 'utf8');
+  const lab = fs.readFileSync(path.join(WWW, 'shared', 'playlab.js'), 'utf8');
+  const voice = fs.readFileSync(path.join(WWW, 'shared', 'voice.js'), 'utf8');
+  eq('shared experiments have large −/+ buttons and spoken outcomes',
+     /pk-minus/.test(kit) && /pk-plus/.test(kit) && /update\(\{ speak: true \}\)/.test(kit), true);
+  eq('bespoke Play reads instructions and announces slider feedback',
+     /opts\.narration/.test(lab) && /announceNote/.test(lab) && /e\.target\.type === 'range'/.test(lab), true);
+  eq('theory guides have explicit Read/Stop and caption Replay controls',
+     /btn-read-guide/.test(voice) && /tts-replay/.test(voice) && /replayCaption/.test(voice), true);
+}
+
 /* ─────────── report ─────────── */
 console.log('\n' + '─'.repeat(72));
 console.log(passed + ' passed, ' + failed + ' failed');

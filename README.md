@@ -1382,6 +1382,21 @@ that card is highlighted word by word; if it only calls `speak()` — a status, 
 spoken hint — the shared **caption bar** at the bottom shows the sentence and highlights the
 current word. That is true for the neural, native and Web Speech engines alike.
 
+**Replay and theory buttons are visible, not hidden gestures.** After narration, the caption
+keeps the last sentence available for 12 seconds with **🔊 Again / 再听** and **Stop** buttons.
+Every theory guide gets a large **Read guide / 朗读指南** button that turns into **Stop reading**
+while speaking. Long guides use the device voice if the 400-character neural request cannot be
+used; they never silently fail just because the neural route is unavailable. Lesson sentences
+are larger, key-word chips have a 🔊 cue and a bigger tap target, and Enter/Space can replay a
+focused fact card.
+
+**Every shared Play experiment is pressable and speaks back.** Large **− / +** buttons sit on
+both sides of the slider, so a child does not need precise dragging. Each press changes the
+value immediately and reads the consequence; a wrong setting says what to try next, not
+“you failed”. The instruction card has a Listen button, the theory has its own Listen button,
+and reaching the good range still earns the reward. Bespoke Play overlays read their instructions,
+announce feedback when a control is released, restore focus when closed, and support Escape.
+
 **Pages read themselves on entry.** After a page loads, `shared/voice.js` reads its main visible
 passage once (the fact card or the instruction note); lesson pages read step one through their
 own engine. Browsers block audible autoplay until a gesture, so on desktop/Android the first
@@ -1403,7 +1418,8 @@ Where it speaks:
 | **Weather Station** | The forecast feedback and the reason for the weather are read out. |
 | **How a Car Engine Works** | Each stroke is read out in STEP mode, and the result card when all four have been seen. |
 | **Electricity · Magnets · Light · Sun Bear · Speaker · Computer · Power · Safety** | Every step reads itself as it opens, word by word; tap a key word to hear the word and its meaning. |
-| **All activities** | Tap the help text to have the instructions read out. |
+| **All activities** | Press **Read guide / 朗读指南** to hear the theory, or tap the help text; press **Again / 再听** on the caption to replay the last sentence. |
+| **Shared Play experiments** | Opening reads the instructions; − / + presses read the consequence; the 💡 theory card has its own Listen button. |
 
 If neither a device voice nor the neural route is available, the button hides itself and nothing
 else changes.
@@ -1753,8 +1769,9 @@ render.yaml                             Render blueprint (build + start commands
 scripts/stamp.js                        stamps the sw.js cache from the git commit
 scripts/build-apk.js                    cross-platform APK build
 test/sim.test.js                        437 assertions over the forty-seven activities
-test/voice.test.js                       45 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges
-test/render.test.js                     652 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
+test/voice.test.js                       54 assertions: neural voice, autoplay, native/Web Speech fallback, word ranges, replay and guide reading
+test/playkit.test.js                     16 assertions: real Play-button presses, spoken feedback, theory reading and rewards
+test/render.test.js                     655 assertions: every page booted, the menu, the art hook, the language gate, the Play mode, the book, and nothing inline
 test/server.test.js                     hammers the server with malformed URLs
 android/                                Capacitor Android project (committed)
 │  └─ app/src/main/java/.../SystemTts.java   native TTS bridge (window.AndroidTts)
@@ -2148,7 +2165,7 @@ counters reset on redeploy.
 ## Tests
 
 ```bash
-npm test              # the models, the voice router, then every page booted and run
+npm test              # models, narration/replay, real Play presses, then every page booted and run
 npm run test:server   # malformed URLs, traversal, security headers (needs npm start running)
 ```
 

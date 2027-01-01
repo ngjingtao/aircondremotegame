@@ -193,8 +193,8 @@ ARG.lesson = (function () {
     if (!els.words) return;
     const list = step.words || [];
     els.words.innerHTML = list.map(w =>
-      '<button class="word-chip" data-action="word" data-word="' + escapeHTML(w.term) + '">' +
-        escapeHTML(t(w.term)) +
+      '<button class="word-chip" data-action="word" data-word="' + escapeHTML(w.term) + '" aria-label="' + escapeHTML(t(w.term) + (ARG.i18n.lang === 'en' ? ' — hear the meaning' : '——听意思')) + '">' +
+        escapeHTML(t(w.term)) + ' <span aria-hidden="true">🔊</span>' +
       '</button>').join('');
     if (els.wordDef) { els.wordDef.hidden = true; els.wordDef.textContent = ''; }
   }
@@ -217,7 +217,7 @@ ARG.lesson = (function () {
     const w = (step.words || []).find(x => x.term === key);
     if (!w || !els.wordDef) return;
 
-    const body = t(w.term) + '。' + t(w.def);
+    const body = t(w.term) + (ARG.i18n.lang === 'en' ? '. ' : '。') + t(w.def);
     els.wordDef.hidden = false;
     els.wordDef.textContent = body;
 
